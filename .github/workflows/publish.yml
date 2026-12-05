@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
       pages: read
@@ -54,9 +54,11 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/hiring-venv"
           "$RUNNER_TEMP/hiring-venv/bin/pip" install 'playwright==1.58.0'
-          "$RUNNER_TEMP/hiring-venv/bin/python" -m playwright install --with-deps chromium
+          google-chrome --version
       - name: Verify hiring sources
         if: steps.hiring.outputs.due == 'true'
+        env:
+          HIRING_BROWSER_CHANNEL: chrome
         run: |
           interpreter="$RUNNER_TEMP/hiring-venv/bin/python"
           if ! test -x "$interpreter"; then interpreter=python3; fi

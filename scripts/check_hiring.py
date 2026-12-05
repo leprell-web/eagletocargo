@@ -91,7 +91,7 @@ def fetch_rendered_text(source):
     options = source["rendered"]
     try:
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch()
+            browser = playwright.chromium.launch(channel=os.environ.get("HIRING_BROWSER_CHANNEL"))
             page = browser.new_page(locale="en-US", timezone_id="America/Kentucky/Louisville")
             page.set_default_timeout(12_000)
             response = page.goto(source["url"], wait_until="domcontentloaded")
@@ -111,7 +111,7 @@ def fetch_rendered_text(source):
                 return listing.text_content() or ""
             return listing.inner_text()
     except (Error, AssertionError) as error:
-        raise ValueError("Chromium could not read the career page") from error
+        raise ValueError(f"Chromium could not read the career page ({str(error).splitlines()[0]})") from error
 
 
 def fetch_application(source):
@@ -132,7 +132,7 @@ def fetch_application(source):
 
     try:
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch()
+            browser = playwright.chromium.launch(channel=os.environ.get("HIRING_BROWSER_CHANNEL"))
             context = browser.new_context(locale="en-US", timezone_id="America/Kentucky/Louisville")
             page = context.new_page()
             page.set_default_timeout(12_000)
@@ -163,7 +163,7 @@ def fetch_application(source):
             )
             return visible, on_application_page
     except Error as error:
-        raise ValueError("Chromium could not verify the application form") from error
+        raise ValueError(f"Chromium could not verify the application form ({str(error).splitlines()[0]})") from error
 
 
 def evaluate(source, reviewed, previous):

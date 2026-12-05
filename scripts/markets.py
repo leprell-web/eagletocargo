@@ -23,6 +23,21 @@ COMPANIES = (
     ("Cathay Cargo", "cathaypacific", "https://www.cathaycargo.com/en-us/news.html"),
 )
 
+SELECTED_POSTS = (
+    {
+        "date": "2026-12-02",
+        "source": "@AtlasAirWW",
+        "title": "Atlas shares photos of its 747 on a flight from Baku to Perth",
+        "url": "https://x.com/AtlasAirWW/status/2128127162314014962",
+    },
+    {
+        "date": "2026-11-28",
+        "source": "@AtlasAirWW",
+        "title": "Atlas shares photos of a 747 freighter in Auckland",
+        "url": "https://x.com/AtlasAirWW/status/2126677646243217704",
+    },
+)
+
 NEWS_PATH = Path(__file__).resolve().parents[1] / "data" / "news.json"
 CARRIER_NEWSROOMS = {
     "UPS Airlines": ("https://about.ups.com/us/en/newsroom/", "https://investors.ups.com/news-events/press-releases/"),
@@ -64,6 +79,16 @@ def corporate_list_url():
     return f"https://x.com/i/lists/{match[1]}" if match else ""
 
 
+def render_updates(rows):
+    return "\n".join(
+        '<li><div class="market-release-meta">'
+        f'<time datetime="{row["date"]}">{date.fromisoformat(row["date"]).strftime("%b %d, %Y").replace(" 0", " ")}</time>'
+        f'<span>{escape(row["source"])}</span></div>'
+        f'<a href="{escape(row["url"], quote=True)}">{escape(row["title"])}</a></li>'
+        for row in rows
+    )
+
+
 def markets_page():
     list_url = corporate_list_url()
     list_option = (
@@ -87,13 +112,7 @@ def markets_page():
         f'</span></li>'
         for name, handle, newsroom in COMPANIES
     )
-    releases = "\n".join(
-        '<li><div class="market-release-meta">'
-        f'<time datetime="{row["date"]}">{date.fromisoformat(row["date"]).strftime("%b %d, %Y").replace(" 0", " ")}</time>'
-        f'<span>{escape(row["source"])}</span></div>'
-        f'<a href="{escape(row["url"], quote=True)}">{escape(row["title"])}</a></li>'
-        for row in recent_releases()
-    )
+    releases = render_updates(recent_releases())
     release_section = (
         f'<h3 class="market-release-heading">From the newsrooms</h3>\n'
         f'    <ul class="market-release-list">{releases}</ul>'
@@ -155,6 +174,8 @@ def markets_page():
     <div class="market-x-feed" id="market-x-feed" hidden></div>
     <p class="market-note" id="market-x-status" role="status" hidden></p>
     <ul class="market-source-list" aria-label="Official company channels">{sources}</ul>
+    <h3 class="market-release-heading">Selected posts</h3>
+    <ul class="market-release-list">{render_updates(SELECTED_POSTS)}</ul>
     {release_section}
   </section>
 </div>
