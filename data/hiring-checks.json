@@ -1,0 +1,74 @@
+[
+  {
+    "id": "ups-requisition",
+    "carrier": "ups",
+    "name": "UPS First Officer R26031861",
+    "url": "https://www.jobs-ups.com/global/en/job/UPBUPSGLOBALR26031861EXTERNALENGLOBAL/First-Officer",
+    "required": ["the job you are trying to apply for has been filled"]
+  },
+  {
+    "id": "ups-airline-careers",
+    "carrier": "ups",
+    "name": "UPS Airline Careers",
+    "url": "https://www.jobs-ups.com/us/en/airline",
+    "required": ["the ups flightpath program"]
+  },
+  {
+    "id": "fedex-pilot-careers",
+    "carrier": "fedex",
+    "name": "FedEx Pilot Careers",
+    "url": "https://careers.fedex.com/career-areas/pilot/",
+    "required": ["profile is selected from the pool", "open crew member position"]
+  },
+  {
+    "id": "atlas-first-officer",
+    "carrier": "atlas",
+    "name": "Atlas First Officer board",
+    "url": "https://job-boards.greenhouse.io/atlasairfirstofficer6242026",
+    "required": ["atlas air first officer", "there are no current openings"]
+  },
+  {
+    "id": "atlas-talent-community",
+    "carrier": "atlas",
+    "name": "Atlas Pilot Talent Community",
+    "url": "https://www.atlasairworldwide.com/careers/",
+    "required": ["join our pilot talent community"]
+  },
+  {
+    "id": "kalitta-airline-careers",
+    "carrier": "kalitta",
+    "name": "Kalitta Air Careers",
+    "url": "https://www.kalittaair.com/careers",
+    "required": ["first officer", "aircraft"]
+  },
+  {
+    "id": "kalitta-first-officer",
+    "carrier": "kalitta",
+    "name": "Kalitta Airline Apps First Officer listing",
+    "url": "https://www.airlineapps.com/jobs/details.aspx?emp=Kalitta-Air&job=First-Officer",
+    "required": ["kalitta air", "first officer"],
+    "forbidden": ["no longer accepting applications", "no longer available", "this position is closed"]
+  },
+  {
+    "id": "cathay-flight-crew",
+    "carrier": "cathay",
+    "name": "Cathay Flight Crew",
+    "url": "https://careers.cathaypacific.com/en/careers/our-teams/pilot/pilot-detail-page",
+    "required": ["first officer", "we are not hiring for this position at this time"]
+  },
+  {
+    "id": "cma-a330f",
+    "carrier": "cma-cgm",
+    "name": "CMA CGM A330F First Officer 121496",
+    "url": "https://jobs.cmacgm-group.com/job/First-Officer-A330F/121496-en_GB/",
+    "required": ["first officer a330f", "121496", "application process"],
+    "forbidden": ["this job is no longer available", "this position has been filled", "no longer accepting applications"]
+  },
+  {
+    "id": "cargolux-first-officer",
+    "carrier": "cargolux",
+    "name": "Cargolux flight-deck vacancies",
+    "url": "https://careers.peopleclick.eu.com/careerscp/client_cargolux/crew/gateway/searchFromLink.html?com.peopleclick.cp.formdata.FLD_JPM_NON_SEARCHABLE_REQ=2",
+    "required": ["no jobs that match the search criteria"]
+  }
+]

@@ -1,0 +1,125 @@
+[
+  {
+    "id": "ups",
+    "name": "UPS Airlines",
+    "region": "U.S.",
+    "base": "Louisville, Kentucky",
+    "status": "closed",
+    "label": "First Officer posting filled",
+    "checked": "2026-12-05",
+    "hiring_plan": null,
+    "update": "UPS marks First Officer requisition R26031861 as filled. FlightPath I and II are development routes through Ameriflight.",
+    "requirements": "FlightPath I publishes a commercial pilot certificate with multi-engine and instrument ratings, a GPA of 3.0 or higher, and eligibility for current juniors, seniors or graduates from the past 24 months. Look for direct-entry minimums in the next First Officer posting.",
+    "apply": "Check UPS Airline Careers for a new First Officer posting and use the job-alert signup there. FlightPath I explains the internship and Ameriflight route.",
+    "links": [
+      ["UPS Airline Careers", "https://www.jobs-ups.com/us/en/airline"],
+      ["First Officer requisition R26031861", "https://www.jobs-ups.com/global/en/job/UPBUPSGLOBALR26031861EXTERNALENGLOBAL/First-Officer"],
+      ["FlightPath I", "https://www.jobs-ups.com/us/en/ups-flightpath-i"],
+      ["FlightPath II", "https://www.jobs-ups.com/us/en/ups-flightpath-ii"]
+    ]
+  },
+  {
+    "id": "fedex",
+    "name": "FedEx Express",
+    "region": "U.S.",
+    "base": "U.S. flight operations",
+    "status": "limited",
+    "label": "Profile pool",
+    "checked": "2026-12-05",
+    "hiring_plan": null,
+    "update": "FedEx accepts pilot profiles. If selected from the pool, pilots receive an email invitation to apply to an open crewmember position.",
+    "requirements": "FedEx lists an ATP certificate, current first-class medical and a radio operator permit. It asks for at least 1,500 fixed-wing hours and 500 hours of qualifying PIC time. Review the airline’s aircraft, PIC, travel-document and work-authorization definitions before entering totals.",
+    "apply": "Create or update a pilot profile from the Pilot Careers page. Keep your flight time and work history current while you wait for an invitation.",
+    "links": [
+      ["FedEx Pilot Careers and FAQ", "https://careers.fedex.com/career-areas/pilot/"]
+    ]
+  },
+  {
+    "id": "atlas",
+    "name": "Atlas Air",
+    "region": "U.S.",
+    "base": "U.S. flight operations",
+    "status": "limited",
+    "label": "Talent community",
+    "checked": "2026-12-05",
+    "hiring_plan": null,
+    "update": "The dedicated First Officer board shows no current openings. Atlas separately offers enrollment in its Pilot Talent Community for future openings.",
+    "requirements": "Current direct-entry minimums were unavailable on the First Officer board at review. Atlas’s published CSI Aviation pathway has its own rules, including a commercial instrument licence and pathway-specific experience requirements.",
+    "apply": "Join the Pilot Talent Community from Atlas Careers. For direct entry, check the First Officer board for an individual requisition before preparing an application.",
+    "links": [
+      ["Atlas Pilot Talent Community", "https://www.atlasairworldwide.com/careers/job-board/?gh_jid=4194418009"],
+      ["Atlas First Officer board", "https://job-boards.greenhouse.io/atlasairfirstofficer6242026"],
+      ["Atlas Careers", "https://www.atlasairworldwide.com/careers/"],
+      ["Atlas’s CSI pathway announcement", "https://www.atlasairworldwide.com/2023/11/atlas-airs-partnership-with-csi-aviation-takes-off/"]
+    ]
+  },
+  {
+    "id": "kalitta",
+    "name": "Kalitta Air",
+    "region": "U.S.",
+    "base": "Ypsilanti, Michigan",
+    "status": "unknown",
+    "label": "Opening unconfirmed",
+    "checked": "2026-12-05",
+    "hiring_plan": null,
+    "update": "Kalitta links to a First Officer application through Airline Apps. The live application state could not be verified at review.",
+    "requirements": "The linked First Officer listing asks for an unrestricted FAA multiengine ATP, a current FAA Class 1 medical, 1,700 total hours and 700 multiengine hours. That listing has different thresholds from Kalitta’s general pilot page. Confirm the application’s current requirements before submitting.",
+    "apply": "Use the First Officer link on Kalitta’s careers page to check applications in Airline Apps.",
+    "links": [
+      ["Kalitta Careers", "https://www.kalittaair.com/careers"],
+      ["Airline Apps First Officer listing", "https://www.airlineapps.com/jobs/details.aspx?emp=Kalitta-Air&job=First-Officer"],
+      ["Kalitta’s general pilot page", "https://www.kalittaair.com/teams/pilots"]
+    ]
+  },
+  {
+    "id": "cathay",
+    "name": "Cathay Pacific",
+    "region": "International",
+    "base": "Hong Kong",
+    "status": "closed",
+    "label": "First Officer closed",
+    "checked": "2026-12-05",
+    "hiring_plan": null,
+    "update": "Cathay marks direct-entry First Officer as closed. Cathay recruits flight crew across its fleets, including the 747. The separate Cadet Pilot Programme accepts applications year-round.",
+    "requirements": "First Officer criteria include an eligible ICAO ATPL, or CPL with qualifying multiengine instrument rating and ATPL exam credits, a Class 1 medical, ICAO English Level 4 or higher, and 1,500 total hours. The carrier also specifies command time and qualifying multi-crew experience on its Flight Crew page.",
+    "apply": "Monitor Cathay’s current vacancies for Flight Crew openings. Cadet applicants can use the separate programme application on the Flight Crew page.",
+    "links": [
+      ["Cathay Flight Crew", "https://careers.cathaypacific.com/en/careers/our-teams/pilot/pilot-detail-page"],
+      ["Cathay’s open positions", "https://careers.cathaypacific.com/en/careers/jobs"]
+    ]
+  },
+  {
+    "id": "cma-cgm",
+    "name": "CMA CGM Air Cargo",
+    "region": "International",
+    "base": "Paris Charles de Gaulle",
+    "status": "open",
+    "label": "A330F First Officer posted",
+    "checked": "2026-12-05",
+    "hiring_plan": null,
+    "update": "The group careers site lists A330F First Officer requisition 121496, posted Nov. 25, 2026, for a permanent Paris-based position.",
+    "requirements": "The posting asks for a full EASA ATPL(A), an EASA Class 1 medical, 3,000 total hours with 500 on the A330, English proficiency Level 5 or higher and an EU passport.",
+    "apply": "Use the dated job listing. Prepare PDFs of your CV and cover letter with your notice period, then attach your medical, licence, English proficiency evidence and the last three signed logbook pages showing Airbus time as supplemental documents.",
+    "links": [
+      ["A330F First Officer requisition 121496", "https://jobs.cmacgm-group.com/job/First-Officer-A330F/121496-en_GB/"],
+      ["CMA CGM application FAQ", "https://jobs.cmacgm-group.com/CNC/content/FAQ/?locale=en_GB"]
+    ]
+  },
+  {
+    "id": "cargolux",
+    "name": "Cargolux",
+    "region": "International",
+    "base": "Luxembourg",
+    "status": "unknown",
+    "label": "No crew listing",
+    "checked": "2026-12-05",
+    "hiring_plan": null,
+    "update": "The company’s flight-deck vacancy board returned no matching jobs at review. Cargolux publishes its flight-deck selection process year-round.",
+    "requirements": "Use the individual vacancy for flight-time and licence minimums. The selection page asks applicants to prepare a CV, flight-hours record, pilot licence and medical certificate for online submission.",
+    "apply": "Check flight-deck openings on the Cargolux careers site and apply through the job board when a role is listed.",
+    "links": [
+      ["Cargolux flight-deck vacancy board", "https://careers.peopleclick.eu.com/careerscp/client_cargolux/crew/gateway/searchFromLink.html?com.peopleclick.cp.formdata.FLD_JPM_NON_SEARCHABLE_REQ=2"],
+      ["Cargolux requirements and selection", "https://www.cargolux.com/careers/jobs-in-the-air/requirements-selection-process/"]
+    ]
+  }
+]

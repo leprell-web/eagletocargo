@@ -1,0 +1,72 @@
+name: Update EagletoCargo
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: eagletocargo-publication
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Read news feeds
+        id: news
+        run: |
+          if python3 scripts/news.py; then
+            python3 -c 'import json, datetime, pathlib; pathlib.Path("data/refresh.json").write_text(json.dumps({"checked": datetime.datetime.now(datetime.timezone.utc).isoformat()}) + "\n")'
+          else
+            echo "::warning::The news feeds could not be read. Publishing the previous dispatches."
+          fi
+      - name: Check hiring sources
+        run: |
+          if python3 -c 'import json, pathlib, datetime; p=pathlib.Path("data/hiring-monitor.json"); raise SystemExit(0 if not p.exists() or (datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(json.loads(p.read_text())["checked_at"])).total_seconds() > 82800 else 1)'; then
+            python3 scripts/check_hiring.py --previous data/hiring-monitor.json --report data/hiring-monitor.json
+          fi
+      - name: Get Pages address
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Build the publication
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          HIRING_CHECK_REPORT: data/hiring-monitor.json
+        run: python3 scripts/build.py
+      - name: Save new stories and hiring source checks
+        run: |
+          git add data/news.json
+          if test -f data/hiring-monitor.json; then git add data/hiring-monitor.json; fi
+          if ! git diff --cached --quiet; then
+            if test -f data/refresh.json; then git add data/refresh.json; fi
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh newsroom and hiring sources'
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

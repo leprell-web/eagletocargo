@@ -1,0 +1,211 @@
+const securities = new Map(Array.from(document.querySelectorAll('[data-security]'), (item) => [
+  item.dataset.security,
+  item.dataset.name,
+]));
+
+function tradingViewWidget(type, options, title) {
+  const frame = document.createElement('div');
+  frame.className = 'tradingview-widget-container';
+
+  const canvas = document.createElement('div');
+  canvas.className = 'tradingview-widget-container__widget';
+
+  const credit = document.createElement('div');
+  credit.className = 'tradingview-widget-copyright';
+  const creditLink = document.createElement('a');
+  creditLink.href = 'https://www.tradingview.com/';
+  creditLink.textContent = 'Market data by TradingView';
+  credit.append(creditLink);
+
+  const script = document.createElement('script');
+  script.src = `https://s3.tradingview.com/external-embedding/embed-widget-${type}.js`;
+  script.async = true;
+  script.textContent = JSON.stringify(options);
+
+  const ready = new Promise((resolve) => {
+    const observer = new MutationObserver(() => {
+      const iframe = frame.querySelector('iframe');
+      if (iframe) {
+        iframe.title = title;
+        complete(true);
+      }
+    });
+    const timer = window.setTimeout(() => complete(false), 9000);
+    function complete(loaded) {
+      window.clearTimeout(timer);
+      observer.disconnect();
+      resolve(loaded);
+    }
+    observer.observe(frame, { childList: true, subtree: true });
+    script.addEventListener('error', () => complete(false), { once: true });
+  });
+
+  frame.append(canvas, credit, script);
+  return { frame, ready };
+}
+
+const quoteSlot = document.querySelector('#market-quotes');
+const quotes = tradingViewWidget('tickers', {
+  symbols: Array.from(securities, ([proName, title]) => ({ proName, title })),
+  isTransparent: true,
+  showSymbolLogo: false,
+  colorTheme: 'light',
+  locale: 'en',
+}, 'Delayed quotes for UPS, FedEx and the Cathay Pacific ADR');
+quoteSlot.hidden = false;
+quoteSlot.append(quotes.frame);
+quotes.ready.then((loaded) => {
+  if (!loaded) {
+    quoteSlot.hidden = true;
+    quoteSlot.replaceChildren();
+  }
+});
+
+const chartSlot = document.querySelector('#market-chart');
+const chartStatus = document.querySelector('#market-chart-status');
+const comparison = document.querySelector('#market-pair');
+
+async function renderComparison() {
+  const [first, second] = comparison.value.split(',');
+  const firstName = securities.get(first);
+  const secondName = securities.get(second);
+
+  chartStatus.textContent = 'Loading the comparison chart…';
+  chartStatus.hidden = false;
+  chartSlot.hidden = false;
+
+  const widget = tradingViewWidget('symbol-overview', {
+    symbols: [[firstName, `${first}|1D`]],
+    compareSymbol: { symbol: second, lineColor: '#ad6128', lineWidth: 2 },
+    lineColor: '#2962ff',
+    chartOnly: true,
+    width: '100%',
+    height: '100%',
+    autosize: true,
+    locale: 'en',
+    colorTheme: 'light',
+    showVolume: false,
+    showMA: false,
+    hideDateRanges: false,
+    hideMarketStatus: true,
+    hideSymbolLogo: true,
+    scalePosition: 'right',
+    scaleMode: 'Percentage',
+    chartType: 'line',
+    changeMode: 'price-only',
+    dateRanges: ['1m|1D', '3m|1D', '12m|1D'],
+  }, `Relative share-price movement for ${firstName} and ${secondName}`);
+
+  chartSlot.replaceChildren(widget.frame);
+  const loaded = await widget.ready;
+  if (!chartSlot.contains(widget.frame)) return;
+
+  if (loaded) {
+    chartStatus.hidden = true;
+  } else {
+    chartSlot.hidden = true;
+    chartSlot.replaceChildren();
+    chartStatus.textContent = 'The comparison chart is unavailable here. Open either quote above for current market data.';
+  }
+}
+
+document.querySelector('#market-pair-control').hidden = false;
+comparison.addEventListener('change', renderComparison);
+renderComparison();
+
+const postsForm = document.querySelector('#market-x-form');
+const postsSource = document.querySelector('#market-x-source');
+const postsSlot = document.querySelector('#market-x-feed');
+const postsStatus = document.querySelector('#market-x-status');
+let xScript;
+
+function xWidgets() {
+  if (!xScript) {
+    xScript = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://platform.twitter.com/widgets.js';
+      script.async = true;
+
+      const timer = window.setTimeout(() => unavailable(), 9000);
+      function unavailable() {
+        window.clearTimeout(timer);
+        script.remove();
+        reject(new Error('X widgets could not be loaded.'));
+      }
+
+      script.addEventListener('error', unavailable, { once: true });
+      script.addEventListener('load', () => {
+        if (window.twttr?.ready) {
+          window.twttr.ready((api) => {
+            window.clearTimeout(timer);
+            resolve(api.widgets);
+          });
+        } else {
+          unavailable();
+        }
+      }, { once: true });
+      document.head.append(script);
+    }).catch((error) => {
+      xScript = undefined;
+      throw error;
+    });
+  }
+  return xScript;
+}
+
+postsForm.hidden = false;
+postsForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const url = postsSource.value;
+  const label = postsSource.selectedOptions[0].textContent;
+  const feed = document.createElement('div');
+  const link = document.createElement('a');
+  link.className = 'twitter-timeline';
+  link.href = url;
+  link.dataset.height = '480';
+  link.dataset.dnt = 'true';
+  link.textContent = `Open ${label} on X`;
+  feed.append(link);
+  postsSlot.replaceChildren(feed);
+  postsSlot.hidden = false;
+  postsStatus.textContent = 'Loading posts from X…';
+  postsStatus.hidden = false;
+
+  let observer;
+  let timeout;
+  try {
+    const widgets = await xWidgets();
+    if (!postsSlot.contains(feed)) return;
+
+    const rendered = new Promise((resolve, reject) => {
+      function markRendered() {
+        const iframe = feed.querySelector('iframe');
+        if (iframe) {
+          iframe.title = `${label} posts on X`;
+          resolve();
+          return true;
+        }
+        return false;
+      }
+      if (markRendered()) return;
+
+      observer = new MutationObserver(markRendered);
+      observer.observe(feed, { childList: true, subtree: true });
+      timeout = window.setTimeout(() => {
+        reject(new Error('The X timeline did not load.'));
+      }, 9000);
+      widgets.load(feed);
+    });
+
+    await rendered;
+    if (postsSlot.contains(feed)) postsStatus.hidden = true;
+  } catch {
+    if (postsSlot.contains(feed)) {
+      feed.replaceChildren(link);
+      postsStatus.textContent = 'The embedded timeline is unavailable here. The account and newsroom links are still available.';
+    }
+  } finally {
+    observer?.disconnect();
+    window.clearTimeout(timeout);
+  }
+});
