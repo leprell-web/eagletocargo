@@ -20,6 +20,14 @@ DATA = Path(__file__).resolve().parents[1] / "data"
 MAX_PAGE_BYTES = 5_000_000
 IGNORED_TAGS = {"script", "style", "noscript", "template", "svg", "nav", "footer"}
 USER_AGENT = "EagletoCargoHiringMonitor/1.0 (public pilot hiring source availability)"
+ACCESS_ERROR_TEXT = (
+    "access denied",
+    "request blocked",
+    "verify that you are human",
+    "verify you are a human",
+    "enable javascript to continue",
+    "checking your browser",
+)
 
 
 def normalize(text):
@@ -71,6 +79,39 @@ def fetch_page(url):
         if len(payload) > MAX_PAGE_BYTES:
             raise ValueError("Source exceeded the page size limit")
         return payload.decode(response.headers.get_content_charset() or "utf-8", errors="replace")
+
+
+def fetch_rendered_text(source):
+    """Read a public career listing that renders its content in the browser."""
+    try:
+        from playwright.sync_api import Error, expect, sync_playwright
+    except ImportError as error:
+        raise ValueError("Playwright and Chromium are needed for this career page") from error
+
+    options = source["rendered"]
+    try:
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch()
+            page = browser.new_page(locale="en-US", timezone_id="America/Kentucky/Louisville")
+            page.set_default_timeout(12_000)
+            response = page.goto(source["url"], wait_until="domcontentloaded")
+            if response and response.status >= 400:
+                raise ValueError(f"HTTP {response.status}")
+
+            content = page.frame_locator(options["frame"]).first if "frame" in options else page
+            listing = content.locator(options.get("selector", "body")).first
+            if placeholder := options.get("loading_text"):
+                expect(listing).not_to_contain_text(placeholder, timeout=12_000)
+            try:
+                expect(listing).to_contain_text(source["required"][0], ignore_case=True, timeout=9_000)
+            except AssertionError:
+                # A changed listing can legitimately lose the expected wording.
+                pass
+            if options.get("read_inactive_panel"):
+                return listing.text_content() or ""
+            return listing.inner_text()
+    except (Error, AssertionError) as error:
+        raise ValueError("Chromium could not read the career page") from error
 
 
 def fetch_application(source):
@@ -126,24 +167,34 @@ def fetch_application(source):
 
 
 def evaluate(source, reviewed, previous):
+    checked_at = datetime.now(timezone.utc).isoformat()
+    definition = sha256(json.dumps(source, sort_keys=True).encode("utf-8")).hexdigest()
     same_review = previous.get("reviewed") == reviewed and previous.get("url") == source["url"]
-    baseline = previous.get("baseline") if same_review else None
+    same_definition = same_review and previous.get("definition") == definition
+    baseline = previous.get("baseline") if same_definition else None
     application = bool(source.get("application_from"))
     result = {
         "carrier": source["carrier"],
         "name": source["name"],
         "url": source["url"],
         "reviewed": reviewed,
+        "definition": definition,
         "baseline": baseline,
         "fingerprint": None,
+        "last_good_at": previous.get("last_good_at") if same_definition else None,
+        "change_detected_at": previous.get("change_detected_at") if same_definition else None,
     }
     if application:
-        result["application_proof"] = previous.get("application_proof") if same_review else None
+        preserve_proof = same_definition or (same_review and "definition" not in previous)
+        result["application_proof"] = previous.get("application_proof") if preserve_proof else None
 
     try:
         if application:
             text, on_application_page = fetch_application(source)
             core_text = "\n".join(normalize(phrase) for phrase in source["required"])
+        elif "rendered" in source:
+            text = normalize(fetch_rendered_text(source))
+            core_text = text
         else:
             parser = VisibleText()
             parser.feed(fetch_page(source["url"]))
@@ -167,24 +218,26 @@ def evaluate(source, reviewed, previous):
             if application:
                 if not on_application_page:
                     return dict(result, status="failed", message="The jobs page displayed closure wording, but the exact application could not be verified")
-                result["application_proof"] = application_proof("closed")
+                result["application_proof"] = {"status": "closed", "checked_at": checked_at}
                 return dict(result, status="closed", message=f"Rendered closure wording: {phrase}")
-            return dict(result, status="changed", message=f"Closure wording found: {phrase}")
+            return change_result(result, checked_at, f"Closure wording found: {phrase}")
     for phrase in source["required"]:
         if normalize(phrase) not in text:
             if application:
                 return dict(result, status="failed", message=f"Application form could not be verified ({phrase} missing)")
-            return dict(result, status="changed", message=f"Expected wording missing: {phrase}")
+            if any(error in text for error in ACCESS_ERROR_TEXT):
+                return dict(result, status="failed", message="Source displayed an access or browser verification page")
+            return change_result(result, checked_at, f"Expected wording missing: {phrase}")
     if application:
-        result["application_proof"] = application_proof("open")
-        return dict(result, status="ok", baseline=fingerprint, message="Rendered role and application form verified")
+        result["application_proof"] = {"status": "open", "checked_at": checked_at}
+        return dict(result, status="ok", baseline=fingerprint, last_good_at=checked_at, message="Rendered role and application form verified")
     if baseline and fingerprint != baseline:
-        return dict(result, status="changed", message="Page text differs from the saved baseline")
-    return dict(result, status="ok", baseline=fingerprint, message="Source matches expected wording")
+        return change_result(result, checked_at, "Page text differs from the saved baseline")
+    return dict(result, status="ok", baseline=fingerprint, last_good_at=checked_at, change_detected_at=None, message="Source matches expected wording")
 
 
-def application_proof(status):
-    return {"status": status, "checked_at": datetime.now(timezone.utc).isoformat()}
+def change_result(result, checked_at, message):
+    return dict(result, status="changed", change_detected_at=result["change_detected_at"] or checked_at, message=message)
 
 
 def read_json(path):

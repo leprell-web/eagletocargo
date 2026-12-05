@@ -22,8 +22,9 @@ The Update EagletoCargo workflow builds the site on main, by manual dispatch and
 ## Editing coverage
 
 - News records live in data/news.json. Keep the slug stable when correcting a story. Choose us, world or industry for its desk. Give each item its original source and publication date. The news importer adds headlines and links from public RSS feeds. Editors can add original context in the summary field.
-- The front-page fleet report is an editorial selection in scripts/build.py. The UPS Watch strip automatically picks the newest UPS item. Aircraft photos are dated archive images. Attribution and license links appear in Sources & credits.
-- Pilot hiring records live in data/hiring.json. Recheck the named role and source before editing the status or verification date. The daily source monitor compares official careers pages against data/hiring-checks.json. Changed or unavailable sources are flagged for review. The site displays older verifications in gray. Announced hiring targets should include their source and time period.
+- The front page leads with a UPS brief when one has appeared in the past seven days. Otherwise it leads with the newest story that has a carrier photo. UPS Watch links to another UPS headline and the complete UPS archive. Aircraft photos are dated archive images. Attribution and license links appear in Sources & credits.
+- Pilot hiring records live in data/hiring.json. Recheck the named role and source before editing the status or verification date. Record how a pilot can apply in the access field. When a carrier or its pilot union confirms past hires, include the date, number if available and source in the carrier notes. Reserve hiring_plan for a published future target with a defined time period.
+- The daily hiring monitor checks official career pages against data/hiring-checks.json. It flags changes and temporary outages. The tracker dates each status and shows expired verifications in gray. A past class and a talent-community signup are separate pieces of evidence.
 - The markets page uses TradingView and official X embeds. Add the public carrier-list URL to CORPORATE_X_LIST in scripts/markets.py for a combined timeline. The All carriers view loads the four official timelines together. Individual accounts and the latest linked corporate releases are also available.
 
 ## Refresh locally

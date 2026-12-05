@@ -48,7 +48,7 @@ jobs:
         if: steps.hiring.outputs.due == 'true'
         with:
           python-version: '3.12'
-      - name: Prepare browser for the UPS application check
+      - name: Prepare browser for airline recruiting pages
         continue-on-error: true
         if: steps.hiring.outputs.due == 'true'
         run: |

@@ -9,8 +9,16 @@ from zoneinfo import ZoneInfo
 
 
 HIRING_DATA = Path(__file__).resolve().parents[1] / "data" / "hiring.json"
+HIRING_CHECKS = HIRING_DATA.with_name("hiring-checks.json")
 MAX_STATUS_AGE = 7
 LOUISVILLE = ZoneInfo("America/Kentucky/Louisville")
+ROLE_CHECKS = {
+    "atlas": ("atlas-first-officer", "atlas-talent-community"),
+    "kalitta": ("kalitta-first-officer", "kalitta-adp-first-officer"),
+    "cathay": ("cathay-flight-crew",),
+    "cma-cgm": ("cma-a330f",),
+    "cargolux": ("cargolux-first-officer",),
+}
 
 
 def _records():
@@ -19,59 +27,121 @@ def _records():
         carriers = json.load(source)
 
     report = _source_results()
-    flagged_carriers = {
-        result["carrier"] for result in (report or {}).values() if result["status"] != "ok"
-    }
+    checks = json.loads(HIRING_CHECKS.read_text(encoding="utf-8")) if report is not None else []
     for carrier in carriers:
-        if application_check := carrier.get("application_check"):
-            _apply_application_check(carrier, (report or {}).get(application_check), report is None)
+        carrier["reviewed"] = carrier["checked"]
+        if report is not None:
+            _apply_source_status(carrier, report, checks, today)
 
         age = (today - date.fromisoformat(carrier["checked"])).days
-        if age > MAX_STATUS_AGE:
+        if age > MAX_STATUS_AGE and carrier["label"] != "Source needs review":
             carrier.update(status="unknown", label="Needs recheck")
-        elif not application_check and (report is None or carrier["id"] in flagged_carriers):
-            carrier.update(status="unknown", label="Source needs recheck")
+        if carrier["label"] in {"Needs recheck", "Source needs review"}:
+            carrier["access"] = "Check carrier site"
     return carriers
 
 
 def _source_results():
     report_path = os.environ.get("HIRING_CHECK_REPORT")
     if not report_path:
-        return {}
-    try:
-        records = json.loads(Path(report_path).read_text(encoding="utf-8"))["sources"]
-        for record in records.values():
-            if not isinstance(record["carrier"], str) or not isinstance(record["status"], str):
-                raise ValueError("Invalid status report")
-        return records
-    except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return None
+    try:
+        report = json.loads(Path(report_path).read_text(encoding="utf-8"))
+        if isinstance(report["sources"], dict):
+            return report
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        pass
+    return {"sources": {}}
 
 
-def _apply_application_check(carrier, result, monitor_unavailable):
-    if result and result.get("reviewed") == carrier["checked"]:
-        proof = result.get("application_proof")
-        if proof and proof.get("status") in {"open", "closed"}:
-            verification_date = datetime.fromisoformat(proof["checked_at"]).astimezone(LOUISVILLE).date()
-            if verification_date >= date.fromisoformat(carrier["checked"]):
-                carrier["checked"] = verification_date.isoformat()
-                if proof["status"] == "closed":
-                    carrier.update(
-                        status="closed",
-                        label="First Officer posting closed",
-                        update="UPS’s public application page marked the Louisville First Officer requisition R26031861 closed when checked.",
-                        apply="Check UPS Airline Careers for the next First Officer posting and use the job-alert signup there.",
-                    )
-                    carrier["links"] = [
-                        (label, url) for label, url in carrier["links"] if label != "Apply for First Officer"
-                    ]
-                else:
-                    carrier.update(status="open", label="First Officer hiring")
+def _observed_date(iso_timestamp, today):
+    if not isinstance(iso_timestamp, str):
+        return None
+    try:
+        timestamp = datetime.fromisoformat(iso_timestamp)
+    except ValueError:
+        return None
+    if timestamp.tzinfo is None:
+        return None
+    observed = timestamp.astimezone(LOUISVILLE).date()
+    return observed if observed <= today else None
 
-        monitor_unavailable = result["status"] == "failed"
 
-    if monitor_unavailable:
-        carrier["status_note"] = "Automated recheck unavailable."
+def _source_date(day):
+    return f"{day:%b} {day.day}, {day.year}"
+
+
+def _apply_source_status(carrier, report, checks, today):
+    sources = {}
+    for check in checks:
+        if check["carrier"] != carrier["id"]:
+            continue
+        entry = report["sources"].get(check["id"])
+        if (
+            isinstance(entry, dict)
+            and entry.get("carrier") == carrier["id"]
+            and entry.get("url") == check["url"]
+            and entry.get("reviewed") == carrier["reviewed"]
+            and entry.get("status") in {"ok", "changed", "closed", "failed"}
+        ):
+            sources[check["id"]] = entry
+        else:
+            sources[check["id"]] = {}
+
+    role_checks = ROLE_CHECKS.get(carrier["id"], ())
+    for source_id in role_checks:
+        sources.setdefault(source_id, {})
+    report_date = _observed_date(report.get("checked_at"), today)
+    reviewed = date.fromisoformat(carrier["reviewed"])
+    if application_check := carrier.get("application_check"):
+        _apply_application_check(carrier, sources.setdefault(application_check, {}), reviewed, today)
+
+    last_good_dates = []
+    for source_id in role_checks:
+        entry = sources[source_id]
+        last_good = _observed_date(entry.get("last_good_at"), today)
+        if last_good is None and entry.get("status") == "ok":
+            last_good = report_date
+        last_good_dates.append(last_good)
+    if last_good_dates and all(last_good_dates):
+        carrier["checked"] = max(reviewed, min(last_good_dates)).isoformat()
+
+    changes = [
+        _observed_date(entry.get("change_detected_at"), today) or report_date
+        for entry in sources.values()
+        if entry.get("status") == "changed" or entry.get("change_detected_at")
+    ]
+    verified_closure = application_check and carrier["status"] == "closed"
+    if changes and not verified_closure:
+        flagged_date = max((day for day in changes if day), default=None)
+        note = f"Source change flagged {_source_date(flagged_date)}." if flagged_date else "Source change flagged."
+        carrier.update(status="unknown", label="Source needs review", status_note=note)
+    elif any(entry.get("status", "failed") == "failed" for entry in sources.values()):
+        note = f"Automated recheck unavailable {_source_date(report_date)}." if report_date else "Automated recheck unavailable."
+        carrier["status_note"] = " ".join(filter(None, (carrier.get("status_note"), note)))
+
+
+def _apply_application_check(carrier, result, reviewed, today):
+    proof = result.get("application_proof")
+    if not isinstance(proof, dict):
+        return
+    verification_date = _observed_date(proof.get("checked_at"), today)
+    if not verification_date or verification_date < reviewed:
+        return
+
+    if proof.get("status") == "open":
+        carrier.update(checked=verification_date.isoformat(), status="open", label="First Officer hiring", access="Apply directly")
+    elif proof.get("status") == "closed":
+        carrier.update(
+            checked=verification_date.isoformat(),
+            status="closed",
+            label="First Officer posting closed",
+            access="Job alerts",
+            update="UPS’s public application page marked the Louisville First Officer requisition R26031861 closed when checked.",
+            apply="Check UPS Airline Careers for the next First Officer posting and use the job-alert signup there.",
+            status_note=f"Application closure verified {_source_date(verification_date)}.",
+        )
+        carrier["links"] = [(label, url) for label, url in carrier["links"] if label != "Apply for First Officer"]
 
 
 def _date_label(iso_date):
@@ -92,7 +162,8 @@ def _summary_row(carrier):
         <tr>
           <th scope="row"><a href="#{escape(carrier['id'])}">{escape(carrier['name'])}</a></th>
           <td>{_status(carrier['status'], carrier['label'])}{note}</td>
-          <td>{escape(carrier['hiring_plan'] or 'Unannounced')}</td>
+          <td>{escape(carrier['access'])}</td>
+          <td>{escape(carrier['hiring_plan'] or 'No figure verified')}</td>
           <td>{_date_label(carrier['checked'])}</td>
         </tr>"""
 
@@ -108,11 +179,16 @@ def _carrier_detail(carrier):
         for label, url in carrier["links"]
     )
     slug = escape(carrier["id"])
+    reviewed = carrier.get("reviewed", carrier["checked"])
+    editorial_date = ""
+    if reviewed != carrier["checked"]:
+        editorial_date = f'<p class="careers-meta">Carrier notes reviewed {_date_label(reviewed)}</p>'
     return f"""
       <article class="careers-detail" id="{slug}" aria-labelledby="{slug}-heading">
         <header>
           <h3 id="{slug}-heading">{escape(carrier['name'])}</h3>
-          <p class="careers-meta">{escape(carrier['base'])} · Checked {_date_label(carrier['checked'])}</p>
+          <p class="careers-meta">{escape(carrier['base'])} · Status checked {_date_label(carrier['checked'])}</p>
+          {editorial_date}
           <p class="careers-meta">{_status(carrier['status'], carrier['label'])}</p>
           {_status_note(carrier)}
         </header>
@@ -151,7 +227,7 @@ def hiring_page():
     <div class="careers-page">
       <header class="careers-intro">
         <h1>Pilot hiring tracker</h1>
-        <p>Direct-entry flight deck openings, published minimums and application links for U.S. and international cargo operators.</p>
+        <p>Who’s taking applications, who has hired recently, and what it takes to apply for a seat with each carrier.</p>
         <nav class="careers-jumps" aria-label="Pilot hiring page sections">
           <a href="#us-carriers">U.S. carriers</a>
           <a href="#international-carriers">International carriers</a>
@@ -161,8 +237,8 @@ def hiring_page():
       <section class="careers-overview" aria-labelledby="hiring-overview">
         <h2 id="hiring-overview">At a glance</h2>
         <ul class="careers-legend" aria-label="Status key">
-          <li>{_status('open', 'Open requisition')}</li>
-          <li>{_status('limited', 'Pool or programme')}</li>
+          <li>{_status('open', 'Open job or recent hires')}</li>
+          <li>{_status('limited', 'Intake limited or paused')}</li>
           <li>{_status('closed', 'Confirmed closed or filled')}</li>
           <li>{_status('unknown', 'No listing or unconfirmed')}</li>
         </ul>
@@ -172,6 +248,7 @@ def hiring_page():
               <tr>
                 <th scope="col">Carrier</th>
                 <th scope="col">Status</th>
+                <th scope="col">Application access</th>
                 <th scope="col">Planned hires</th>
                 <th scope="col">Checked</th>
               </tr>
@@ -179,7 +256,7 @@ def hiring_page():
             <tbody>{rows}</tbody>
           </table>
         </div>
-        <p class="careers-note">Statuses reflect the public sources linked below. A check expires after a week without confirmation. When an automated application recheck is unavailable, the last verified result is shown until it expires. “Unannounced” means a current intake figure could not be confirmed from a public source.</p>
+        <p class="careers-note">Planned hires are future headcounts announced by the carrier. Dates and counts for past classes appear in the carrier notes below. Status checks expire after seven days. If an automated application check fails, the last verified result is dated and flagged.</p>
       </section>
       <section class="careers-region" aria-labelledby="us-carriers">
         <h2 id="us-carriers">U.S. carriers</h2>{us_carriers}
@@ -279,28 +356,35 @@ def guides_page():
         <article class="careers-detail">
           <header><h3>Atlas Air</h3></header>
           <div>
-            <p>Atlas’s current public careers materials direct pilots to its job board and talent community. Confirm the sequence, paperwork and any assessment materials with the recruiter when invited.</p>
-            <ul class="careers-source-links"><li><a href="https://www.atlasairworldwide.com/careers/">Atlas Air Careers</a></li></ul>
+            <p>Atlas’s First Officer Talent Community lists license, flight-time and record requirements. It doesn’t publish a current interview sequence. Keep the supporting training records it asks for and confirm the format with the recruiter if invited.</p>
+            <ul class="careers-source-links"><li><a href="https://www.atlasairworldwide.com/careers/job-board/?gh_jid=4194418009">Atlas First Officer Talent Community</a></li></ul>
+          </div>
+        </article>
+        <article class="careers-detail">
+          <header><h3>Kalitta Air</h3></header>
+          <div>
+            <p>Kalitta’s Airline Apps and ADP postings publish different minimums. Compare your experience against the route you use and ask the recruiter for the interview and assessment format if invited.</p>
+            <ul class="careers-source-links"><li><a href="https://www.kalittaair.com/careers">Kalitta Air Careers</a></li><li><a href="hiring.html#kalitta">Kalitta application routes</a></li></ul>
           </div>
         </article>
         <article class="careers-detail">
           <header><h3>Cathay Pacific</h3></header>
           <div>
-            <p>The First Officer selection page lists an online application, initial interview, simulator assessment, panel, ICAO English test and medical. Review the direct-entry page for current requirements. The cadet route has its own selection criteria.</p>
-            <ul class="careers-source-links"><li><a href="https://careers.cathaypacific.com/en/careers/our-teams/pilot/pilot-detail-page">Cathay Flight Crew</a></li></ul>
+            <p>The direct-entry First Officer page lists an online application, initial interview, simulator assessment, panel, ICAO English test and medical. The cadet process includes an English test, computer-based assessment, interviews, group exercise and medical.</p>
+            <ul class="careers-source-links"><li><a href="https://careers.cathaypacific.com/en/careers/our-teams/pilot/pilot-detail-page#tabPilotContent-first-officer-tab">Cathay First Officer selection</a></li><li><a href="https://careers.cathaypacific.com/en/careers/our-teams/pilot/pilot-detail-page#tabPilotContent-cadet-pilot-tab">Cathay Cadet Pilot Programme</a></li></ul>
           </div>
         </article>
         <article class="careers-detail">
           <header><h3>CMA CGM Air Cargo</h3></header>
           <div>
-            <p>The A330F posting describes an initial video or phone call with HR, then technical and HR interviews, a theory test and simulator assessment in Paris, followed by psychometric evaluation.</p>
+            <p>After screening the application, CMA CGM Air Cargo describes a video or phone call with HR, then technical and HR interviews, a theory test and a simulator assessment in Paris. The posting lists a psychometric evaluation as the final stage.</p>
             <ul class="careers-source-links"><li><a href="https://jobs.cmacgm-group.com/job/First-Officer-A330F/121496-en_GB/">CMA CGM A330F posting</a></li></ul>
           </div>
         </article>
         <article class="careers-detail">
           <header><h3>Cargolux</h3></header>
           <div>
-            <p>Cargolux publishes aptitude tests with mandatory online preparation, an assessment center with group exercises and role-play, a simulator screening and an interview with its selection board. It says successful applicants for the screening receive 747 simulator preparation material in advance.</p>
+            <p>Cargolux publishes aptitude tests with mandatory online preparation, an assessment center with group exercises and role-play, a simulator screening and a board interview. It supplies preparation materials for both its 747-8F and 747-400F simulators to invitees.</p>
             <ul class="careers-source-links"><li><a href="https://www.cargolux.com/careers/jobs-in-the-air/requirements-selection-process/">Cargolux selection process</a></li></ul>
           </div>
         </article>
