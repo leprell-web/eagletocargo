@@ -1,5 +1,16 @@
 [
   {
+    "slug": "air-freight-s-new-growth-engine-has-a-washington-problem-9ffa107f",
+    "title": "Air freight’s new growth engine has a Washington problem",
+    "desk": "industry",
+    "carrier": "Industry",
+    "topic": "Industry",
+    "date": "2026-12-04",
+    "source": "The Loadstar",
+    "url": "https://theloadstar.com/air-freights-new-engine-has-a-washington-problem/",
+    "summary": ""
+  },
+  {
     "slug": "cathay-first-wuhan-freighter-service",
     "title": "Cathay Cargo begins its first Wuhan freighter service",
     "desk": "world",
@@ -9,6 +20,17 @@
     "source": "Cathay Group",
     "url": "https://news.cathaypacific.com/the-cathay-group-strengthens-its-chinese-mainland-cargo-network-with-its-first-freighter-service-to-wuhan-8hx3pc",
     "summary": "Air Hong Kong operates the twice-weekly A330 freighter service from Hong Kong, adding about 120 tonnes of weekly capacity to and from Wuhan."
+  },
+  {
+    "slug": "fedex-777-orders-md11-replacement",
+    "title": "FedEx orders 16 Boeing freighters for its MD-11 replacement plan",
+    "desk": "us",
+    "carrier": "FedEx",
+    "topic": "Fleet",
+    "date": "2026-12-01",
+    "source": "FedEx Investor Relations",
+    "url": "https://investors.fedex.com/news-and-events/investor-news/investor-news-details/2026/Update-on-FedEx-MD-11-Replacement-Strategy/default.aspx",
+    "summary": "FedEx expects eight 777Fs through 2029 and eight 777-8Fs from 2032 through 2034. It plans to retire the MD-11 fleet by 2032."
   },
   {
     "slug": "iata-october-air-cargo-demand",
@@ -31,6 +53,17 @@
     "source": "Cathay Group",
     "url": "https://news.cathaypacific.com/the-cathay-group-releases-traffic-figures-for-october-2026-cdlj2j",
     "summary": "Tonnage rose 7.5% year over year as exports from Northeast and Southeast Asia supported demand. Cargo capacity rose 0.5%."
+  },
+  {
+    "slug": "ups-smartways-healthcare-air-freight",
+    "title": "UPS deal would add next-flight-out healthcare logistics",
+    "desk": "us",
+    "carrier": "UPS Airlines",
+    "topic": "Operations",
+    "date": "2026-11-17",
+    "source": "UPS Investor Relations",
+    "url": "https://investors.ups.com/news-events/press-releases/detail/2175/ups-announces-agreement-to-acquire-smartways-logistics",
+    "summary": "UPS agreed to buy Smartways Logistics, whose healthcare network in Australia and New Zealand includes next-available-flight shipping through airline partners."
   },
   {
     "slug": "emirates-virgin-cargo-interline",

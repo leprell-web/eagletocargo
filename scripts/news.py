@@ -65,8 +65,8 @@ CARRIERS = (
 )
 CARRIERS = tuple((desk, carrier, re.compile(pattern)) for desk, carrier, pattern in CARRIERS)
 CARGO = re.compile(
-    r"\b(?:air[ -]?(?:cargo|freight)|airfreight|freighters?|bellyhold|747-8f|777-8f|"
-    r"(?:a350|777|767|747|md-11)f|cargo (?:aviation|airlines?|aircraft|jets?|operations?|"
+    r"\b(?:air[ -]?(?:cargo|freight)|airfreight|freighters?|bellyhold|md[-–]11f?s?|"
+    r"(?:a350|777(?:-8)?|767|747(?:-8)?)-?f|cargo (?:aviation|airlines?|aircraft|jets?|operations?|"
     r"capacity|demand|traffic|volumes?|networks?|flights?|routes?|terminals?|hubs?|tonnage|pilots?|carriers?)|"
     r"(?:electric|autonomous|hybrid-electric) cargo drones?)\b", re.IGNORECASE,
 )
@@ -78,7 +78,7 @@ AIR_OPERATIONS = re.compile(
 )
 TOPICS = (
     ("Hiring", r"\b(?:pilots?|hiring|recruitment)\b"),
-    ("Fleet", r"\b(?:fleet|aircraft orders?|orders?|deliveries|retires?|conversions?|converted|boeing\s+\d|airbus\s+a\d)\b"),
+    ("Fleet", r"\b(?:fleet|aircraft orders?|orders?|deliveries|retires?|conversions?|converted|md[-–]11f?s?|boeing\s+\d|airbus\s+a\d)\b"),
     ("Technology", r"\b(?:drones?|hybrid-electric|electric|autonomous|robotics|digital|technology|automation)\b"),
     ("Traffic", r"\b(?:demand|tonnage|volumes?|traffic|forecasts?|rates|yields)\b"),
     ("Routes", r"\b(?:routes?|networks?|services?|flights?|capacity|connectivity)\b"),
