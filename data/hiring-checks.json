@@ -44,9 +44,9 @@
     "carrier": "kalitta",
     "name": "Kalitta ADP First Officer requisition 2392",
     "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?ccId=19000101_000001&cid=17b87f3e-11d6-434a-b3df-0d83d72f832b&lang=en_US&type=MP&jobId=550062",
-    "rendered": {"loading_text": "Loading... Please wait"},
+    "rendered": {"detail_control": "#recruitment_jobDescription_apply, #recruitment_jobDescription_candidateApply"},
     "required": ["first officer", "2392", "1500 total time minimum", "restricted multi-engine airline pilot certificate", "apply"],
-    "forbidden": ["no longer accepting applications", "no longer available", "this position is closed"]
+    "forbidden": ["no longer accepting applications", "no longer available", "this position is closed", "this position has been filled", "job has been closed"]
   },
   {
     "id": "cathay-flight-crew",

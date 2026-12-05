@@ -102,6 +102,14 @@ def fetch_rendered_text(source):
             listing = content.locator(options.get("selector", "body")).first
             if placeholder := options.get("loading_text"):
                 expect(listing).not_to_contain_text(placeholder, timeout=12_000)
+            if detail_control := options.get("detail_control"):
+                try:
+                    content.locator(detail_control).first.wait_for(state="attached", timeout=15_000)
+                except Error:
+                    visible = listing.inner_text()
+                    if any(normalize(phrase) in normalize(visible) for phrase in source.get("forbidden", ())):
+                        return visible
+                    raise ValueError("The hiring portal did not display the specific requisition")
             try:
                 expect(listing).to_contain_text(source["required"][0], ignore_case=True, timeout=9_000)
             except AssertionError:
