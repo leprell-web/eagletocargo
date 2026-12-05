@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-05T20:57:17.607473+00:00",
+  "checked_at": "2026-12-05T20:59:17.026076+00:00",
   "sources": {
     "ups-application": {
       "carrier": "ups",
@@ -7,13 +7,16 @@
       "url": "https://www.jobs-ups.com/us/en/apply?jobSeqNo=UPBUPSGLOBALR26031861EXTERNALENUS",
       "reviewed": "2026-12-05",
       "definition": "2da978a60cef3d257a0a8517ff4026c6c900c6399bf844db27f7e0c410a03d19",
-      "baseline": null,
-      "fingerprint": null,
-      "last_good_at": null,
+      "baseline": "715fba5680559cefcfe2285a337e78435736109f2f3583825a940219a436fd08",
+      "fingerprint": "715fba5680559cefcfe2285a337e78435736109f2f3583825a940219a436fd08",
+      "last_good_at": "2026-12-05T20:58:49.383574+00:00",
       "change_detected_at": null,
-      "application_proof": null,
-      "status": "failed",
-      "message": "Could not read source: Chromium could not verify the application form"
+      "application_proof": {
+        "status": "open",
+        "checked_at": "2026-12-05T20:58:49.383574+00:00"
+      },
+      "status": "ok",
+      "message": "Rendered role and application form verified"
     },
     "fedex-pilot-careers": {
       "carrier": "fedex",
@@ -23,7 +26,7 @@
       "definition": "113375a8bfad111cf921d1955365e4643079e10c87f1ae090dbb3b822a7ea869",
       "baseline": "533737f8f85c8e908e6aaa62188f6c31b8ff2dadcdc72d8b64921e868525473d",
       "fingerprint": "533737f8f85c8e908e6aaa62188f6c31b8ff2dadcdc72d8b64921e868525473d",
-      "last_good_at": "2026-12-05T20:57:15.682902+00:00",
+      "last_good_at": "2026-12-05T20:58:49.384071+00:00",
       "change_detected_at": null,
       "status": "ok",
       "message": "Source matches expected wording"
@@ -36,7 +39,7 @@
       "definition": "8c60045840d720c8386566f9d1c684e15dc228236a30fa21a3ea376629cfa38e",
       "baseline": "96172adeb1f1014cf006a737b23168f334943cb640f90ada91f466e5d7b799cb",
       "fingerprint": "96172adeb1f1014cf006a737b23168f334943cb640f90ada91f466e5d7b799cb",
-      "last_good_at": "2026-12-05T20:57:15.684177+00:00",
+      "last_good_at": "2026-12-05T20:58:49.384685+00:00",
       "change_detected_at": null,
       "status": "ok",
       "message": "Source matches expected wording"
@@ -47,12 +50,12 @@
       "url": "https://www.atlasairworldwide.com/careers/job-board/?gh_jid=4194418009",
       "reviewed": "2026-12-05",
       "definition": "3edb003584bba6087cc5c406e93971454abeb13a16aa3f1d103f3a0a31f448a3",
-      "baseline": null,
-      "fingerprint": null,
-      "last_good_at": null,
+      "baseline": "b070ea844554da3368b890e7d46ed5e022119333c42f2949ef9707e3a7edd6b2",
+      "fingerprint": "b070ea844554da3368b890e7d46ed5e022119333c42f2949ef9707e3a7edd6b2",
+      "last_good_at": "2026-12-05T20:58:49.385222+00:00",
       "change_detected_at": null,
-      "status": "failed",
-      "message": "Could not read source: Chromium could not read the career page"
+      "status": "ok",
+      "message": "Source matches expected wording"
     },
     "kalitta-first-officer": {
       "carrier": "kalitta",
@@ -65,7 +68,7 @@
       "last_good_at": null,
       "change_detected_at": null,
       "status": "failed",
-      "message": "Could not read source: Chromium could not read the career page"
+      "message": "Could not read source: HTTP 403"
     },
     "kalitta-adp-first-officer": {
       "carrier": "kalitta",
@@ -74,11 +77,11 @@
       "reviewed": "2026-12-05",
       "definition": "89fd34f967749df0a652ce5e4d01674b4c838931f39198266aca4e728d6b6cd2",
       "baseline": null,
-      "fingerprint": null,
+      "fingerprint": "54fe4812367928fd96109dcff382c35ce44b0ceebb860c89c20a27fd425ab26a",
       "last_good_at": null,
-      "change_detected_at": null,
-      "status": "failed",
-      "message": "Could not read source: Chromium could not read the career page"
+      "change_detected_at": "2026-12-05T20:58:50.024041+00:00",
+      "status": "changed",
+      "message": "Expected wording missing: first officer"
     },
     "cathay-flight-crew": {
       "carrier": "cathay",
@@ -86,12 +89,12 @@
       "url": "https://careers.cathaypacific.com/en/careers/our-teams/pilot/pilot-detail-page#tabPilotContent-first-officer-tab",
       "reviewed": "2026-12-05",
       "definition": "ed8c2a7f88918e23155ddf881b2676891d70302f7d895944f97833c580118ee4",
-      "baseline": null,
-      "fingerprint": null,
-      "last_good_at": null,
+      "baseline": "53244507555db78cfcc45f820af49831898346a00f470760c654a6ff5a9d48b1",
+      "fingerprint": "53244507555db78cfcc45f820af49831898346a00f470760c654a6ff5a9d48b1",
+      "last_good_at": "2026-12-05T20:59:00.008945+00:00",
       "change_detected_at": null,
-      "status": "failed",
-      "message": "Could not read source: Chromium could not read the career page"
+      "status": "ok",
+      "message": "Source matches expected wording"
     },
     "cma-a330f": {
       "carrier": "cma-cgm",
@@ -99,12 +102,12 @@
       "url": "https://jobs.cmacgm-group.com/job/First-Officer-A330F/121496-en_GB/",
       "reviewed": "2026-12-05",
       "definition": "762a419308f84825793136df8e676142c6dd5916459a5e5328d278ff61f33f6f",
-      "baseline": null,
-      "fingerprint": null,
-      "last_good_at": null,
+      "baseline": "2aab28c97cadecceae6c5f28abaf7b158957437696476d915c855dcba3e16a44",
+      "fingerprint": "2aab28c97cadecceae6c5f28abaf7b158957437696476d915c855dcba3e16a44",
+      "last_good_at": "2026-12-05T20:59:01.017204+00:00",
       "change_detected_at": null,
-      "status": "failed",
-      "message": "Could not read source: Chromium could not read the career page"
+      "status": "ok",
+      "message": "Source matches expected wording"
     },
     "cargolux-first-officer": {
       "carrier": "cargolux",
@@ -117,7 +120,7 @@
       "last_good_at": null,
       "change_detected_at": null,
       "status": "failed",
-      "message": "Could not read source: Chromium could not read the career page"
+      "message": "Could not read source: Chromium could not read the career page (Locator expected not to contain text 'Loading...')"
     },
     "cargolux-flight-deck-requirements": {
       "carrier": "cargolux",
@@ -127,7 +130,7 @@
       "definition": "4941385f20787acf11e138e2087cf8960c8d954ca18043ef053cea155e2459c8",
       "baseline": "b38d9469333c07c02b4627ee031f0a602739b91f80f286a1248b0e3e4958f4f2",
       "fingerprint": "b38d9469333c07c02b4627ee031f0a602739b91f80f286a1248b0e3e4958f4f2",
-      "last_good_at": "2026-12-05T20:57:16.564371+00:00",
+      "last_good_at": "2026-12-05T20:59:03.557835+00:00",
       "change_detected_at": null,
       "status": "ok",
       "message": "Source matches expected wording"
