@@ -1,25 +1,16 @@
 {
-  "checked_at": "2026-12-05T20:44:34.641347+00:00",
+  "checked_at": "2026-12-05T20:48:31.088785+00:00",
   "sources": {
-    "ups-requisition": {
+    "ups-application": {
       "carrier": "ups",
-      "name": "UPS First Officer R26031861",
-      "url": "https://www.jobs-ups.com/global/en/job/UPBUPSGLOBALR26031861EXTERNALENGLOBAL/First-Officer",
+      "name": "UPS First Officer application R26031861",
+      "url": "https://www.jobs-ups.com/us/en/apply?jobSeqNo=UPBUPSGLOBALR26031861EXTERNALENUS",
       "reviewed": "2026-12-05",
-      "baseline": "1ea2b3b2269321e34d2e479b05ad72767e96c58be2cff2c043eb05d2eef0bb4d",
-      "fingerprint": "1ea2b3b2269321e34d2e479b05ad72767e96c58be2cff2c043eb05d2eef0bb4d",
-      "status": "ok",
-      "message": "Source matches expected wording"
-    },
-    "ups-airline-careers": {
-      "carrier": "ups",
-      "name": "UPS Airline Careers",
-      "url": "https://www.jobs-ups.com/us/en/airline",
-      "reviewed": "2026-12-05",
-      "baseline": "42d03670f33c295f7188904780a9b8b51feaa59e63bc06a5e07b2d50b1c31ef7",
-      "fingerprint": "42d03670f33c295f7188904780a9b8b51feaa59e63bc06a5e07b2d50b1c31ef7",
-      "status": "ok",
-      "message": "Source matches expected wording"
+      "baseline": null,
+      "fingerprint": null,
+      "application_proof": null,
+      "status": "failed",
+      "message": "Could not read source: Chromium could not verify the application form"
     },
     "fedex-pilot-careers": {
       "carrier": "fedex",
