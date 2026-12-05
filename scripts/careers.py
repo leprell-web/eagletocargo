@@ -158,10 +158,13 @@ def _status(color, label):
 
 def _summary_row(carrier):
     note = _status_note(carrier)
+    bid_link = ""
+    if bid := carrier.get("bid"):
+        bid_link = f'<p class="careers-note"><a href="#{escape(carrier["id"])}-bid">{escape(bid["label"])}</a></p>'
     return f"""
         <tr>
           <th scope="row"><a href="#{escape(carrier['id'])}">{escape(carrier['name'])}</a></th>
-          <td>{_status(carrier['status'], carrier['label'])}{note}</td>
+          <td>{_status(carrier['status'], carrier['label'])}{bid_link}{note}</td>
           <td>{escape(carrier['access'])}</td>
           <td>{escape(carrier['hiring_plan'] or 'No figure verified')}</td>
           <td>{_date_label(carrier['checked'])}</td>
@@ -179,6 +182,11 @@ def _carrier_detail(carrier):
         for label, url in carrier["links"]
     )
     slug = escape(carrier["id"])
+    bid_note = ""
+    if bid := carrier.get("bid"):
+        bid_note = f'''<h4 id="{slug}-bid">{escape(bid["heading"])}</h4>
+          <p>{escape(bid["text"])}</p>
+          <p class="careers-note"><a href="{escape(bid["url"])}">{escape(bid["source"])}</a></p>'''
     reviewed = carrier.get("reviewed", carrier["checked"])
     editorial_date = ""
     if reviewed != carrier["checked"]:
@@ -194,6 +202,7 @@ def _carrier_detail(carrier):
         </header>
         <div>
           <p>{escape(carrier['update'])}</p>
+          {bid_note}
           <h4>Published requirements</h4>
           <p>{escape(carrier['requirements'])}</p>
           <h4>How to apply</h4>
