@@ -79,5 +79,67 @@
     "name": "Cargolux published requirements",
     "url": "https://www.cargolux.com/careers/jobs-in-the-air/requirements-selection-process/",
     "required": ["minimum 1500 hours", "second officer flight time is excluded"]
+  },
+  {
+    "id": "emirates-first-officer",
+    "carrier": "emirates",
+    "name": "Emirates First Officer posting",
+    "url": "https://www.emiratesgroupcareers.com/search-and-apply/5/",
+    "rendered": {"detail_control": "a[href*='ApplicationMethods'][href*='jobId=5&']"},
+    "required": ["first officer", "currently flying boeing type", "currently flying airbus fbw", "2,000 hours"],
+    "forbidden": ["this job is no longer available", "no longer accepting applications", "the job has expired"]
+  },
+  {
+    "id": "emirates-first-officer-application",
+    "carrier": "emirates",
+    "name": "Emirates First Officer application",
+    "url": "https://external.emiratesgroupcareers.com/en_US/careersmarketplace/ApplicationMethods?jobId=5&source=CareerWebsite",
+    "rendered": {"detail_control": "#login"},
+    "required": ["first officer", "already registered?", "log in"],
+    "forbidden": ["this job is no longer available", "no longer accepting applications", "the job has expired"]
+  },
+  {
+    "id": "qatar-boeing-first-officer",
+    "carrier": "qatar-airways",
+    "name": "Qatar Airways Boeing First Officer 260000ER",
+    "url": "https://careers.qatarairways.com/global/JobDetail/Type-Rated-First-Officer-Boeing/68123",
+    "rendered": {"selector": "#main", "detail_control": "a[href*='job=260000ER']"},
+    "required": ["type rated first officer boeing", "260000er", "1000 hours", "500 hours"],
+    "forbidden": ["this job is no longer available", "no longer accepting applications", "the job has expired"]
+  },
+  {
+    "id": "qatar-airbus-first-officer",
+    "carrier": "qatar-airways",
+    "name": "Qatar Airways Airbus First Officer 260000GO",
+    "url": "https://careers.qatarairways.com/global/JobDetail/Type-Rated-First-Officer-Airbus/70310",
+    "rendered": {"selector": "#main", "detail_control": "a[href*='job=260000GO']"},
+    "required": ["type rated first officer airbus", "260000go", "1000 hours", "500 hours"],
+    "forbidden": ["this job is no longer available", "no longer accepting applications", "the job has expired"]
+  },
+  {
+    "id": "aerologic-first-officer",
+    "carrier": "aerologic",
+    "name": "AeroLogic 777F First Officer listing",
+    "url": "https://aerologic.aero/career/listing/",
+    "rendered": {"selector": ".job-item:has(a[href*='f739ce93-0afd-45c4-8ad6-c3885b58b2eb'])", "listing_ready": ".job-item"},
+    "required": ["first officer (m/f/x)", "permanent employment", "leipzig", "apply now"]
+  },
+  {
+    "id": "china-airlines-first-officer-registration",
+    "carrier": "china-airlines",
+    "name": "China Airlines First Officer registration",
+    "url": "https://calcfec.china-airlines.com/PilotResume/enDefault.aspx",
+    "rendered": {"detail_control": "#ContentPlaceHolder1_btn_submit"},
+    "required": ["first officer", "1,500 total flight hours", "500 hours on type"],
+    "forbidden": ["no longer accepting applications", "registration is closed"]
+  },
+  {
+    "id": "turkish-airlines-cockpit-listings",
+    "carrier": "turkish-airlines",
+    "name": "Turkish Airlines Cockpit Crew vacancies",
+    "url": "https://careers.turkishairlines.com/en-US/vacant-positions",
+    "rendered": {"selector": "#uk-switcher-8", "read_inactive_panel": true},
+    "required": ["you can get a notification when job postings are published"],
+    "forbidden": ["first officer", "yardımcı pilot", "kaptan pilot"]
   }
 ]

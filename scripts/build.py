@@ -10,6 +10,7 @@ from urllib.parse import quote, urlencode
 from zoneinfo import ZoneInfo
 
 from careers import guides_page, hiring_page, hiring_teaser
+from carriers import directory_page
 from markets import markets_page
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,7 +78,7 @@ def page(file, title, body, active=None, desc=DEFAULT_DESC, photo=None):
 <body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap mastrow"><a class="wordmark" href="{pre}index.html" aria-label="EagletoCargo front page"><span class="wing" aria-hidden="true"><i></i><i></i><i></i></span><span class="logotype">Eagle<em>to</em>Cargo</span></a>
 <div class="mastdate"><time datetime="{NOW.date().isoformat()}">{NOW:%A, %B} {NOW.day}, {NOW.year}</time><span>Air freight news &amp; pilot careers</span></div></div></header>
 <nav class="navshell" aria-label="Sections"><div class="wrap navrow"><button class="mobilemenu" type="button" aria-controls="section-links" aria-expanded="false">Sections</button><ul id="section-links" class="navlinks">{links}</ul><a class="follow" href="https://x.com/EagletoCargo"><b aria-hidden="true">𝕏</b> @EagletoCargo</a></div></nav>
-<main class="wrap sitecontent" id="main">{body}</main><footer class="foot"><div class="wrap"><b>EagletoCargo</b><div class="footlinks"><a href="{pre}ups.html">UPS Watch</a><a href="{pre}about.html">Sources &amp; credits</a><a href="https://x.com/EagletoCargo">@EagletoCargo on X</a></div></div></footer></body></html>'''
+<main class="wrap sitecontent" id="main">{body}</main><footer class="foot"><div class="wrap"><b>EagletoCargo</b><div class="footlinks"><a href="{pre}carriers.html">Carrier directory</a><a href="{pre}ups.html">UPS Watch</a><a href="{pre}about.html">Sources &amp; credits</a><a href="https://x.com/EagletoCargo">@EagletoCargo on X</a></div></div></footer></body></html>'''
     dest = OUT / file
     dest.parent.mkdir(exist_ok=True, parents=True)
     dest.write_text(html, encoding="utf-8")
@@ -121,7 +122,7 @@ def home():
         refreshed = f'<p class="byline">Last feed check · {run:%b} {run.day}, {run.year} · {run:%H:%M %Z}</p>'
     return f'''
 {lead or '<h1 class="article-title">Cargo airline news</h1>'}
-<div class="frontgrid"><section><div class="sectionhead"><h2>Latest dispatches</h2></div><div class="wiretabs" role="group" aria-label="Filter dispatches by desk">{tabs}</div>{wire_rows(selected[:30])}{refreshed}</section>
+<div class="frontgrid"><section><div class="sectionhead"><h2>Latest dispatches</h2><a href="carriers.html">Carrier directory</a></div><div class="wiretabs" role="group" aria-label="Filter dispatches by desk">{tabs}</div>{wire_rows(selected[:30])}{refreshed}</section>
 <aside><section class="asidebox"><h2>Pilot hiring</h2>{hiring_teaser()}<a href="hiring.html" class="textlink">See the full hiring tracker</a></section>
 <section class="ups-pick"><h2>UPS Watch</h2>{ups_panel}<div class="ups-links"><a class="textlink" href="ups.html">All UPS coverage</a><a class="textlink" href="hiring.html#ups">UPS pilot hiring</a></div></section></aside></div>'''
 
@@ -140,7 +141,9 @@ def desk(key, intro, photo=None):
         aside = f'<aside>{photo_block(photo)}<section class="related"><div class="sectionhead"><h2>Industry &amp; tech</h2></div>{wire_rows(picks)}<a class="textlink" href="industry.html">All industry coverage</a></section></aside>'
     if is_ups:
         aside = f'<aside>{photo_block(photo)}<p class="byline"><a class="textlink" href="hiring.html#ups">UPS pilot hiring and application requirements</a></p></aside>'
-    markup = f'<div class="sectionpage"><h1>{e(title)}</h1><p class="intro">{e(intro)}</p><div class="deskgrid"><div class="desklist">{wire_rows(rows,excerpt=True)}</div>{aside}</div></div>'
+    directory = {"us": ("us", "Browse U.S. carriers"), "world": ("international", "Browse international carriers")}.get(key)
+    directory_link = f' <a class="textlink" href="carriers.html#{directory[0]}">{directory[1]}</a>' if directory else ""
+    markup = f'<div class="sectionpage"><h1>{e(title)}</h1><p class="intro">{e(intro)}{directory_link}</p><div class="deskgrid"><div class="desklist">{wire_rows(rows,excerpt=True)}</div>{aside}</div></div>'
     page(key+".html",title,markup,key,desc=intro,photo=photo)
 
 
@@ -173,7 +176,8 @@ def about():
         url = "https://commons.wikimedia.org/wiki/File:" + quote(file)
         credits.append(f'<li id="{key}">{e(caption)} <a href="{url}">{e(author)}, via Wikimedia Commons</a>. Resized and cropped for display under <a href="https://creativecommons.org/licenses/by-sa/{version}/">CC BY-SA {version}</a>.</li>')
     return f'''<div class="sectionpage brief"><h1>Sources &amp; credits</h1><p class="intro">EagletoCargo covers freighter fleets, routes and the cargo flight deck, with a dedicated watch on UPS Airlines.</p>
-<div class="sectionhead"><h2>News and hiring</h2></div><p>Each dispatch carries its source and date. The news desks group carriers by home market. Hourly feed checks add linked headlines from aviation and freight publishers. The fleet report and story briefs are editorial selections. The hiring tracker links to airline postings, recruiting instructions and dated carrier or pilot-union reports on new hires. Each entry shows when its status was checked.</p>
+<div class="sectionhead"><h2>News and hiring</h2></div><p>Each dispatch carries its source and publication date. The U.S. and international desks group carriers by home market. The hourly feeds include Emirates SkyCargo, Lufthansa Cargo, industry publications and regulatory sources. The <a href="carriers.html">carrier directory</a> links to coverage by airline. Editors can select a lead from any desk. Pilot application notices appear in the dispatches and hiring tracker.</p>
+<p>The hiring tracker links to airline postings, recruiting instructions and dated carrier or pilot-union reports. Each entry shows when its status was checked. A forward hiring target carries its own source and timeframe.</p>
 <div class="sectionhead related"><h2>Photography</h2></div><ul class="creditlist">{"".join(credits)}</ul></div>'''
 
 
@@ -186,12 +190,13 @@ def main():
     desk("world","Freighter operators and cargo divisions based outside the United States.","cathay")
     desk("industry","Cargo demand, new aircraft technology and developments across the industry.")
     desk("ups","Fleet deliveries, air hubs and network changes at UPS Airlines.","ups")
+    page("carriers.html", "Carrier directory", directory_page(NEWS, story_url))
     page("hiring.html","Pilot hiring tracker",hiring_page(),"hiring")
     page("guides.html","Pilot career guides",guides_page(),"guides")
     page("markets.html","Markets & corporate posts",markets_page(),"markets")
     page("about.html","Sources & credits",about())
     for row in NEWS: story(row)
-    print(f"Built {len(NEWS)} dispatches and 9 section pages in {OUT}")
+    print(f"Built {len(NEWS)} dispatches and 10 section pages in {OUT}")
 
 
 if __name__ == "__main__":

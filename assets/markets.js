@@ -45,30 +45,39 @@ function tradingViewWidget(type, options, title) {
 }
 
 const quoteSlot = document.querySelector('#market-quotes');
-const quotes = tradingViewWidget('tickers', {
-  symbols: Array.from(securities, ([proName, title]) => ({ proName, title })),
-  isTransparent: true,
-  showSymbolLogo: false,
-  colorTheme: 'light',
-  locale: 'en',
-}, 'Delayed quotes for UPS, FedEx and the Cathay Pacific ADR');
+const quoteSymbols = Array.from(securities, ([proName, title]) => ({ proName, title }));
 quoteSlot.hidden = false;
-quoteSlot.append(quotes.frame);
-quotes.ready.then((loaded) => {
-  if (!loaded) {
-    quoteSlot.hidden = true;
-    quoteSlot.replaceChildren();
-  }
-});
+for (let offset = 0; offset < quoteSymbols.length; offset += 3) {
+  const symbols = quoteSymbols.slice(offset, offset + 3);
+  const quotes = tradingViewWidget('tickers', {
+    symbols,
+    isTransparent: true,
+    showSymbolLogo: false,
+    colorTheme: 'light',
+    locale: 'en',
+  }, `Delayed U.S. dollar quotes for ${symbols.map(({ title }) => title).join(', ')}`);
+  quoteSlot.append(quotes.frame);
+  quotes.ready.then((loaded) => {
+    if (!loaded) {
+      quotes.frame.remove();
+      quoteSlot.hidden = !quoteSlot.childElementCount;
+    }
+  });
+}
 
 const chartSlot = document.querySelector('#market-chart');
 const chartStatus = document.querySelector('#market-chart-status');
-const comparison = document.querySelector('#market-pair');
+const primary = document.querySelector('#market-primary');
+const peer = document.querySelector('#market-peer');
 
 async function renderComparison() {
-  const [first, second] = comparison.value.split(',');
+  const first = primary.value;
+  const second = peer.value;
   const firstName = securities.get(first);
   const secondName = securities.get(second);
+
+  for (const option of primary.options) option.disabled = option.value === second;
+  for (const option of peer.options) option.disabled = option.value === first;
 
   chartStatus.textContent = 'Loading the comparison chart…';
   chartStatus.hidden = false;
@@ -110,7 +119,8 @@ async function renderComparison() {
 }
 
 document.querySelector('#market-pair-control').hidden = false;
-comparison.addEventListener('change', renderComparison);
+primary.addEventListener('change', renderComparison);
+peer.addEventListener('change', renderComparison);
 renderComparison();
 
 const postsForm = document.querySelector('#market-x-form');
@@ -200,11 +210,14 @@ function loadTimelines(widgets, group, timelines) {
 postsForm.hidden = false;
 postsForm.addEventListener('submit', async (event) => {
   event.preventDefault();
-  const allCarriers = postsSource.value === 'all';
-  const options = allCarriers ? Array.from(postsSource.querySelectorAll('optgroup option')) : [postsSource.selectedOptions[0]];
-  const timelines = options.map((option) => createPostTimeline(option, allCarriers ? '400' : '480'));
+  const selection = postsSource.selectedOptions[0];
+  const region = selection.dataset.region;
+  const options = region
+    ? Array.from(postsSource.options).filter((option) => option.dataset.carrierRegion === region)
+    : [selection];
+  const timelines = options.map((option) => createPostTimeline(option, region ? '400' : '480'));
   const group = document.createElement('div');
-  group.className = allCarriers ? 'market-x-timelines market-x-timelines--multiple' : 'market-x-timelines';
+  group.className = region ? 'market-x-timelines market-x-timelines--multiple' : 'market-x-timelines';
   group.append(...timelines.map(({ panel }) => panel));
   postsSlot.replaceChildren(group);
   postsSlot.hidden = false;

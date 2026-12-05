@@ -18,6 +18,11 @@ ROLE_CHECKS = {
     "cathay": ("cathay-flight-crew",),
     "cma-cgm": ("cma-a330f",),
     "cargolux": ("cargolux-first-officer",),
+    "emirates": ("emirates-first-officer", "emirates-first-officer-application"),
+    "qatar-airways": ("qatar-boeing-first-officer", "qatar-airbus-first-officer"),
+    "aerologic": ("aerologic-first-officer",),
+    "china-airlines": ("china-airlines-first-officer-registration",),
+    "turkish-airlines": ("turkish-airlines-cockpit-listings",),
 }
 
 
@@ -240,7 +245,7 @@ def hiring_page():
         <nav class="careers-jumps" aria-label="Pilot hiring page sections">
           <a href="#us-carriers">U.S. carriers</a>
           <a href="#international-carriers">International carriers</a>
-          <a href="guides.html">Résumés &amp; interviews</a>
+          <a href="guides.html">Resumes &amp; interviews</a>
         </nav>
       </header>
       <section class="careers-overview" aria-labelledby="hiring-overview">
@@ -277,14 +282,14 @@ def hiring_page():
 
 
 def guides_page():
-    """Return original résumé and interview preparation guidance."""
+    """Return original resume and interview preparation guidance."""
     return """
     <div class="careers-page careers-guide">
       <header class="careers-intro">
-        <h1>Résumés &amp; interviews</h1>
+        <h1>Resumes &amp; interviews</h1>
         <p>Get your flight time and employment history in order, then prepare for the interview formats each carrier publishes.</p>
         <nav class="careers-jumps" aria-label="Pilot guides page sections">
-          <a href="#pilot-resume">Pilot résumé</a>
+          <a href="#pilot-resume">Pilot resume</a>
           <a href="#interview-prep">Interview practice</a>
           <a href="#carrier-formats">Carrier formats</a>
           <a href="hiring.html">Hiring tracker</a>
@@ -292,12 +297,12 @@ def guides_page():
       </header>
 
       <section aria-labelledby="pilot-resume">
-        <h2 id="pilot-resume">Build a résumé from your logbook</h2>
-        <p>Lead with the qualifications a recruiter will check first. Give your name and contact information, then list your certificate or licence, relevant ratings and medical class. Put the flight-time summary near the top and add the date through which the hours are current.</p>
+        <h2 id="pilot-resume">Build a resume from your logbook</h2>
+        <p>Lead with the qualifications a recruiter will check first. Give your name and contact information, then list your certificate or license, relevant ratings and medical class. Put the flight-time summary near the top and add the date through which the hours are current.</p>
         <ol class="careers-steps">
           <li><strong>Use the carrier’s definitions.</strong> Reconcile your totals with your logbook. Separate total time, pilot in command (PIC), multiengine, turbine and recent time wherever the application asks for them. Categories can overlap. For example, FedEx counts PIC for its minimums as captain or aircraft commander of record.</li>
           <li><strong>Show aircraft, seat and dates.</strong> List employers in reverse chronological order. For each one, show the aircraft, seat and month/year range. If you held a check airman, instructor or special assignment, give it a line and name what you were responsible for.</li>
-          <li><strong>Reconcile the application and résumé.</strong> Match dates and hours across the résumé, airline portal and logbook. Keep a separate complete work history for the application, including any school or employment gaps it asks about. For U.S. roles, review your FAA Pilot Records Database entry if you’re eligible, and follow the airline’s instructions for granting access.</li>
+          <li><strong>Reconcile the application and resume.</strong> Match dates and hours across the resume, airline portal and logbook. Keep a separate complete work history for the application, including any school or employment gaps it asks about. For U.S. roles, review your FAA Pilot Records Database entry if you’re eligible, and follow the airline’s instructions for granting access.</li>
           <li><strong>Open the exported PDF.</strong> Verify that it is readable on a phone, the text can be selected and the contact information is correct. Check the carrier’s file list before submitting supporting records through its application portal.</li>
         </ol>
         <div class="careers-example">
@@ -308,9 +313,9 @@ def guides_page():
           <p><strong>B737 First Officer, Example Air</strong> · May 2023–present<br>
           Fly domestic and international Part 121 trips. Assigned to mentor new first officers on company procedures.</p>
         </div>
-        <ul class="careers-source-links" aria-label="Official résumé resources">
+        <ul class="careers-source-links" aria-label="Official resume resources">
           <li><a href="https://careers.fedex.com/career-areas/pilot/">FedEx minimums and flight-time FAQ</a></li>
-          <li><a href="https://careers.cathaypacific.com/en/careers/application-hints">Cathay’s CV and interview advice</a></li>
+          <li><a href="https://careers.cathaypacific.com/en/careers/application-hints">Cathay’s resume and interview advice</a></li>
           <li><a href="https://prd.faa.gov/">FAA Pilot Records Database</a></li>
         </ul>
       </section>
@@ -380,7 +385,7 @@ def guides_page():
           <header><h3>Cathay Pacific</h3></header>
           <div>
             <p>The direct-entry First Officer page lists an online application, initial interview, simulator assessment, panel, ICAO English test and medical. The cadet process includes an English test, computer-based assessment, interviews, group exercise and medical.</p>
-            <ul class="careers-source-links"><li><a href="https://careers.cathaypacific.com/en/careers/our-teams/pilot/pilot-detail-page#tabPilotContent-first-officer-tab">Cathay First Officer selection</a></li><li><a href="https://careers.cathaypacific.com/en/careers/our-teams/pilot/pilot-detail-page#tabPilotContent-cadet-pilot-tab">Cathay Cadet Pilot Programme</a></li></ul>
+            <ul class="careers-source-links"><li><a href="https://careers.cathaypacific.com/en/careers/our-teams/pilot/pilot-detail-page#tabPilotContent-first-officer-tab">Cathay First Officer selection</a></li><li><a href="https://careers.cathaypacific.com/en/careers/our-teams/pilot/pilot-detail-page#tabPilotContent-cadet-pilot-tab">Cathay cadet pilot program</a></li></ul>
           </div>
         </article>
         <article class="careers-detail">
@@ -395,6 +400,41 @@ def guides_page():
           <div>
             <p>Cargolux publishes aptitude tests with mandatory online preparation, an assessment center with group exercises and role-play, a simulator screening and a board interview. It supplies preparation materials for both its 747-8F and 747-400F simulators to invitees.</p>
             <ul class="careers-source-links"><li><a href="https://www.cargolux.com/careers/jobs-in-the-air/requirements-selection-process/">Cargolux selection process</a></li></ul>
+          </div>
+        </article>
+        <article class="careers-detail">
+          <header><h3>Emirates</h3></header>
+          <div>
+            <p>Emirates describes a remote round with a recorded video interview, psychometric and abstract reasoning tests, and a live panel. The second round in Dubai includes a simulator assessment, Advanced Compass testing and a medical assessment. Emirates asks candidates to bring certified flight-time records.</p>
+            <ul class="careers-source-links"><li><a href="https://www.emiratesgroupcareers.com/pilots/">Emirates pilot selection FAQ</a></li></ul>
+          </div>
+        </article>
+        <article class="careers-detail">
+          <header><h3>Qatar Airways</h3></header>
+          <div>
+            <p>The Boeing and Airbus First Officer postings describe online application and document screening. Reconcile your qualifying jet time, time on type and last flight date with your records. Use your invitation for the interview and assessment sequence.</p>
+            <ul class="careers-source-links"><li><a href="https://careers.qatarairways.com/global/JobDetail/Type-Rated-First-Officer-Boeing/68123">Qatar Airways Boeing First Officer posting</a></li><li><a href="https://careers.qatarairways.com/global/JobDetail/Type-Rated-First-Officer-Airbus/70310">Qatar Airways Airbus First Officer posting</a></li></ul>
+          </div>
+        </article>
+        <article class="careers-detail">
+          <header><h3>AeroLogic</h3></header>
+          <div>
+            <p>The 777F application accepts submissions in English or German and requires fluency in English. Prepare a flight-time breakdown that identifies multipilot, glass-cockpit experience and excludes simulator hours. Confirm interview logistics with the recruiter.</p>
+            <ul class="careers-source-links"><li><a href="https://aerologic.aero/career/listing/">AeroLogic cockpit vacancies</a></li></ul>
+          </div>
+        </article>
+        <article class="careers-detail">
+          <header><h3>China Airlines</h3></header>
+          <div>
+            <p>The domestic commercial pilot route publishes Chinese and English interviews, a simulator test and an overall assessment. Applicants using the English-language First Officer registration should follow the selection instructions they receive for that route.</p>
+            <ul class="careers-source-links"><li><a href="https://calcfec.china-airlines.com/pilotresume/chdefault.aspx">China Airlines domestic pilot selection (Chinese)</a></li><li><a href="https://calcfec.china-airlines.com/PilotResume/enDefault.aspx">China Airlines First Officer registration</a></li></ul>
+          </div>
+        </article>
+        <article class="careers-detail">
+          <header><h3>Turkish Airlines</h3></header>
+          <div>
+            <p>Turkish Airlines lists document verification, aviation English and competency assessments, an interview with HR and the relevant technical team, and a pre-employment medical for its captain and First Officer routes. The role posting and candidate invitation specify the applicable steps.</p>
+            <ul class="careers-source-links"><li><a href="https://careers.turkishairlines.com/en-US/cockpit-crew">Turkish Airlines Cockpit Crew selection</a></li></ul>
           </div>
         </article>
       </section>

@@ -19,6 +19,10 @@ Open [the preview](http://localhost:8000). Set the SITE_URL environment variable
 
 The Update EagletoCargo workflow builds the site on main, by manual dispatch and at 23 minutes past each hour. Choose GitHub Actions in Settings → Pages → Build and deployment. The workflow publishes dist and saves newly discovered news items so shared story links remain available. GitHub may delay scheduled runs.
 
+To use an IONOS domain with the existing publication, save the custom domain in the repository’s Pages settings, then configure the domain’s DNS at IONOS. A `www` CNAME points to `leprell-web.github.io`. An apex domain uses the records in [GitHub’s custom domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). The scheduled job gets the public site URL from GitHub Pages for share links.
+
+If the files themselves will live at IONOS, configure the build’s `SITE_URL` for that address and add deployment of the contents of `dist/` to the IONOS web root after each scheduled build. Use the hosting account’s SFTP credentials stored as GitHub Actions secrets. A one-time upload publishes that edition only. [IONOS SFTP setup](https://www.ionos.com/help/hosting/setting-up-and-managing-ftp-access/creating-an-sftp/ssh-account/)
+
 ## Editing coverage
 
 - News records live in data/news.json. Keep the slug stable when correcting a story. Choose us, world or industry for its desk. Give each item its original source and publication date. The news importer adds headlines and links from public RSS feeds. Editors can add original context in the summary field.
@@ -26,7 +30,7 @@ The Update EagletoCargo workflow builds the site on main, by manual dispatch and
 - Use American English in editorial copy, including “resume,” “license” and “program.” Keep official names and attributed publisher headlines as issued.
 - Pilot hiring records live in data/hiring.json. Recheck the named role and source before editing the status or verification date. Record how a pilot can apply in the access field. When a carrier or its pilot union confirms past hires, include the date, number if available and source in the carrier notes. Reserve hiring_plan for a published future target with a defined time period.
 - The daily hiring monitor checks official career pages against data/hiring-checks.json. It flags changes and temporary outages. The tracker dates each status and shows expired verifications in gray. A past class and a talent-community signup are separate pieces of evidence.
-- The markets page uses TradingView and official X embeds. Add the public carrier-list URL to CORPORATE_X_LIST in scripts/markets.py for a combined timeline. The All carriers view loads the four official timelines together. Individual accounts and the latest linked corporate releases are also available.
+- The markets page uses TradingView and official X embeds. Readers can compare two companies in U.S. dollars or load posts for a region or individual company. The optional CORPORATE_X_LIST setting in scripts/markets.py accepts a public X List. Linked corporate releases come from the news archive.
 
 ## Refresh locally
 

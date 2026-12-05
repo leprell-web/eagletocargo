@@ -98,12 +98,12 @@
     "label": "First Officer closed",
     "checked": "2026-12-05",
     "hiring_plan": null,
-    "update": "Cathay marks its direct-entry First Officer and Second Officer routes closed. The First Officer route can lead to any Cathay fleet, including the 747. The separate Cadet Pilot Programme accepts applications year-round.",
+    "update": "Cathay marks its direct-entry First Officer and Second Officer routes closed. The First Officer route can lead to any Cathay fleet, including the 747. The separate cadet pilot program accepts applications year-round.",
     "requirements": "Cathay lists an eligible ICAO ATPL or a CPL with multiengine instrument rating and same-state ATPL exam credits, a valid Class 1 medical and ICAO English Level 4 or higher. It requires 1,500 total hours and 500 hours as P1, with up to 250 as P1 under supervision. Applicants also need 500 hours on qualifying multi-crew aircraft above 45,000 kg, or 1,500 hours on qualifying multi-crew aircraft above 10,000 kg or with seating for more than 19 passengers. The second route adds a five-year recency requirement based on hours or sectors.",
-    "apply": "Monitor Cathay’s current vacancies for Flight Crew openings. Cadet applicants can use the separate programme application on the Flight Crew page.",
+    "apply": "Monitor Cathay’s current vacancies for Flight Crew openings. Cadet applicants can use the separate application on the Flight Crew page.",
     "links": [
       ["Cathay Flight Crew First Officer", "https://careers.cathaypacific.com/en/careers/our-teams/pilot/pilot-detail-page#tabPilotContent-first-officer-tab"],
-      ["Cathay Cadet Pilot Programme", "https://careers.cathaypacific.com/en/careers/our-teams/pilot/pilot-detail-page#tabPilotContent-cadet-pilot-tab"],
+      ["Cathay cadet pilot program", "https://careers.cathaypacific.com/en/careers/our-teams/pilot/pilot-detail-page#tabPilotContent-cadet-pilot-tab"],
       ["Cathay’s open positions", "https://careers.cathaypacific.com/en/careers/jobs"]
     ]
   },
@@ -119,7 +119,7 @@
     "hiring_plan": null,
     "update": "CMA CGM is accepting applications for its permanent Paris Charles de Gaulle A330F First Officer position, requisition 121496, posted Nov. 25, 2026.",
     "requirements": "The posting asks for a full EASA ATPL(A), an EASA Class 1 medical, 3,000 total hours with 500 on the A330, English proficiency Level 5 or higher and an EU passport. It lists willingness to live near CDG as an advantage.",
-    "apply": "Use Apply now on the job posting to open the form for requisition 121496. The vacancy requests PDFs of your CV and cover letter with your notice period, plus your medical, licence, English proficiency evidence and the last three logbook pages with signed Airbus entries as supplemental documents.",
+    "apply": "Use Apply Now on the job posting to open the form for requisition 121496. The vacancy requests PDFs of your resume and cover letter with your notice period, plus your medical certificate, license, English proficiency evidence and the last three logbook pages with signed Airbus entries as supplemental documents.",
     "links": [
       ["A330F First Officer requisition 121496", "https://jobs.cmacgm-group.com/job/First-Officer-A330F/121496-en_GB/"],
       ["CMA CGM application FAQ", "https://jobs.cmacgm-group.com/CNC/content/FAQ/?locale=en_GB"]
@@ -136,11 +136,105 @@
     "checked": "2026-12-05",
     "hiring_plan": null,
     "update": "The company’s flight-deck vacancy board returned no matching jobs at review. Cargolux publishes its flight-deck selection process year-round.",
-    "requirements": "Cargolux publishes a minimum of 1,500 qualifying multi-pilot, multiengine hours on jets or turboprops above 10 tonnes MTOW or with more than 19 seats. Second Officer time is excluded. It lists an EASA Part-FCL ATPL, a CPL/IR with ATPL theory or a qualifying MPL, plus an EASA Class 1 medical, ICAO English Level 4 and the right to work in Luxembourg. Read the standing requirements for MPL command time, licence transfer and screening requirements.",
-    "apply": "When Cargolux posts a flight-deck position, register on its job board and submit your CV, flight-hours record, pilot licence and medical through the vacancy.",
+    "requirements": "Cargolux publishes a minimum of 1,500 qualifying multi-pilot, multiengine hours on jets or turboprops above 10 metric tons MTOW or with more than 19 seats. Second Officer time is excluded. It lists an EASA Part-FCL ATPL, a CPL/IR with ATPL theory or a qualifying MPL, plus an EASA Class 1 medical, ICAO English Level 4 and the right to work in Luxembourg. Read the standing requirements for MPL command time, license transfer and screening requirements.",
+    "apply": "When Cargolux posts a flight-deck position, register on its job board and submit your resume, flight-hours record, pilot license and medical certificate through the vacancy.",
     "links": [
       ["Cargolux flight-deck vacancy board", "https://careers.peopleclick.eu.com/careerscp/client_cargolux/crew/gateway/searchFromLink.html?com.peopleclick.cp.formdata.FLD_JPM_NON_SEARCHABLE_REQ=2"],
       ["Cargolux requirements and selection", "https://www.cargolux.com/careers/jobs-in-the-air/requirements-selection-process/"]
+    ]
+  },
+  {
+    "id": "emirates",
+    "name": "Emirates / SkyCargo",
+    "access": "Apply directly",
+    "region": "International",
+    "base": "Dubai, United Arab Emirates",
+    "status": "open",
+    "label": "Airline First Officer hiring",
+    "checked": "2026-12-05",
+    "hiring_plan": "1,500+ airline-wide over two years (May 2025 plan)",
+    "update": "Emirates’ First Officer posting offers Boeing 777 and Airbus A350/A380 routes. The listing is airline-wide and makes no commitment to a SkyCargo assignment. Emirates announced a two-year airline-wide target of more than 1,500 pilots in May 2025. It gave no SkyCargo-specific allocation.",
+    "requirements": "For the 777 route, Emirates lists 2,000 qualifying jet hours on aircraft of at least 20 metric tons, 1,000 hours on Boeing type, current Boeing flying and 150 hours on type within 12 months. The A350/A380 route lists 2,000 qualifying jet hours on aircraft of at least 50 metric tons, 1,000 hours on Airbus fly-by-wire aircraft, current Airbus fly-by-wire flying and the same recency. Both list an ICAO ATPL, a Class 1 medical from the same authority and ICAO English Level 4 or higher. Eligible frozen-ATPL holders can be invited under separate conditions.",
+    "apply": "Open the First Officer posting and select Apply. Emirates requests a resume, passport, pilot license and type-rating records, and Class 1 medical certificate. Frozen-ATPL candidates also provide their commercial license and completed ATPL theory results.",
+    "links": [
+      ["Emirates First Officer opening", "https://www.emiratesgroupcareers.com/search-and-apply/5/"],
+      ["Emirates First Officer application", "https://external.emiratesgroupcareers.com/en_US/careersmarketplace/ApplicationMethods?jobId=5&source=CareerWebsite"],
+      ["Emirates pilot careers and selection", "https://www.emiratesgroupcareers.com/pilots/"],
+      ["Emirates’ May 2025 pilot hiring target", "https://www.emirates.com/media-centre/on-world-pilots-day-emirates-commits-to-hiring-1500-aviators/"]
+    ]
+  },
+  {
+    "id": "qatar-airways",
+    "name": "Qatar Airways / Cargo",
+    "access": "Apply directly",
+    "region": "International",
+    "base": "Doha, Qatar",
+    "status": "open",
+    "label": "Airline First Officer hiring",
+    "checked": "2026-12-05",
+    "hiring_plan": null,
+    "update": "Qatar Airways lists two Doha-based, type-rated First Officer roles. The Boeing posting (260000ER) shows May 1, 2027 as its closing date and the Airbus posting (260000GO) shows March 1, 2027. Both are airline flight operations postings and neither promises a Qatar Airways Cargo assignment.",
+    "requirements": "Both list 1,000 hours of qualifying commercial multiengine, multicrew jet time at 30,000 kg MTOW or more and 500 hours on an eligible Boeing or Airbus type. Applicants need recent time on a listed type within 12 months, a current ICAO ATPL or qualifying frozen ATPL with a valid instrument rating, a Class 1 medical from the issuing authority valid at least two months after the start date, and English Level 4 or higher. Check the relevant vacancy for its exact eligible types.",
+    "apply": "Use Apply on the posting for the fleet you qualify for. Each opens a Qatar Airways candidate application for that job reference. Complete the application and upload the requested supporting documents.",
+    "links": [
+      ["Qatar Airways Boeing First Officer 260000ER", "https://careers.qatarairways.com/global/JobDetail/Type-Rated-First-Officer-Boeing/68123"],
+      ["Qatar Airways Airbus First Officer 260000GO", "https://careers.qatarairways.com/global/JobDetail/Type-Rated-First-Officer-Airbus/70310"],
+      ["Qatar Airways pilot openings", "https://careers.qatarairways.com/global/SearchJobs?7330=57893&listFilterMode=1"]
+    ]
+  },
+  {
+    "id": "aerologic",
+    "name": "AeroLogic",
+    "access": "Apply directly",
+    "region": "International",
+    "base": "Leipzig/Halle, Germany",
+    "status": "open",
+    "label": "777F First Officer hiring",
+    "checked": "2026-12-05",
+    "hiring_plan": null,
+    "update": "AeroLogic, the freighter operator jointly owned by DHL Express and Lufthansa Cargo, lists a permanent Leipzig First Officer opening. Its job-specific application names the Boeing 777F.",
+    "requirements": "The application lists EASA-issued CPL(A), MPL(A)/IR MEL with frozen ATPL, or ATPL(A) credentials, and a current medical from an approved examiner. It asks for 500 actual flight hours on qualifying multipilot, glass-cockpit aircraft above 10 metric tons MTOW, fluent English and the right to live and work in the EU.",
+    "apply": "Select Apply Now beside First Officer on AeroLogic’s job board. The employer’s application opens the exact role and asks for submissions in English or German.",
+    "links": [
+      ["AeroLogic First Officer listing and application", "https://aerologic.aero/career/listing/"],
+      ["AeroLogic 777F First Officer application", "https://dluhh.pi-asp.de/bewerber-web/?company=020-FIRMA-ID&tenant=&lang=E#position,id=f739ce93-0afd-45c4-8ad6-c3885b58b2eb,popup=y"],
+      ["AeroLogic company and fleet", "https://aerologic.aero/about-us/"]
+    ]
+  },
+  {
+    "id": "china-airlines",
+    "name": "China Airlines",
+    "access": "Register a pilot profile",
+    "region": "International",
+    "base": "Taiwan",
+    "status": "limited",
+    "label": "First Officer registration",
+    "checked": "2026-12-05",
+    "hiring_plan": null,
+    "update": "China Airlines’ English-language pilot portal accepts First Officer registrations. It gives no dated vacancy or freighter assignment. China Airlines also publishes a separate domestic recruitment route.",
+    "requirements": "The English First Officer route lists an ATPL, 1,500 total flight hours, 500 hours on type, a current Class 1 medical and ICAO English Level 4 or higher. It asks for five years of aviation employment references, or two with a bachelor’s degree, plus an employment certificate and a clean criminal record.",
+    "apply": "Select First Officer, then Join Us on the airline’s online pilot recruitment site to start registration. The airline asks applicants to use its own website and publishes a pilot recruitment email on the page.",
+    "links": [
+      ["China Airlines First Officer registration", "https://calcfec.china-airlines.com/PilotResume/enDefault.aspx"],
+      ["China Airlines domestic pilot recruitment (Chinese)", "https://calcfec.china-airlines.com/pilotresume/chdefault.aspx"]
+    ]
+  },
+  {
+    "id": "turkish-airlines",
+    "name": "Turkish Airlines / Cargo",
+    "access": "Job alerts",
+    "region": "International",
+    "base": "Istanbul, Türkiye",
+    "status": "unknown",
+    "label": "No cockpit vacancy listed",
+    "checked": "2026-12-05",
+    "hiring_plan": null,
+    "update": "The Cockpit Crew tab on Turkish Airlines’ public vacancies page showed no listed openings. Turkish Airlines provides a cockpit recruitment guide for future First Officer and captain vacancies.",
+    "requirements": "Turkish Airlines says it checks licenses, flying experience, education and aviation English, then assesses applicants for the specific position. Use the next published posting for flight-time, rating, nationality and medical criteria.",
+    "apply": "Select Cockpit Crew on the Vacant Positions page. Use the carrier’s job-alert route while the list is empty, then apply through the official posting when a position opens.",
+    "links": [
+      ["Turkish Airlines Cockpit Crew job listings", "https://careers.turkishairlines.com/en-US/vacant-positions"],
+      ["Turkish Airlines Cockpit Crew recruitment guide", "https://careers.turkishairlines.com/en-US/cockpit-crew"]
     ]
   }
 ]

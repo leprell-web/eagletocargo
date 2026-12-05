@@ -2,6 +2,7 @@
 """Add dated cargo headlines and source links from public RSS and Atom feeds."""
 
 import argparse
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from email.utils import parsedate_to_datetime
@@ -11,28 +12,44 @@ import json
 from pathlib import Path
 import re
 import sys
-from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, unquote, urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 
 
 NEWS_PATH = Path(__file__).resolve().parents[1] / "data" / "news.json"
+QATAR_CARGO_RSS = "https://payloadasia.com/?s=Qatar+Airways+Cargo&feed=rss2"
+KOREAN_CARGO_RSS = "https://aircargoweek.com/?s=Korean+Air&feed=rss2"
 FEEDS = (
     ("UPS Investor Relations", "https://investors.ups.com/news-events/press-releases/rss", "ups.com"),
     ("Atlas Air Worldwide", "https://www.atlasairworldwide.com/category/press-releases/feed/", "atlasairworldwide.com"),
     ("FedEx Investor Relations", "https://investors.fedex.com/rss/pressrelease.aspx", "fedex.com"),
     ("Cathay Group", "https://news.cathaypacific.com/feed", "cathaypacific.com"),
+    ("Emirates SkyCargo", "https://www.skycargo.com/media-centre/feed/en", "skycargo.com"),
+    ("Lufthansa Cargo", "https://www.mynewsdesk.com/rss/current_news/98691", "mynewsdesk.com"),
     ("The Loadstar", "https://theloadstar.com/feed/", "theloadstar.com"),
+    ("Payload Asia", QATAR_CARGO_RSS, "payloadasia.com"),
+    ("Air Cargo Week", KOREAN_CARGO_RSS, "aircargoweek.com"),
+    ("Air Cargo News", "https://www.aircargonews.net/feed/", "aircargonews.net"),
+    ("Payload Asia", "https://payloadasia.com/feed/", "payloadasia.com"),
+    ("Air Cargo Week", "https://aircargoweek.com/feed/", "aircargoweek.com"),
+    ("FreightWaves", "https://www.freightwaves.com/news/category/news/modes/aircargo/feed", "freightwaves.com"),
     ("IATA", "https://www.iata.org/api/rss/pressrelease", "iata.org"),
     ("Boeing", "https://investors.boeing.com/rss/pressrelease.aspx", "boeing.com"),
     ("FAA", "https://www.faa.gov/newsroom/press_releases/rss", "faa.gov"),
 )
+FEED_FOCUS = {
+    QATAR_CARGO_RSS: "Qatar Airways Cargo",
+    KOREAN_CARGO_RSS: "Korean Air Cargo",
+}
 SOURCE_CARRIERS = {
     "UPS Investor Relations": ("us", "UPS Airlines"),
     "Atlas Air Worldwide": ("us", "Atlas Air"),
     "FedEx Investor Relations": ("us", "FedEx"),
     "Cathay Group": ("world", "Cathay Cargo"),
+    "Emirates SkyCargo": ("world", "Emirates SkyCargo"),
+    "Lufthansa Cargo": ("world", "Lufthansa Cargo"),
 }
 MAX_FEED_BYTES = 2 * 1024 * 1024
 
@@ -43,29 +60,78 @@ CARRIERS = (
     ("us", "UPS Airlines", r"\bUPS\b|(?i:\bunited parcel service\b)"),
     ("us", "Kalitta Air", r"(?i)\bkalitta air\b"),
     ("us", "Amerijet", r"(?i)\bamerijet\b"),
-    ("us", "ABX Air", r"(?i)\b(?:abx air|air transport services group|atsg)\b"),
+    ("us", "ABX Air", r"(?i)\babx air\b"),
+    ("us", "Air Transport Services Group", r"(?i)\b(?:air transport services group|atsg)\b"),
+    ("us", "Air Transport International", r"(?i)\bair transport international\b"),
     ("us", "Amazon Air", r"(?i)\bamazon air\b"),
+    ("us", "National Airlines", r"\bNational Airlines\b"),
+    ("us", "American Airlines Cargo", r"(?i)\bamerican airlines cargo\b"),
+    ("us", "United Cargo", r"(?i)\bunited (?:cargo|airlines(?: cargo)?)\b"),
     ("us", "Western Global Airlines", r"(?i)\bwestern global (?:airlines|air)\b"),
     ("world", "Cathay Cargo", r"(?i)\b(?:cathay(?: pacific| cargo| group)?|air hong kong)\b"),
-    ("world", "Emirates SkyCargo", r"(?i)\bemirates(?: sky ?cargo)?\b"),
+    ("world", "Emirates SkyCargo", r"(?i)\b(?:emirates(?: sky ?cargo)?|skycargo)\b"),
     ("world", "Qatar Airways Cargo", r"(?i)\bqatar airways(?: cargo)?\b"),
     ("world", "Lufthansa Cargo", r"(?i)\blufthansa(?: cargo)?\b"),
-    ("world", "DHL Aviation", r"(?i)\bdhl(?: express| aviation)?\b"),
-    ("world", "Air France-KLM Cargo", r"(?i)\b(?:air france[-– ]klm|klm cargo|air france cargo)\b"),
+    ("world", "DHL Aviation", r"(?i)\b(?:dhl(?: express| aviation| global forwarding)?|european air transport leipzig)\b"),
+    ("world", "AeroLogic", r"(?i)\baerologic\b"),
+    ("world", "Air France-KLM Cargo", r"(?i)\b(?:air france[\s–-]+klm|(?:air france|klm) cargo|martinair(?: cargo)?|aravel(?: group)?)\b"),
+    ("world", "IAG Cargo", r"(?i)\b(?:iag cargo|british airways(?: cargo)?|ba world cargo|iberia cargo|aer lingus cargo)\b"),
+    ("world", "Swiss WorldCargo", r"(?i)\b(?:swiss world ?cargo|swiss cargo)\b"),
+    ("world", "CMA CGM Air Cargo", r"(?i)\bcma cgm air cargo\b"),
+    ("world", "Maersk Air Cargo", r"(?i)\bmaersk air cargo\b"),
+    ("world", "Challenge Group", r"(?i)\bchallenge (?:group|airlines)\b"),
     ("world", "Nippon Cargo Airlines", r"(?i)\bnippon cargo(?: airlines)?\b"),
+    ("world", "ANA Cargo", r"(?i)\b(?:ana cargo|all nippon airways(?: cargo)?)\b"),
     ("world", "Japan Airlines", r"(?i)\b(?:japan airlines|jal cargo)\b"),
     ("world", "Silk Way West Airlines", r"(?i)\bsilk way(?: west)?(?: airlines)?\b"),
     ("world", "Cargojet", r"(?i)\bcargojet\b"),
     ("world", "Cargolux", r"(?i)\bcargolux\b"),
     ("world", "Air Canada Cargo", r"(?i)\bair canada(?: cargo)?\b"),
+    ("world", "LATAM Cargo", r"(?i)\b(?:latam(?: airlines)? cargo|latam airlines)\b"),
+    ("world", "Avianca Cargo", r"(?i)\bavianca(?: cargo)?\b"),
+    ("world", "Aeroméxico Cargo", r"(?i)\baerom[ée]xico cargo\b"),
     ("world", "Turkish Cargo", r"(?i)\bturkish (?:cargo|airlines)\b"),
     ("world", "Etihad Cargo", r"(?i)\betihad(?: cargo| airways)?\b"),
     ("world", "Singapore Airlines Cargo", r"(?i)\bsingapore airlines(?: cargo)?\b"),
     ("world", "MSC Air Cargo", r"(?i)\bmsc air cargo\b"),
+    ("world", "Korean Air Cargo", r"(?i)\bkorean air(?: cargo)?\b"),
+    ("world", "AIRZETA", r"(?i)\b(?:air ?zeta|air incheon)\b"),
+    ("world", "Air China Cargo", r"(?i)\bair china(?: cargo)?\b"),
+    ("world", "China Southern Cargo", r"(?i)\bchina southern(?: airlines)?(?: cargo| air logistics)?\b"),
+    ("world", "China Airlines Cargo", r"(?i)\bchina airlines(?: cargo)?\b"),
+    ("world", "China Cargo Airlines", r"(?i)\bchina cargo airlines\b"),
+    ("world", "China Eastern Air Logistics", r"(?i)\b(?:china )?eastern air logistics\b"),
+    ("world", "China Eastern Airlines", r"(?i)\bchina eastern(?: airlines)?(?: cargo)?\b(?! air logistics)"),
+    ("world", "EVA Air Cargo", r"(?i)\beva (?:air(?:ways)?(?: cargo)?|cargo)\b"),
+    ("world", "SF Airlines", r"(?i)\b(?:sf airlines|sf express)\b"),
+    ("world", "Ethiopian Cargo", r"(?i)\bethiopian (?:cargo(?: and logistics services)?|airlines(?: cargo)?)\b"),
+    ("world", "Qantas Freight", r"(?i)\bqantas freight\b"),
+    ("world", "MASkargo", r"(?i)\b(?:mas ?kargo|malaysia airlines cargo)\b"),
+    ("world", "IndiGo CarGo", r"(?i)\bindigo cargo\b"),
 )
 CARRIERS = tuple((desk, carrier, re.compile(pattern)) for desk, carrier, pattern in CARRIERS)
+CARGO_OPERATORS = {
+    "ABX Air", "AIRZETA", "AeroLogic", "Air Transport International", "Air Transport Services Group",
+    "Amazon Air", "Amerijet", "Atlas Air", "CMA CGM Air Cargo", "Cargojet", "Cargolux",
+    "Challenge Group", "China Cargo Airlines", "FedEx", "Kalitta Air", "MSC Air Cargo",
+    "Maersk Air Cargo", "Nippon Cargo Airlines", "Silk Way West Airlines", "UPS Airlines",
+    "Western Global Airlines",
+}
+AIRLINE_RESULTS = re.compile(
+    r"\b(?:fleet|capacity|tonnage|earnings|quarterly results|(?:operating|quarterly) profit|revenue)\b",
+    re.IGNORECASE,
+)
+INTEGRATED_OPERATORS = {"Amazon Air", "FedEx", "UPS Airlines"}
+LUFTHANSA_NEWSROOM_HOSTS = {"lufthansa-cargo-ag.mynewsdesk.com", "lufthansa-cargo-ag-com.mynewsdesk.com"}
+PROMOTIONAL_LABELS = {
+    "advertisement", "advertorial", "brand content", "brand studio", "brandstudio",
+    "branded content", "commercial content", "paid content", "paid partnership", "partner content",
+    "partner insight", "partner insights", "partner post", "promoted content", "sponsor", "sponsored",
+    "sponsored article", "sponsored content", "sponsored insight", "sponsored insights", "sponsored post",
+}
 CARGO = re.compile(
-    r"\b(?:air[ -]?(?:cargo|freight)|airfreight|freighters?|bellyhold|md[-–]11f?s?|"
+    r"\b(?:air[ -]?(?:cargo|freight)|freighters?|airlifts?|belly[ -]?hold|md[-–]11f?s?|"
+    r"skycargo|worldcargo|qantas freight|mas ?kargo|"
     r"(?:a350|777(?:-8)?|767|747(?:-8)?)-?f|cargo (?:aviation|airlines?|aircraft|jets?|operations?|"
     r"capacity|demand|traffic|volumes?|networks?|flights?|routes?|terminals?|hubs?|tonnage|pilots?|carriers?)|"
     r"(?:electric|autonomous|hybrid-electric) cargo drones?)\b", re.IGNORECASE,
@@ -101,6 +167,20 @@ def title_key(title):
     return " ".join(re.findall(r"\w+", title.casefold()))
 
 
+def promotional_label(value):
+    label = title_key(value.replace("_", " "))
+    return label in PROMOTIONAL_LABELS or label.startswith(("sponsored by ", "paid for by ", "paid partnership with "))
+
+
+def promotional_metadata(item):
+    labels = []
+    for category in item.findall("{*}category"):
+        labels.extend((category.text or "", category.get("term", ""), category.get("label", "")))
+    for element in item.findall("{*}creator") + item.findall("{*}author"):
+        labels.append(element.findtext("{*}name") or (element.text or ""))
+    return any(promotional_label(value) for value in labels)
+
+
 def date_from_feed(value):
     try:
         return parsedate_to_datetime(value).date()
@@ -111,20 +191,32 @@ def date_from_feed(value):
             return None
 
 
-def classify(title, source):
+def classify(title, source, focus=None):
     mentions = [
         (match.start(), desk, carrier)
         for desk, carrier, pattern in CARRIERS
         if (match := pattern.search(title))
     ]
+    if focus:
+        mentions = [mention for mention in mentions if mention[2] == focus]
+        if not mentions:
+            return None
     source_carrier = SOURCE_CARRIERS.get(source)
-    is_cathay_traffic = source == "Cathay Group" and "traffic figures" in title.lower()
-    related_operations = (mentions or source_carrier) and AIR_OPERATIONS.search(title)
-    if not CARGO.search(title) and not related_operations and not is_cathay_traffic:
-        return None
-    desk, carrier = source_carrier or ("industry", "Industry")
-    if mentions and not source_carrier:
+    if source_carrier:
+        desk, carrier = source_carrier
+    elif mentions:
         _, desk, carrier = min(mentions)
+    else:
+        desk, carrier = "industry", "Industry"
+
+    is_cathay_traffic = source == "Cathay Group" and "traffic figures" in title.lower()
+    named_cargo = bool(mentions and re.search(r"\bcargo\b", title, re.IGNORECASE))
+    cargo_operator = carrier in CARGO_OPERATORS or source == "Lufthansa Cargo"
+    cargo_operations = cargo_operator and AIR_OPERATIONS.search(title)
+    cargo_results = cargo_operator and carrier not in INTEGRATED_OPERATORS and AIRLINE_RESULTS.search(title)
+    dhl_flight = carrier == "DHL Aviation" and re.search(r"\b(?:aircraft|aviation|flights?|flies|flown)\b", title, re.IGNORECASE)
+    if not (CARGO.search(title) or named_cargo or cargo_operations or cargo_results or is_cathay_traffic or dhl_flight):
+        return None
     default_topic = "Industry" if desk == "industry" else "Operations"
     topic = next((name for name, pattern in TOPICS if re.search(pattern, title, re.IGNORECASE)), default_topic)
     return desk, carrier, topic
@@ -139,11 +231,11 @@ def feed_entries(payload, source, feed_url, publisher_domain, earliest, today):
 
     for item in root.findall(".//{*}item") + root.findall("./{*}entry"):
         title_node = item.find("{*}title")
-        if title_node is None:
+        if title_node is None or promotional_metadata(item):
             continue
         title = unescape("".join(title_node.itertext()))
         title = " ".join(re.sub(r"<[^>]+>", " ", title).split())
-        tags = classify(title, source)
+        tags = classify(title, source, focus=FEED_FOCUS.get(feed_url))
         if not tags or not 8 <= len(title) <= 250:
             continue
 
@@ -162,10 +254,19 @@ def feed_entries(payload, source, feed_url, publisher_domain, earliest, today):
             if not original_link or any(char.isspace() for char in original_link):
                 continue
             url = canonical_url(urljoin(feed_url, original_link))
-            hostname = urlsplit(url).hostname or ""
+            parts = urlsplit(url)
+            hostname = parts.hostname or ""
         except ValueError:
             continue
         if hostname != publisher_domain and not hostname.endswith(f".{publisher_domain}"):
+            continue
+        if any(promotional_label(unquote(segment)) for segment in parts.path.split("/")[:-1]):
+            continue
+        if source == "Lufthansa Cargo" and not (
+            hostname in LUFTHANSA_NEWSROOM_HOSTS
+            or (hostname in {"mynewsdesk.com", "www.mynewsdesk.com"}
+                and parts.path.startswith("/lufthansa-cargo-ag/"))
+        ):
             continue
 
         desk, carrier, topic = tags
@@ -196,20 +297,33 @@ def fetch_feed(feed, earliest, today):
 def merge_articles(existing, incoming):
     def url_key(article):
         parts = urlsplit(canonical_url(article["url"]))
-        return (parts.hostname or "").removeprefix("www."), parts.path.rstrip("/"), parts.query
+        host = (parts.hostname or "").removeprefix("www.")
+        path = parts.path.rstrip("/")
+        if host in {"emirates.com", "skycargo.com"} and path.startswith("/media-centre/"):
+            host = "skycargo.com"
+            path = re.sub(r"^/media-centre/en(?:-us)?/", "/media-centre/", path)
+        return host, path, parts.query
 
     urls = {url_key(article) for article in existing}
-    titles = {(title_key(article["title"]), article["date"]) for article in existing}
+    title_publications = defaultdict(list)
+    for article in existing:
+        title_publications[title_key(article["title"])].append((date.fromisoformat(article["date"]), article["source"]))
     slugs = {article["slug"] for article in existing}
     combined = list(existing)
     for article in incoming:
         url = url_key(article)
-        title = title_key(article["title"]), article["date"]
+        title = title_key(article["title"])
+        published = date.fromisoformat(article["date"])
+        source = article["source"]
         slug = article["slug"]
-        if url in urls or title in titles or slug in slugs:
+        syndicated_headline = any(
+            published == prior_date or (source != prior_source and abs(published - prior_date).days <= 2)
+            for prior_date, prior_source in title_publications[title]
+        )
+        if url in urls or slug in slugs or syndicated_headline:
             continue
         urls.add(url)
-        titles.add(title)
+        title_publications[title].append((published, source))
         slugs.add(slug)
         combined.append(article)
     return sorted(combined, key=lambda article: (article["date"], article["slug"]), reverse=True)
@@ -233,15 +347,17 @@ def main():
     successful = 0
     with ThreadPoolExecutor(max_workers=len(FEEDS)) as pool:
         pending = [(feed, pool.submit(fetch_feed, feed, earliest, today)) for feed in FEEDS]
-        for (source, _, _), future in pending:
+        for (source, feed_url, _), future in pending:
+            focus = FEED_FOCUS.get(feed_url)
+            label = f"{source} ({focus})" if focus else source
             try:
                 articles = future.result()
             except (OSError, ValueError, ET.ParseError) as error:
-                print(f"{source}: {error}", file=sys.stderr)
+                print(f"{label}: {error}", file=sys.stderr)
                 continue
             successful += 1
             results.extend(articles)
-            print(f"{source}: {len(articles)} matching stories")
+            print(f"{label}: {len(articles)} matching stories")
 
     if not successful:
         print("No feeds could be read. Preserved the existing news data.", file=sys.stderr)

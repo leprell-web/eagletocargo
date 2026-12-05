@@ -20,7 +20,8 @@
 
 .markets-page h1,
 .markets-page h2,
-.markets-page h3 {
+.markets-page h3,
+.markets-page h4 {
   font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
   font-weight: 700;
   line-height: 1;
@@ -71,6 +72,7 @@
 }
 
 .market-note a,
+.market-local-list a,
 .market-source-links a,
 .market-x-feed a,
 .markets-page .tradingview-widget-copyright a {
@@ -79,6 +81,7 @@
 }
 
 .market-security-list,
+.market-local-list,
 .market-source-list,
 .market-release-list {
   margin: 0;
@@ -126,6 +129,25 @@
 .market-quotes {
   min-height: 5.25rem;
   margin-bottom: 0.55rem;
+  overflow-x: auto;
+}
+
+.market-quotes .tradingview-widget-container {
+  min-width: 42rem;
+}
+
+.market-quotes .tradingview-widget-container + .tradingview-widget-container {
+  border-top: 1px solid var(--market-border);
+}
+
+.market-local-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+}
+
+.market-local-list li {
+  white-space: nowrap;
 }
 
 .markets-page .tradingview-widget-container {
@@ -191,6 +213,7 @@
   color: var(--market-ink);
 }
 
+.market-pair-controls,
 .market-x-form {
   display: flex;
   flex-wrap: wrap;
@@ -206,7 +229,7 @@
   font-weight: 600;
 }
 
-.markets-page :is(a, select, button):focus-visible {
+.markets-page :is(a, select, button, .market-quotes):focus-visible {
   outline: 2px solid var(--market-green);
   outline-offset: 3px;
 }
@@ -241,7 +264,19 @@
 }
 
 .market-source-list {
-  margin-top: 0.9rem;
+  margin-top: 0.55rem;
+}
+
+.market-source-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+  gap: 1.3rem 1.45rem;
+  margin-top: 0.95rem;
+}
+
+.markets-page .market-source-group h4 {
+  color: var(--market-green);
+  font-size: 1.35rem;
 }
 
 .market-source-list li,

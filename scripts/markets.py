@@ -13,14 +13,41 @@ CORPORATE_X_LIST = ""
 SECURITIES = (
     ("UPS", "UPS", "NYSE", "United Parcel Service", "https://www.tradingview.com/symbols/NYSE-UPS/"),
     ("FDX", "FedEx", "NYSE", "FedEx Corporation", "https://investors.fedex.com/stock-information/stock-quote-and-chart/default.aspx"),
-    ("CPCAY", "Cathay Pacific ADR", "OTC", "Cathay Pacific’s U.S. ADR", "https://www.otcmarkets.com/stock/CPCAY/quote"),
+    ("CPCAY", "Cathay Pacific ADR", "OTC", "Cathay Pacific Airways ADR", "https://www.tradingview.com/symbols/OTC-CPCAY/"),
+    ("DHLGY", "DHL Group ADR", "OTC", "DHL Group ADR", "https://www.tradingview.com/symbols/OTC-DHLGY/"),
+    ("DLAKY", "Lufthansa ADR", "OTC", "Deutsche Lufthansa ADR", "https://www.tradingview.com/symbols/OTC-DLAKY/"),
+    ("ICAGY", "IAG ADR", "OTC", "International Airlines Group ADR", "https://www.tradingview.com/symbols/OTC-ICAGY/"),
 )
 
-COMPANIES = (
-    ("UPS", "UPS", "https://about.ups.com/us/en/newsroom.html"),
-    ("FedEx", "FedEx", "https://newsroom.fedex.com/"),
-    ("Atlas Air", "AtlasAirWW", "https://www.atlasairworldwide.com/newsroom/press-releases/"),
-    ("Cathay Cargo", "cathaypacific", "https://www.cathaycargo.com/en-us/news.html"),
+LOCAL_SECURITIES = (
+    ("Cathay Pacific", "HKEX:00293", "HKD", "https://www.tradingview.com/symbols/HKEX-293/"),
+    ("DHL Group", "XETR:DHL", "EUR", "https://www.tradingview.com/symbols/XETR-DHL/"),
+    ("Deutsche Lufthansa", "XETR:LHA", "EUR", "https://www.tradingview.com/symbols/XETR-LHA/"),
+    ("Korean Air", "KRX:003490", "KRW", "https://www.tradingview.com/symbols/KRX-003490/"),
+    ("Turkish Airlines", "BIST:THYAO", "TRY", "https://www.tradingview.com/symbols/BIST-THYAO/"),
+)
+
+COMPANY_GROUPS = (
+    ("us", "U.S. carriers", (
+        ("UPS", "UPS", "https://about.ups.com/us/en/newsroom.html"),
+        ("FedEx", "FedEx", "https://newsroom.fedex.com/"),
+        ("Atlas Air", "AtlasAirWW", "https://www.atlasairworldwide.com/newsroom/press-releases/"),
+    )),
+    ("middle-east", "Middle East and Türkiye", (
+        ("Emirates SkyCargo", "emirates", "https://www.skycargo.com/media-centre/en/"),
+        ("Qatar Airways Cargo", "qatarairways", "https://www.qrcargo.com/s/about-us/press-releases"),
+        ("Turkish Cargo", "TurkishAirlines", "https://www.turkishcargo.com/en/news"),
+    )),
+    ("europe", "Europe", (
+        ("Lufthansa Cargo", "Lufthansa_Cargo", "https://www.lufthansa-cargo.com/en/ci/newsroom"),
+        ("DHL Group", "DHLGlobal", "https://group.dhl.com/en/media-relations/press-releases.html"),
+        ("Cargolux", "Cargolux_Intl", "https://www.cargolux.com/media/media-releases/"),
+        ("IAG Cargo", "", "https://www.iagcargo.com/en/press/"),
+    )),
+    ("east-asia", "East Asia", (
+        ("Cathay Cargo", "cathaypacific", "https://www.cathaycargo.com/en-us/news.html"),
+        ("Korean Air Cargo", "KoreanAir_KE", "https://cargo.koreanair.com/en/cargo-news"),
+    )),
 )
 
 SELECTED_POSTS = (
@@ -44,8 +71,23 @@ CARRIER_NEWSROOMS = {
     "FedEx": ("https://newsroom.fedex.com/", "https://investors.fedex.com/news-and-events/investor-news/"),
     "Atlas Air": ("https://www.atlasairworldwide.com/",),
     "Cathay Cargo": ("https://news.cathaypacific.com/", "https://www.cathaycargo.com/en-us/news/"),
-    "Emirates SkyCargo": ("https://www.emirates.com/media-centre/",),
-    "Lufthansa Cargo": ("https://newsroom.lufthansagroup.com/",),
+    "Emirates SkyCargo": ("https://www.emirates.com/media-centre/", "https://www.skycargo.com/media-centre/"),
+    "Qatar Airways Cargo": ("https://www.qrcargo.com/s/about-us/press-releases/", "https://www.qatarairways.com/press-releases/"),
+    "Turkish Cargo": ("https://www.turkishcargo.com/en/news/",),
+    "Lufthansa Cargo": (
+        "https://newsroom.lufthansagroup.com/",
+        "https://www.lufthansa-cargo.com/",
+        "https://lufthansa-cargo-ag.mynewsdesk.com/",
+        "https://lufthansa-cargo-ag-com.mynewsdesk.com/",
+        "https://www.mynewsdesk.com/lufthansa-cargo-ag/",
+        "https://mynewsdesk.com/lufthansa-cargo-ag/",
+    ),
+    "DHL Group": ("https://group.dhl.com/en/media-relations/press-releases/",),
+    "DHL Express": ("https://group.dhl.com/en/media-relations/press-releases/",),
+    "DHL Aviation": ("https://group.dhl.com/en/media-relations/press-releases/",),
+    "Cargolux": ("https://www.cargolux.com/media/media-releases/",),
+    "IAG Cargo": ("https://www.iagcargo.com/en/press/",),
+    "Korean Air Cargo": ("https://cargo.koreanair.com/", "https://news.koreanair.com/", "https://www.koreanair.com/contents/footer/about-us/newsroom/"),
 }
 
 
@@ -89,6 +131,28 @@ def render_updates(rows):
     )
 
 
+def comparison_options(selected):
+    return "\n".join(
+        f'<option value="{exchange}:{ticker}"{" selected" if ticker == selected else ""}>{escape(name)}</option>'
+        for ticker, name, exchange, _, _ in SECURITIES
+    )
+
+
+def render_carrier_sources(region, carriers):
+    links = []
+    for name, handle, newsroom in carriers:
+        x_link = f'<a href="https://x.com/{handle}">@{handle}</a>' if handle else ""
+        links.append(
+            f'<li><span class="market-company">{escape(name)}</span><span class="market-source-links">'
+            f'{x_link}<a href="{escape(newsroom, quote=True)}" aria-label="{escape(name, quote=True)} newsroom">Newsroom</a>'
+            '</span></li>'
+        )
+    return (
+        f'<div class="market-source-group"><h4>{escape(region)}</h4>'
+        f'<ul class="market-source-list">{"".join(links)}</ul></div>'
+    )
+
+
 def markets_page():
     list_url = corporate_list_url()
     list_option = (
@@ -98,20 +162,26 @@ def markets_page():
     quotes = "\n".join(
         f'<li data-security="{exchange}:{ticker}" data-name="{escape(name, quote=True)}">'
         f'<a href="{escape(url, quote=True)}"><strong>{ticker}</strong> '
-        f'<span class="market-exchange">{exchange}</span><span class="market-issuer">{issuer}</span></a></li>'
+        f'<span class="market-exchange">{exchange} · USD</span><span class="market-issuer">{escape(issuer)}</span></a></li>'
         for ticker, name, exchange, issuer, url in SECURITIES
     )
+    local_quotes = "\n".join(
+        f'<li><a href="{escape(url, quote=True)}">{escape(name)}</a> '
+        f'<span class="market-exchange">{exchange_symbol} · {currency}</span></li>'
+        for name, exchange_symbol, currency, url in LOCAL_SECURITIES
+    )
+    regions = "\n".join(
+        f'<option value="{key}" data-region="{key}">{escape(region)}</option>'
+        for key, region, _ in COMPANY_GROUPS
+    )
     choices = "\n".join(
-        f'<option value="https://x.com/{handle}">{name if name != "Cathay Cargo" else "Cathay Pacific"}</option>'
-        for name, handle, _ in COMPANIES
+        f'<optgroup label="{escape(region, quote=True)} accounts">' + "".join(
+            f'<option value="https://x.com/{handle}" data-carrier-region="{key}">{escape(name)}</option>'
+            for name, handle, _ in carriers if handle
+        ) + '</optgroup>'
+        for key, region, carriers in COMPANY_GROUPS
     )
-    sources = "\n".join(
-        f'<li><span class="market-company">{name}</span><span class="market-source-links">'
-        f'<a href="https://x.com/{handle}">@{handle}</a>'
-        f'<a href="{escape(newsroom, quote=True)}" aria-label="{name} newsroom">Newsroom</a>'
-        f'</span></li>'
-        for name, handle, newsroom in COMPANIES
-    )
+    sources = "\n".join(render_carrier_sources(region, carriers) for _, region, carriers in COMPANY_GROUPS)
     releases = render_updates(recent_releases())
     release_section = (
         f'<h3 class="market-release-heading">From the newsrooms</h3>\n'
@@ -131,26 +201,26 @@ def markets_page():
       <h2 id="market-quotes-heading">Stock quotes</h2>
       <p>Delayed quotes in U.S. dollars.</p>
     </div>
-    <div class="market-quotes" id="market-quotes" hidden></div>
-    <ul class="market-security-list" aria-label="Quote sources">{quotes}</ul>
-    <p class="market-note">Cathay’s quote tracks the <a href="https://www.cathaypacific.com/cx/en_US/investor-relations/stock-information.html">parent company’s U.S. ADR</a>.
-      <a href="https://ir.apollo.com/news-events/press-releases/detail/435/investor-group-led-by-apollo-together-with-j-f-lehman">Atlas Air Worldwide went private in 2023</a>.</p>
+    <div class="market-quotes" id="market-quotes" role="region" aria-label="Scrollable U.S. dollar quotes" tabindex="0" hidden></div>
+    <ul class="market-security-list" aria-label="U.S. dollar quote sources">{quotes}</ul>
+    <p class="market-note">The quotes cover entire companies, including their cargo businesses. ADRs are depositary receipts traded in U.S. dollars.</p>
+    <h3 class="market-release-heading">Local market quotes</h3>
+    <ul class="market-local-list">{local_quotes}</ul>
+    <p class="market-note"><a href="https://ir.apollo.com/news-events/press-releases/detail/435/investor-group-led-by-apollo-together-with-j-f-lehman">Atlas Air Worldwide</a> is privately held.
+      <a href="https://www.emirates.com/english/about-us/financial-transparency/annual-reports/">Emirates</a> and
+      <a href="https://www.almeezan.qa/ClarificationsNoteDetails.aspx?id=16411&amp;language=ar">Qatar Airways</a> are wholly government-owned. These companies have no publicly traded shares.</p>
   </section>
 
   <section class="market-section" aria-labelledby="market-chart-heading">
     <div class="market-section-heading">
       <div>
         <h2 id="market-chart-heading">Relative share-price movement</h2>
-        <p>Percentage change over the selected period.</p>
+        <p>Percentage change in U.S. dollar prices over the selected period, excluding dividends. Exchange rates can affect ADR returns.</p>
       </div>
-      <label class="market-select" id="market-pair-control" hidden>
-        Compare
-        <select id="market-pair">
-          <option value="NYSE:UPS,NYSE:FDX">UPS and FedEx</option>
-          <option value="NYSE:UPS,OTC:CPCAY">UPS and Cathay Pacific ADR</option>
-          <option value="NYSE:FDX,OTC:CPCAY">FedEx and Cathay Pacific ADR</option>
-        </select>
-      </label>
+      <div class="market-pair-controls" id="market-pair-control" hidden>
+        <label class="market-select">Compare <select id="market-primary">{comparison_options("UPS")}</select></label>
+        <label class="market-select">With <select id="market-peer">{comparison_options("FDX")}</select></label>
+      </div>
     </div>
     <div class="market-chart" id="market-chart" hidden></div>
     <p class="market-note" id="market-chart-status" role="status" hidden></p>
@@ -163,9 +233,9 @@ def markets_page():
       <form class="market-x-form" id="market-x-form" hidden>
         <label class="market-select" for="market-x-source">X timeline
           <select id="market-x-source">
-            <option value="all">All carriers</option>
+            <optgroup label="Regions">{regions}</optgroup>
             {list_option}
-            <optgroup label="Carrier accounts">{choices}</optgroup>
+            {choices}
           </select>
         </label>
         <button type="submit">Load posts</button>
@@ -173,7 +243,9 @@ def markets_page():
     </div>
     <div class="market-x-feed" id="market-x-feed" hidden></div>
     <p class="market-note" id="market-x-status" role="status" hidden></p>
-    <ul class="market-source-list" aria-label="Official company channels">{sources}</ul>
+    <h3 class="market-release-heading">Official channels</h3>
+    <p class="market-note">Some cargo divisions use their airline’s corporate X account. <a href="carriers.html">Browse the full carrier directory</a>.</p>
+    <div class="market-source-groups">{sources}</div>
     <h3 class="market-release-heading">Selected posts</h3>
     <ul class="market-release-list">{render_updates(SELECTED_POSTS)}</ul>
     {release_section}

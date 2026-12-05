@@ -100,6 +100,10 @@ def fetch_rendered_text(source):
 
             content = page.frame_locator(options["frame"]).first if "frame" in options else page
             listing = content.locator(options.get("selector", "body")).first
+            if listing_ready := options.get("listing_ready"):
+                content.locator(listing_ready).first.wait_for(state="attached")
+                if not listing.count():
+                    return "The job board displayed other listings but did not show the tracked position."
             if placeholder := options.get("loading_text"):
                 expect(listing).not_to_contain_text(placeholder, timeout=12_000)
             if detail_control := options.get("detail_control"):
