@@ -32,6 +32,16 @@ If the files themselves will live at IONOS, configure the build’s `SITE_URL` f
 - The daily hiring monitor checks official career pages against data/hiring-checks.json. It flags changes and temporary outages. The tracker dates each status and shows expired verifications in gray. A past class and a talent-community signup are separate pieces of evidence.
 - The markets page uses TradingView and official X embeds. Readers can compare two companies in U.S. dollars or load posts for a region or individual company. The optional CORPORATE_X_LIST setting in scripts/markets.py accepts a public X List. Linked corporate releases come from the news archive.
 
+## Rumor Desk
+
+To add a tip, edit `data/rumor-features.json` using the UPS widebody feature as a model. Give the question a unique slug, a date and a status. Describe who raised it, what the public evidence supports, and what would settle it. An attributed public discussion or a tip provided to the editor can start a question. Only describe multiple sources when they actually spoke independently. When a carrier confirms or contradicts a tip, keep its original slug and add an update with the new source. The page has a permanent address and a Share on X link.
+
+For a short link to a public conversation, add its date, source, topic, URL and a neutral headline to `data/rumor-links.json`. The desk labels these editor selections. Editorial features and forum links stay on the Rumor Desk. The homepage lead comes from the news archive.
+
+The hourly workflow checks public board feeds. The desk displays the reachability of each source. Potential bankruptcy and financial-distress discussions require an editorial check against filings or a company statement. To inspect private review candidates on your own computer, run `python3 scripts/rumors.py --review-file /private/path/review.json` with a private path outside the publication. The public workflow does not request that file.
+
+Reddit ended public RSS on November 13, 2026. Editor-selected links can still point directly to public threads. An existing approved Reddit application can use the optional OAuth integration while its access remains valid. Store its `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET` in repository Actions secrets, with `REDDIT_REFRESH_TOKEN` if its authorization uses a refresh token. Set the repository variable `REDDIT_USER_AGENT` to the descriptive identity of the approved application. A previously issued `REDDIT_ACCESS_TOKEN` is also supported until it expires. Reddit announced changes to legacy access beginning January 2027 and ending in March. [Reddit’s transition dates](https://support.reddithelp.com/hc/en-us/articles/55472297340308-Changelog-November-10-2026) · [Reddit Data API](https://support.reddithelp.com/hc/en-us/articles/16160319875092-Reddit-Data-API-Wiki)
+
 ## Refresh locally
 
 ```sh

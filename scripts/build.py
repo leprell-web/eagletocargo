@@ -12,13 +12,14 @@ from zoneinfo import ZoneInfo
 from careers import guides_page, hiring_page, hiring_teaser
 from carriers import directory_page
 from markets import markets_page
+from rumor_desk import rumor_article_page, rumor_desk_page, rumor_features, rumor_url
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dist"
 BASE = os.environ.get("SITE_URL", "").rstrip("/")
 NOW = datetime.now(ZoneInfo("America/Kentucky/Louisville"))
 DESKS = {"us": "U.S. carriers", "world": "International", "industry": "Industry & tech"}
-NAV = [("index", "Front page"), *DESKS.items(), ("hiring", "Pilot hiring"), ("guides", "Career guides"), ("markets", "Markets & posts")]
+NAV = [("index", "Front page"), *DESKS.items(), ("hiring", "Pilot hiring"), ("guides", "Career guides"), ("markets", "Markets & posts"), ("rumors", "Rumor Desk")]
 PHOTOS = {
     "atlas": ("An Atlas Air 747-8F taxis at Huntsville, May 2017.", "formulanone", "Atlas_Air_N854GT_Boeing_747-8F_(34448998950).jpg", "2.0"),
     "ups": ("A UPS 747-8F on approach to Sydney, March 2025.", "Windmemories", "20250307_Boeing_747-8F_of_UPS_(N617UP)_on_final_approach_at_SYD.jpg", "4.0"),
@@ -67,6 +68,7 @@ def page(file, title, body, active=None, desc=DEFAULT_DESC, photo=None):
     links = "".join(f'<li><a href="{pre}{key}.html"' + (' aria-current="page"' if key == active else '') + f'>{e(label)}</a></li>' for key, label in NAV)
     canonical = f'<link rel="canonical" href="{e(BASE)}/{file}"><meta property="og:url" content="{e(BASE)}/{file}">' if BASE else ""
     image = f'<meta property="og:image" content="{e(BASE)}/assets/{photo}.jpg"><meta property="og:image:alt" content="{e(PHOTOS[photo][0])}">' if photo and BASE else ""
+    section_css = f'<link rel="stylesheet" href="{pre}assets/rumors.css">' if active == "rumors" else ""
     heading = title + " | EagletoCargo" if title != "EagletoCargo" else title + " | Cargo airline news"
     html = f'''<!doctype html>
 <html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -74,7 +76,7 @@ def page(file, title, body, active=None, desc=DEFAULT_DESC, photo=None):
 <meta property="og:title" content="{e(title)}"><meta property="og:site_name" content="EagletoCargo">
 <meta property="og:description" content="{e(desc)}"><meta property="og:type" content="{'article' if pre else 'website'}">
 <meta name="twitter:card" content="{'summary_large_image' if image else 'summary'}"><meta name="twitter:site" content="@EagletoCargo">{canonical}{image}
-<link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}assets/site.css"><link rel="stylesheet" href="{pre}assets/careers.css"><script src="{pre}assets/site.js" defer></script></head>
+<link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}assets/site.css"><link rel="stylesheet" href="{pre}assets/careers.css">{section_css}<script src="{pre}assets/site.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap mastrow"><a class="wordmark" href="{pre}index.html" aria-label="EagletoCargo front page"><span class="wing" aria-hidden="true"><i></i><i></i><i></i></span><span class="logotype">Eagle<em>to</em>Cargo</span></a>
 <div class="mastdate"><time datetime="{NOW.date().isoformat()}">{NOW:%A, %B} {NOW.day}, {NOW.year}</time><span>Air freight news &amp; pilot careers</span></div></div></header>
 <nav class="navshell" aria-label="Sections"><div class="wrap navrow"><button class="mobilemenu" type="button" aria-controls="section-links" aria-expanded="false">Sections</button><ul id="section-links" class="navlinks">{links}</ul><a class="follow" href="https://x.com/EagletoCargo"><b aria-hidden="true">𝕏</b> @EagletoCargo</a></div></nav>
@@ -194,9 +196,18 @@ def main():
     page("hiring.html","Pilot hiring tracker",hiring_page(),"hiring")
     page("guides.html","Pilot career guides",guides_page(),"guides")
     page("markets.html","Markets & corporate posts",markets_page(),"markets")
+    page("rumors.html", "Rumor Desk", rumor_desk_page(), "rumors", desc="Public cargo airline discussions and sourced analysis of open fleet and pilot hiring questions.")
+    features = rumor_features()
+    for feature in features:
+        path = rumor_url(feature)
+        body = rumor_article_page(feature)
+        if BASE:
+            share = urlencode({"text": f'Rumor Desk | {feature["title"]}', "url": f"{BASE}/{path}"})
+            body += f'<p class="rumor-share"><a class="textlink" href="https://twitter.com/intent/tweet?{e(share)}">Share this question on X</a></p>'
+        page(path, feature["title"] + " | Rumor Desk", body, "rumors", desc=feature["summary"])
     page("about.html","Sources & credits",about())
     for row in NEWS: story(row)
-    print(f"Built {len(NEWS)} dispatches and 10 section pages in {OUT}")
+    print(f"Built {len(NEWS)} dispatches, {len(features)} rumor features and 11 section pages in {OUT}")
 
 
 if __name__ == "__main__":

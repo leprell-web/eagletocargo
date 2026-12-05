@@ -1,0 +1,176 @@
+"""Render editorial questions and publicly linked cargo aviation discussions."""
+
+from datetime import date, datetime, timezone
+from html import escape as e
+import json
+from pathlib import Path
+from urllib.parse import quote, urlsplit
+
+
+DATA = Path(__file__).resolve().parents[1] / "data"
+
+
+def _read(filename, default):
+    path = DATA / filename
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else default
+
+
+def rumor_features():
+    rows = _read("rumor-features.json", [])
+    if isinstance(rows, dict):
+        rows = rows.get("features", [])
+    return sorted(rows, key=lambda row: row["date"], reverse=True)
+
+
+def rumor_url(row):
+    return f'rumors/{quote(row["slug"], safe="")}.html'
+
+
+def _time(iso):
+    day = date.fromisoformat(iso[:10])
+    return f'<time datetime="{day.isoformat()}">{day:%b} {day.day}, {day.year}</time>'
+
+
+def _check_time(iso):
+    stamp = datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(timezone.utc)
+    return (f'<time datetime="{e(iso)}">{stamp:%b} {stamp.day}, {stamp.year}, '
+            f'{stamp:%H:%M} UTC</time>')
+
+
+def _external_link(url, label, rel=""):
+    parts = urlsplit(url)
+    if parts.scheme not in {"https", "http"} or not parts.hostname or parts.username:
+        return e(label)
+    relation = f' rel="{rel}"' if rel else ""
+    return f'<a href="{e(url)}"{relation}>{e(label)}</a>'
+
+
+def _paragraphs(value):
+    paragraphs = [value] if isinstance(value, str) else value
+    return "".join(f"<p>{e(paragraph)}</p>" for paragraph in paragraphs)
+
+
+def _feature_meta(row):
+    status = row.get("status", "Open question")
+    scope = " · ".join(row[key] for key in ("carrier", "topic") if row.get(key))
+    scope_note = f"<span>{e(scope)}</span>" if scope else ""
+    return (f'<div class="rumor-meta"><span class="rumor-status">{e(status)}</span>'
+            f'{scope_note}{_time(row["date"])}</div>')
+
+
+def _feature_rows(rows):
+    if not rows:
+        return '<p class="rumor-note">There are no editorial questions on the desk yet.</p>'
+    entries = []
+    for row in rows:
+        entries.append(
+            f'<li class="rumor-feature">{_feature_meta(row)}'
+            f'<h3><a href="{e(rumor_url(row))}">{e(row["title"])}</a></h3>'
+            f'<p>{e(row["summary"])}</p></li>'
+        )
+    return f'<ul class="rumor-list">{"".join(entries)}</ul>'
+
+
+def _discussion_rows(rows):
+    if not rows:
+        return '<p class="rumor-note">No public threads are listed. Check source availability for coverage of the latest scan.</p>'
+
+    entries = []
+    for row in sorted(rows, key=lambda item: item["date"], reverse=True):
+        context = " · ".join(row[key] for key in ("carrier", "topic", "source", "selection") if row.get(key))
+        link = _external_link(row["url"], row["title"], rel="ugc nofollow")
+        entries.append(
+            f'<li class="rumor-thread"><h3>{link}</h3>'
+            f'<div class="rumor-meta"><span>{e(context)}</span>{_time(row["date"])}</div></li>'
+        )
+    return f'<ul class="rumor-list">{"".join(entries)}</ul>'
+
+
+def _source_status(data):
+    sources = data.get("sources", [])
+    if not sources:
+        return '<p class="rumor-note">Public-source checks are pending.</p>'
+
+    latest_check = data.get("checked_at")
+    heading = f'<p class="rumor-note">Last scan {_check_time(latest_check)}</p>' if latest_check else ""
+    items = []
+    for source in sources:
+        status = {"ok": "Reached", "unavailable": "Unavailable"}.get(source["status"], "Waiting for a check")
+        name = _external_link(source["url"], source["name"])
+        date_checked = source.get("checked_at")
+        checked = f" · {_check_time(date_checked)}" if date_checked else ""
+        detail = source.get("detail") or source.get("limit")
+        detail_note = f'<p class="rumor-note">{e(detail)}</p>' if detail else ""
+        items.append(f'<li><p>{name}</p><p class="rumor-note">{status}{checked}</p>'
+                     f'{detail_note}</li>')
+    info = ('<p class="rumor-note">Checks cover public feeds and indexes. A feed can miss recent, private, '
+            'or unindexed threads.</p>')
+    return f'{heading}<ul class="rumor-list rumor-source-status">{"".join(items)}</ul>{info}'
+
+
+def rumor_desk_page():
+    """Return the rumors index body."""
+    discussions = _read("rumor-discussions.json", {})
+    current = {row["url"].rstrip("/"): row for row in discussions.get("discussions", [])}
+    for row in _read("rumor-links.json", []):
+        current[row["url"].rstrip("/")] = dict(row, selection="Editor’s selection")
+    return ('''<div class="sectionpage rumor-desk"><h1>Rumor Desk</h1>
+<p class="intro">Open questions about cargo aviation and a watch on what pilots and aviation communities are discussing.</p>
+<div class="rumor-layout">
+  <div>
+    <section class="rumor-block"><div class="sectionhead"><h2>Open questions</h2></div>'''
+            f'{_feature_rows(rumor_features())}</section>'
+            '''<section class="rumor-block rumor-discussions"><div class="sectionhead"><h2>Public discussions</h2></div>
+<p class="rumor-note">These links open third-party conversations. Treat claims in those threads as unverified.</p>
+<p class="rumor-note">For bankruptcy or restructuring tips, editors check company statements and court filings before publishing a claim.</p>'''
+            f'{_discussion_rows(current.values())}</section></div>'
+            '''<aside class="rumor-block rumor-monitor"><div class="sectionhead"><h2>Source checks</h2></div>'''
+            f'{_source_status(discussions)}</aside></div></div>')
+
+
+def _citations(sources):
+    if not sources:
+        return ""
+    links = "".join(
+        f'<li>{_external_link(item["url"], item["label"])}</li>' for item in sources
+    )
+    return f'<ul class="rumor-citations">{links}</ul>'
+
+
+def _comparison(options):
+    if not options:
+        return ""
+
+    entries = []
+    for option in options:
+        entries.append(
+            f'<section class="rumor-option"><h3>{e(option["name"])}</h3>'
+            f'<dl><dt>Operational advantages</dt><dd>{_paragraphs(option["advantages"])}</dd>'
+            f'<dt>Tradeoffs</dt><dd>{_paragraphs(option["tradeoffs"])}</dd></dl>'
+            f'{_citations(option.get("sources", []))}</section>'
+        )
+    return ('<section class="rumor-block"><div class="sectionhead"><h2>Aircraft options</h2></div>'
+            f'<div class="rumor-options">{"".join(entries)}</div></section>')
+
+
+def rumor_article_page(row):
+    """Return the body of a permanent editorial rumors article."""
+    context = row.get("context", [])
+    watch = row.get("what_to_watch")
+    updated = row.get("updated")
+    updated_note = f'<p class="rumor-note">Updated {_time(updated)}</p>' if updated else ""
+    watch_section = (
+        '<section class="rumor-block rumor-prose"><div class="sectionhead"><h2>What to watch</h2></div>'
+        f'{_paragraphs(watch)}</section>' if watch else ""
+    )
+    citations = _citations(row.get("sources", []))
+    sources_section = (
+        '<section class="rumor-block rumor-sources" id="sources"><div class="sectionhead"><h2>Sources</h2></div>'
+        f'{citations}</section>' if citations else ""
+    )
+    return ('''<article class="sectionpage rumor-article">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../rumors.html">Rumor Desk</a></nav>'''
+            f'{_feature_meta(row)}<h1 class="article-title">{e(row["title"])}</h1>'
+            f'<p class="intro">{e(row["summary"])}</p>{updated_note}'
+            f'<div class="rumor-prose">{_paragraphs(context)}</div>'
+            f'{_comparison(row.get("options", []))}{watch_section}{sources_section}</article>')

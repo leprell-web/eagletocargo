@@ -1,0 +1,115 @@
+.rumor-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.rumor-desk .sectionhead,
+.rumor-article .sectionhead {
+  border-color: #9b6d33;
+}
+
+.rumor-block { margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+.rumor-list { list-style: none; padding: 0; margin: 0; }
+
+.rumor-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .8rem;
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+.rumor-status {
+  color: #724817;
+  font-weight: 750;
+}
+
+.rumor-note {
+  color: var(--muted);
+  font-size: .94rem;
+}
+
+.rumor-feature,
+.rumor-thread {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.rumor-feature h3 {
+  font: 600 clamp(1.7rem, 3vw, 2.35rem)/1.09 var(--serif);
+  letter-spacing: -.024em;
+  margin: .45rem 0 .3rem;
+  max-width: 32ch;
+}
+
+.rumor-feature p { max-width: 62ch; }
+.rumor-thread h3 { font: 680 1.08rem/1.28 var(--sans); }
+.rumor-thread .rumor-meta { margin-top: .25rem; }
+
+.rumor-monitor {
+  padding: 0 1rem 1rem;
+  background: #f4f1e9;
+}
+
+.rumor-monitor .sectionhead {
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+}
+
+.rumor-source-status {
+  margin: .45rem 0 .75rem;
+}
+
+.rumor-source-status li {
+  padding: .55rem 0;
+  border-bottom: 1px solid #d5ccbb;
+}
+
+.rumor-source-status li > :first-child { font-weight: 650; }
+.rumor-article .intro { margin: 0 0 1.2rem; }
+.rumor-discussions > .rumor-note + .rumor-note { margin-top: .4rem; }
+.rumor-article:has(+ .rumor-share) { margin-bottom: 0; }
+
+.rumor-share {
+  margin: 0 0 3rem;
+  padding-top: .7rem;
+  border-top: 1px solid var(--rule);
+  max-width: 46rem;
+}
+
+.rumor-prose {
+  max-width: 46rem;
+  margin-bottom: 1.8rem;
+}
+
+.rumor-prose > p {
+  margin: 0 0 .9rem;
+  font: 400 1.22rem/1.5 var(--serif);
+}
+
+.rumor-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: start;
+  gap: 1.2rem clamp(1.2rem, 3vw, 2.5rem);
+}
+
+.rumor-option {
+  border-top: 1px solid var(--rule);
+  padding-top: .8rem;
+}
+
+.rumor-option h3 { font-size: 2rem; }
+.rumor-option dl { margin: .5rem 0 0; }
+.rumor-option dt { font-weight: 700; }
+.rumor-option dd { margin: .15rem 0 .85rem; }
+.rumor-option dd p + p { margin-top: .65rem; }
+.rumor-citations { margin: .25rem 0 0; padding-left: 1.1rem; }
+.rumor-citations li + li { margin-top: .35rem; }
+
+@media (max-width: 730px) {
+  .rumor-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}

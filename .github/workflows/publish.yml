@@ -31,6 +31,17 @@ jobs:
           else
             echo "::warning::The news feeds could not be read. Publishing the previous dispatches."
           fi
+      - name: Check public discussion boards
+        env:
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          REDDIT_REFRESH_TOKEN: ${{ secrets.REDDIT_REFRESH_TOKEN }}
+          REDDIT_ACCESS_TOKEN: ${{ secrets.REDDIT_ACCESS_TOKEN }}
+          REDDIT_USER_AGENT: ${{ vars.REDDIT_USER_AGENT }}
+        run: |
+          if ! python3 scripts/rumors.py; then
+            echo "::warning::Discussion monitor reported a problem. Continuing with its latest saved results."
+          fi
       - name: Decide whether to check hiring sources
         id: hiring
         run: |
@@ -73,7 +84,18 @@ jobs:
         run: python3 scripts/build.py
       - name: Save new stories and hiring source checks
         run: |
-          git add data/news.json
+          # Reddit API listings belong to this edition only.
+          python3 - <<'PYTHON'
+          import json, pathlib
+          path = pathlib.Path("data/rumor-discussions.json")
+          state = json.loads(path.read_text())
+          rows = state["discussions"]
+          board_links = [row for row in rows if not row["source"].startswith("Reddit · ")]
+          if len(rows) != len(board_links):
+              state["discussions"] = board_links
+              path.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n")
+          PYTHON
+          git add data/news.json data/rumor-discussions.json
           if test -f data/hiring-monitor.json; then git add data/hiring-monitor.json; fi
           if ! git diff --cached --quiet; then
             if test -f data/refresh.json; then git add data/refresh.json; fi

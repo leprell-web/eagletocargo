@@ -1,0 +1,90 @@
+[
+  {
+    "slug": "ups-next-widebody-freighter",
+    "title": "Would a Boeing 777 or an Airbus A350F fit UPS?",
+    "date": "2026-12-05",
+    "status": "Open question",
+    "carrier": "UPS Airlines",
+    "topic": "Fleet planning",
+    "summary": "FedEx signed for eight 777Fs and eight 777-8Fs. Atlas chose the A350F. For UPS, the differences show up in the delivery dates, the number of pallet positions and what fits through the cargo door.",
+    "context": [
+      "When FedEx announced its Boeing deal on December 1, readers on r/aviation began asking what UPS might buy next. As of December 5, we could find no public UPS order for any of these three aircraft and no announced date for a decision.",
+      "UPS’s September 30 fleet table lists 278 aircraft owned or operated, including 52 Airbus A300-600s and 30 Boeing 747-8Fs. The only outstanding orders in the table were nine 767-300s. Separately, UPS had already taken delivery of nine 767-300s that year and had begun returning aircraft leased after the MD-11 retirement.",
+      "The question for a larger twin is which lanes would fill it. An express flight can run out of pallet positions before it reaches its weight limit, and waiting for more freight can mean missing the sort at the other end. UPS lists 34 main-deck pallet positions and a nose door for long freight on its 747-8F. The three twins considered here use side doors, which matters on a route that sees those loads."
+    ],
+    "options": [
+      {
+        "name": "Boeing 777F",
+        "advantages": "The current 777F already flies scheduled freight. UPS could evaluate its performance on comparable routes and use an established market for training and heavy maintenance. The main deck takes 27 standard 96-by-125-inch pallets. Boeing lists a maximum gross structural payload of 107 metric tons and about 5,000 nautical miles at that load.",
+        "tradeoffs": "It has less main-deck volume than the 777-8F. An in-service design still requires an available aircraft. FedEx expects its eight through 2029. UPS would need delivery slots of its own.",
+        "sources": [
+          {
+            "label": "Boeing freighter specifications",
+            "url": "https://www.boeing.com/commercial/freighters"
+          },
+          {
+            "label": "Boeing 777F main-deck arrangement, page 32",
+            "url": "https://www.boeing.com/content/dam/boeing/boeingdotcom/commercial/airports/acaps/777_2lr_3er_f.pdf#page=32"
+          }
+        ]
+      },
+      {
+        "name": "Boeing 777-8F",
+        "advantages": "Boeing lists 31 main-deck pallet positions and 17% more cargo volume than the current 777F. On a long lane where boxes fill the deck before the airplane reaches its weight limit, that extra space could be more valuable to UPS than the increase in payload. Boeing lists 118 metric tons maximum gross structural payload and 5,000 nautical miles at 110 metric tons.",
+        "tradeoffs": "The 777-8F has yet to enter service. Boeing’s third-quarter filing put first delivery about two years after its planned 2027 delivery of the passenger 777-9, implying about 2029. FedEx scheduled its own eight for 2032 through 2034. UPS would need a delivery slot and enough traffic in both directions to pay for the larger aircraft.",
+        "sources": [
+          {
+            "label": "Boeing 777-8F specifications",
+            "url": "https://www.boeing.com/commercial/freighters"
+          },
+          {
+            "label": "FedEx delivery windows",
+            "url": "https://investors.fedex.com/news-and-events/investor-news/investor-news-details/2026/Update-on-FedEx-MD-11-Replacement-Strategy/default.aspx"
+          },
+          {
+            "label": "Boeing third-quarter filing and 777X timetable",
+            "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm"
+          }
+        ]
+      },
+      {
+        "name": "Airbus A350F",
+        "advantages": "The A350F is Airbus’s purpose-built long-haul freighter. Its roughly 4.3-meter-wide main-deck door could make awkward loads easier to handle. Airbus lists 30 main-deck pallet positions, up to 111 metric tons of payload and 4,700 nautical miles at 109 metric tons. Atlas’s order for 20 gives the aircraft a direct U.S. cargo comparison.",
+        "tradeoffs": "The A350F first flew on September 29, 2026. Airbus targets the second half of 2027 for entry into service. For UPS, introducing it would mean training crews and mechanics and stocking parts for a new type. Its value would depend on how often UPS could sell the extra door clearance or fill those pallet positions.",
+        "sources": [
+          {
+            "label": "Airbus A350F specifications",
+            "url": "https://mediaassets.airbus.com/pm_38_896_896586-fls8gppngk.pdf?fileName=airbus-a350-family-facts-and-figures-april-2026.pdf#page=2"
+          },
+          {
+            "label": "Airbus flight-test and delivery update",
+            "url": "https://mediaassets.airbus.com/pm_38_946_946371-m2y4s6v7cr.pdf?fileName=aero-notes-71-november-2026.pdf#page=1"
+          },
+          {
+            "label": "Atlas Air’s A350F order",
+            "url": "https://www.atlasairworldwide.com/2026/03/atlas-air-worldwide-places-landmark-order-for-20-airbus-a350f-aircraft/"
+          }
+        ]
+      }
+    ],
+    "what_to_watch": "The first useful evidence would be a named UPS order, a lease commitment, or an update to its fleet table. Aircraft count and delivery dates would help answer whether the aim was near-term capacity or longer-term replacement. All three types would require UPS training and maintenance investment. The manufacturers quote range at different payloads. Winds, reserves and runway limits also affect how much a given flight can carry.",
+    "sources": [
+      {
+        "label": "The December 1 public discussion on r/aviation",
+        "url": "https://www.reddit.com/r/aviation/comments/1ya83wh/fedex_has_ordered_the_7778f/"
+      },
+      {
+        "label": "UPS third-quarter filing on 767 deliveries and leased capacity",
+        "url": "https://investors.ups.com/sec-filings/all-sec-filings/content/0001628280-26-070246/ups-20260930.htm"
+      },
+      {
+        "label": "UPS third-quarter financial statements, Aircraft Fleet worksheet",
+        "url": "https://investors.ups.com/_assets/_744cda6bb687048fd16eaf139ac25fb9/ups/db/1111/11042/file/2026+Q3+Financial+Info+for+Website.xlsx"
+      },
+      {
+        "label": "UPS Air Cargo aircraft dimensions and pallet positions",
+        "url": "https://aircargo.ups.com/en-us/aircraft"
+      }
+    ]
+  }
+]

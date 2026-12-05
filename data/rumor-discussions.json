@@ -1,0 +1,87 @@
+{
+  "checked_at": "2026-12-05T22:32:53Z",
+  "sources": [
+    {
+      "name": "Airline Pilot Central · Cargo",
+      "url": "https://www.airlinepilotforums.com/cargo/",
+      "checked_at": "2026-12-05T22:32:53Z",
+      "status": "ok"
+    },
+    {
+      "name": "Airline Pilot Central · UPS",
+      "url": "https://www.airlinepilotforums.com/ups/",
+      "checked_at": "2026-12-05T22:32:53Z",
+      "status": "ok"
+    },
+    {
+      "name": "Airline Pilot Central · FedEx",
+      "url": "https://www.airlinepilotforums.com/fedex/",
+      "checked_at": "2026-12-05T22:32:53Z",
+      "status": "ok"
+    },
+    {
+      "name": "Airline Pilot Central · Atlas/Polar",
+      "url": "https://www.airlinepilotforums.com/atlas-polar/",
+      "checked_at": "2026-12-05T22:32:53Z",
+      "status": "ok"
+    },
+    {
+      "name": "Airline Pilot Central · Kalitta",
+      "url": "https://www.airlinepilotforums.com/kalitta-companies/",
+      "checked_at": "2026-12-05T22:32:53Z",
+      "status": "ok"
+    },
+    {
+      "name": "FlightAware Discussions",
+      "url": "https://discussions.flightaware.com/latest",
+      "checked_at": "2026-12-05T22:32:53Z",
+      "status": "ok"
+    },
+    {
+      "name": "Reddit · r/flying",
+      "url": "https://www.reddit.com/r/flying/",
+      "checked_at": "2026-12-05T22:32:53Z",
+      "status": "unavailable",
+      "detail": "Reddit API access required"
+    },
+    {
+      "name": "Reddit · r/AirlinePilots",
+      "url": "https://www.reddit.com/r/AirlinePilots/",
+      "checked_at": "2026-12-05T22:32:53Z",
+      "status": "unavailable",
+      "detail": "Reddit API access required"
+    },
+    {
+      "name": "Reddit · r/aviation",
+      "url": "https://www.reddit.com/r/aviation/",
+      "checked_at": "2026-12-05T22:32:53Z",
+      "status": "unavailable",
+      "detail": "Reddit API access required"
+    },
+    {
+      "name": "Reddit · r/Atlas_Air",
+      "url": "https://www.reddit.com/r/Atlas_Air/",
+      "checked_at": "2026-12-05T22:32:53Z",
+      "status": "unavailable",
+      "detail": "Reddit API access required"
+    }
+  ],
+  "discussions": [
+    {
+      "date": "2026-12-01",
+      "source": "Airline Pilot Central · FedEx",
+      "url": "https://www.airlinepilotforums.com/showthread.php?t=153954",
+      "carrier": "FedEx",
+      "title": "FedEx freighter fleet discussion",
+      "topic": "Fleet"
+    },
+    {
+      "date": "2026-11-28",
+      "source": "Airline Pilot Central · FedEx",
+      "url": "https://www.airlinepilotforums.com/showthread.php?t=153946",
+      "carrier": "FedEx",
+      "title": "FedEx pilot hiring and staffing discussion",
+      "topic": "Hiring"
+    }
+  ]
+}
