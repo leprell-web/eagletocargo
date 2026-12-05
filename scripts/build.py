@@ -14,7 +14,7 @@ from markets import markets_page
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dist"
 BASE = os.environ.get("SITE_URL", "").rstrip("/")
-NOW = datetime.now(ZoneInfo("America/Louisville"))
+NOW = datetime.now(ZoneInfo("America/Kentucky/Louisville"))
 DESKS = {"us": "U.S. carriers", "world": "International", "industry": "Industry & tech"}
 NAV = [("index", "Front page"), *DESKS.items(), ("hiring", "Pilot hiring"), ("guides", "Career guides"), ("markets", "Markets & posts")]
 FEATURE = "atlas-nippon-cargo-747-partnership"
@@ -82,7 +82,9 @@ def wire_rows(rows, **options):
 
 def home():
     feature = next(row for row in NEWS if row["slug"] == FEATURE)
-    ups = next(row for row in NEWS if row["carrier"].startswith("UPS"))
+    ups_rows = [row for row in NEWS if row["carrier"].startswith("UPS")]
+    ups = ups_rows[0]
+    ups_pick = next((r for r in ups_rows[1:] if r["topic"] == "Fleet"), ups)
     selected = [r for r in NEWS if r != feature]
     tabs = "".join(f'<button type="button" data-filter="{key}" aria-pressed="{str(key == "all").lower()}">{e(label)}</button>' for key,label in [("all","All desks"),*DESKS.items()])
     refresh_file = ROOT / "data" / "refresh.json"
@@ -95,7 +97,7 @@ def home():
 <section class="lead">{photo_block("atlas",href=story_url(feature))}<div class="leadtext"><div class="slugline">Fleet report</div><h1><a href="{story_url(feature)}">{e(feature["title"])}</a></h1><p class="standfirst">{e(feature["summary"])}</p><p class="byline">{e(feature["source"])}<span>·</span>{story_date(feature)}</p><a class="textlink" href="{story_url(feature)}">Read the brief</a></div></section>
 <div class="frontgrid"><section><div class="sectionhead"><h2>Latest dispatches</h2></div><div class="wiretabs" role="group" aria-label="Filter dispatches by desk">{tabs}</div>{wire_rows(selected[:30])}{refreshed}</section>
 <aside><section class="asidebox"><h2>Pilot hiring</h2>{hiring_teaser()}<a href="hiring.html" class="textlink">See the full hiring tracker</a></section>
-<section class="ups-pick"><h2>UPS Watch</h2>{photo_block("ups",href="ups.html")}<h3><a href="{story_url(ups)}">{e(ups["title"])}</a></h3><div class="ups-links"><a class="textlink" href="ups.html">All UPS coverage</a><a class="textlink" href="hiring.html#ups">UPS pilot hiring</a></div></section></aside></div>'''
+<section class="ups-pick"><h2>UPS Watch</h2>{photo_block("ups",href="ups.html")}<h3><a href="{story_url(ups_pick)}">{e(ups_pick["title"])}</a></h3><div class="ups-links"><a class="textlink" href="ups.html">All UPS coverage</a><a class="textlink" href="hiring.html#ups">UPS pilot hiring</a></div></section></aside></div>'''
 
 
 def desk(key, intro, photo=None):

@@ -227,7 +227,7 @@ def main():
     existing = json.loads(args.output.read_text(encoding="utf-8")) if args.output.exists() else []
     if not isinstance(existing, list):
         parser.error("article JSON must be a list")
-    today = args.as_of or datetime.now(ZoneInfo("America/Louisville")).date()
+    today = args.as_of or datetime.now(ZoneInfo("America/Kentucky/Louisville")).date()
     earliest = today - timedelta(days=args.max_age_days)
     results = []
     successful = 0
