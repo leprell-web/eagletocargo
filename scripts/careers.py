@@ -291,6 +291,7 @@ def guides_page():
         <nav class="careers-jumps" aria-label="Pilot guides page sections">
           <a href="#pilot-resume">Pilot resume</a>
           <a href="#interview-prep">Interview practice</a>
+          <a href="#pilot-hiring-resources">Pilot hiring resources</a>
           <a href="#carrier-formats">Carrier formats</a>
           <a href="hiring.html">Hiring tracker</a>
         </nav>
@@ -349,6 +350,29 @@ def guides_page():
           <p>“The crew received an amended load sheet close to departure. I was the first officer. I told the captain the figures had changed and coordinated a fresh cross-check with dispatch. We delayed pushback until both pilots had reviewed the corrected paperwork. Afterward, we agreed to call out late revisions immediately in the departure briefing.”</p>
           <p class="careers-note">Fictional practice answer. Use an event you can discuss in your own words.</p>
         </div>
+      </section>
+
+      <section aria-labelledby="pilot-hiring-resources">
+        <h2 id="pilot-hiring-resources">Pilot hiring resources</h2>
+        <p>Use the airline’s careers page to confirm the opening, requirements and application route. Paid coaching and memberships are optional.</p>
+        <dl class="careers-practice">
+          <div>
+            <dt><a href="https://emeraldcoastinterviewconsulting.com/pilot-interview-prep/">Emerald Coast Interview Consulting</a></dt>
+            <dd>Commercial interview prep with online lessons, live group practice and individual coaching.</dd>
+          </div>
+          <div>
+            <dt><a href="https://spitfireelite.com/">Spitfire Elite</a></dt>
+            <dd>Commercial mock interviews, coaching, and application and resume reviews. Its <a href="https://spitfireelite.com/resume-templates">civilian and military pilot resume templates</a> are free with email signup.</dd>
+          </div>
+          <div>
+            <dt><a href="https://www.airlineapps.com/jobs/">Airline Apps pilot jobs</a></dt>
+            <dd>Application portal for participating airlines. Single applications are free. An optional paid membership adds tools for managing multiple applications.</dd>
+          </div>
+          <div>
+            <dt><a href="https://prd.faa.gov/">FAA Pilot Records Database</a></dt>
+            <dd>Eligible U.S. pilots can review their records and authorize a prospective employer to view them.</dd>
+          </div>
+        </dl>
       </section>
 
       <section class="careers-region" aria-labelledby="carrier-formats">
