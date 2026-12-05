@@ -2,7 +2,7 @@
 
 [Read the publication](https://leprell-web.github.io/eagletocargo/) · [UPS Watch](https://leprell-web.github.io/eagletocargo/ups.html) · [Pilot hiring tracker](https://leprell-web.github.io/eagletocargo/hiring.html)
 
-A GitHub Pages publication for cargo airline news and pilot careers. UPS has a permanent front-page headline, a dedicated archive and the first entry in the hiring tracker.
+A GitHub Pages publication for cargo airline news and pilot careers. UPS Watch has its own archive and a spot below the day's lead.
 
 ## Preview
 
@@ -22,7 +22,8 @@ The Update EagletoCargo workflow builds the site on main, by manual dispatch and
 ## Editing coverage
 
 - News records live in data/news.json. Keep the slug stable when correcting a story. Choose us, world or industry for its desk. Give each item its original source and publication date. The news importer adds headlines and links from public RSS feeds. Editors can add original context in the summary field.
-- The front page leads with a UPS brief when one has appeared in the past seven days. Otherwise it leads with the newest story that has a carrier photo. UPS Watch links to another UPS headline and the complete UPS archive. Aircraft photos are dated archive images. Attribution and license links appear in Sources & credits.
+- Choose a major development for the lead by adding a short ISO date in `lead_through` to its news record. The selection expires on that date at the end of the Louisville day, or after its first week of publication, whichever comes first. The default lead is the latest eligible news from any desk. Recruiting listings run in the dispatches and the hiring tracker. A story can lead with or without an aircraft photo. Photo captions give the date and credit.
+- Use American English in editorial copy, including “resume,” “license” and “program.” Keep official names and attributed publisher headlines as issued.
 - Pilot hiring records live in data/hiring.json. Recheck the named role and source before editing the status or verification date. Record how a pilot can apply in the access field. When a carrier or its pilot union confirms past hires, include the date, number if available and source in the carrier notes. Reserve hiring_plan for a published future target with a defined time period.
 - The daily hiring monitor checks official career pages against data/hiring-checks.json. It flags changes and temporary outages. The tracker dates each status and shows expired verifications in gray. A past class and a talent-community signup are separate pieces of evidence.
 - The markets page uses TradingView and official X embeds. Add the public carrier-list URL to CORPORATE_X_LIST in scripts/markets.py for a combined timeline. The All carriers view loads the four official timelines together. Individual accounts and the latest linked corporate releases are also available.

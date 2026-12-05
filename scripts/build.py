@@ -4,6 +4,7 @@ from html import escape as e
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 from urllib.parse import quote, urlencode
 from zoneinfo import ZoneInfo
@@ -28,18 +29,23 @@ NEWS = sorted(json.loads((ROOT / "data/news.json").read_text()), key=lambda row:
 CARRIER_PHOTOS = {"UPS Airlines": "ups", "Atlas Air": "atlas", "FedEx": "fedex", "Cathay Cargo": "cathay"}
 
 
-def front_page_lead():
-    candidates = [row for row in NEWS if row["carrier"] in CARRIER_PHOTOS]
-    for row in candidates:
-        age = (NOW.date() - date.fromisoformat(row["date"])).days
-        if age > 7:
-            break
-        if row["carrier"] == "UPS Airlines" and row["summary"]:
+RECRUITING = re.compile(
+    r"\b(?:hiring|recruiting|recruitment|vacanc(?:y|ies)|job openings?|now accepting applications)\b"
+    r"|\b(?:pilot|first officer|captain) applications?\b", re.IGNORECASE
+)
+
+
+def front_page_lead(rows, today):
+    eligible = [row for row in rows if row["date"] <= today.isoformat()
+                and row["topic"] not in {"Hiring", "Pilot hiring"}
+                and not RECRUITING.search(row["title"])]
+    for row in eligible:
+        if row.get("lead_through", "") >= today.isoformat() and (today - date.fromisoformat(row["date"])).days <= 7:
             return row
-    return candidates[0]
+    return next(iter(eligible), None)
 
 
-LEAD = front_page_lead()
+LEAD = front_page_lead(NEWS, NOW.date())
 
 
 def format_date(iso, short=False):
@@ -62,7 +68,7 @@ def page(file, title, body, active=None, desc=DEFAULT_DESC, photo=None):
     image = f'<meta property="og:image" content="{e(BASE)}/assets/{photo}.jpg"><meta property="og:image:alt" content="{e(PHOTOS[photo][0])}">' if photo and BASE else ""
     heading = title + " | EagletoCargo" if title != "EagletoCargo" else title + " | Cargo airline news"
     html = f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(heading)}</title><meta name="description" content="{e(desc)}">
 <meta property="og:title" content="{e(title)}"><meta property="og:site_name" content="EagletoCargo">
 <meta property="og:description" content="{e(desc)}"><meta property="og:type" content="{'article' if pre else 'website'}">
@@ -96,14 +102,16 @@ def wire_rows(rows, **options):
 
 def home():
     feature = LEAD
-    lead_image = CARRIER_PHOTOS[feature["carrier"]]
     ups_rows = [row for row in NEWS if row["carrier"].startswith("UPS")]
-    ups = next((row for row in ups_rows if row != feature), ups_rows[0])
-    ups_pick = next((r for r in ups_rows if r not in (ups, feature) and r["topic"] == "Fleet"), ups)
-    if lead_image == "ups":
-        ups_panel = wire_rows([row for row in ups_rows if row not in (ups, feature)][:3])
-    else:
-        ups_panel = f'{photo_block("ups",href="ups.html")}<h3><a href="{story_url(ups_pick)}">{e(ups_pick["title"])}</a></h3>'
+    ups_panel = wire_rows([row for row in ups_rows if row != feature][:2])
+    lead = ""
+    if feature:
+        lead_image = CARRIER_PHOTOS.get(feature["carrier"])
+        picture = photo_block(lead_image, href=story_url(feature)) if lead_image else ""
+        summary = f'<p class="standfirst">{e(feature["summary"])}</p>' if feature["summary"] else ""
+        action = (f'<a class="textlink" href="{story_url(feature)}">Read the brief</a>' if summary else
+                  f'<a class="textlink" href="{e(feature["url"])}">Read at {e(feature["source"])}</a>')
+        lead = f'''<section class="lead{' lead-copy' if not picture else ''}">{picture}<div class="leadtext"><div class="slugline">{e(feature["topic"])}</div><h1><a href="{story_url(feature)}">{e(feature["title"])}</a></h1>{summary}<p class="byline">{e(feature["source"])}<span>·</span>{story_date(feature)}</p>{action}</div></section>'''
     selected = [r for r in NEWS if r != feature]
     tabs = "".join(f'<button type="button" data-filter="{key}" aria-pressed="{str(key == "all").lower()}">{e(label)}</button>' for key,label in [("all","All desks"),*DESKS.items()])
     refresh_file = ROOT / "data" / "refresh.json"
@@ -112,8 +120,7 @@ def home():
         run = datetime.fromisoformat(json.loads(refresh_file.read_text())["checked"]).astimezone(NOW.tzinfo)
         refreshed = f'<p class="byline">Last feed check · {run:%b} {run.day}, {run.year} · {run:%H:%M %Z}</p>'
     return f'''
-<div class="spotlight"><a href="ups.html"><strong>UPS Watch</strong></a><a href="{story_url(ups)}">{e(ups["title"])}</a><small>{story_date(ups)}</small></div>
-<section class="lead">{photo_block(lead_image,href=story_url(feature))}<div class="leadtext"><div class="slugline">{e(feature["topic"])}</div><h1><a href="{story_url(feature)}">{e(feature["title"])}</a></h1><p class="standfirst">{e(feature["summary"])}</p><p class="byline">{e(feature["source"])}<span>·</span>{story_date(feature)}</p><a class="textlink" href="{story_url(feature)}">Read the brief</a></div></section>
+{lead or '<h1 class="article-title">Cargo airline news</h1>'}
 <div class="frontgrid"><section><div class="sectionhead"><h2>Latest dispatches</h2></div><div class="wiretabs" role="group" aria-label="Filter dispatches by desk">{tabs}</div>{wire_rows(selected[:30])}{refreshed}</section>
 <aside><section class="asidebox"><h2>Pilot hiring</h2>{hiring_teaser()}<a href="hiring.html" class="textlink">See the full hiring tracker</a></section>
 <section class="ups-pick"><h2>UPS Watch</h2>{ups_panel}<div class="ups-links"><a class="textlink" href="ups.html">All UPS coverage</a><a class="textlink" href="hiring.html#ups">UPS pilot hiring</a></div></section></aside></div>'''
@@ -174,7 +181,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     shutil.copytree(ROOT / "assets", OUT / "assets", dirs_exist_ok=True)
     (OUT / ".nojekyll").touch()
-    page("index.html","EagletoCargo",home(),"index",photo=CARRIER_PHOTOS[LEAD["carrier"]])
+    page("index.html","EagletoCargo",home(),"index",photo=CARRIER_PHOTOS.get(LEAD["carrier"]) if LEAD else None)
     desk("us","Fleet, network and operating news from U.S.-based cargo carriers.","fedex")
     desk("world","Freighter operators and cargo divisions based outside the United States.","cathay")
     desk("industry","Cargo demand, new aircraft technology and developments across the industry.")

@@ -41,10 +41,11 @@
     "date": "2026-12-03",
     "source": "Cathay Group",
     "url": "https://news.cathaypacific.com/the-cathay-group-strengthens-its-chinese-mainland-cargo-network-with-its-first-freighter-service-to-wuhan-8hx3pc",
-    "summary": "Cathay says its first scheduled Wuhan freighter service began December 2. Air Hong Kong operates the A330 twice a week, adding about 120 tonnes of weekly capacity to and from Wuhan."
+    "summary": "Cathay says its first scheduled Wuhan freighter service began December 2. Air Hong Kong operates the A330 twice a week, adding about 120 metric tons of weekly capacity to and from Wuhan."
   },
   {
     "slug": "fedex-777-orders-md11-replacement",
+    "lead_through": "2026-12-06",
     "title": "FedEx agrees to buy 16 Boeing freighters to replace MD-11s",
     "desk": "us",
     "carrier": "FedEx",
@@ -67,14 +68,14 @@
   },
   {
     "slug": "cathay-october-cargo-traffic",
-    "title": "Cathay Cargo reports 162,747 tonnes for October",
+    "title": "Cathay Cargo reports 162,747 metric tons for October",
     "desk": "world",
     "carrier": "Cathay Cargo",
     "topic": "Traffic",
     "date": "2026-11-18",
     "source": "Cathay Group",
     "url": "https://news.cathaypacific.com/the-cathay-group-releases-traffic-figures-for-october-2026-cdlj2j",
-    "summary": "Tonnage rose 7.5% from a year earlier, supported by exports from Northeast and Southeast Asia. Available freight tonne-kilometres rose 0.5%."
+    "summary": "Tonnage rose 7.5% from a year earlier, supported by exports from Northeast and Southeast Asia. Cargo capacity rose 0.5%."
   },
   {
     "slug": "ups-smartways-healthcare-air-freight",
@@ -129,7 +130,7 @@
     "date": "2026-11-10",
     "source": "Emirates Media Centre",
     "url": "https://www.emirates.com/media-centre/emirates-skycargo-introduces-new-freighter-service-connecting-milan-with-new-york/",
-    "summary": "Emirates scheduled the weekly Malpensa–JFK freighter for a December 5 start, with roughly 100 tonnes of capacity per flight."
+    "summary": "Emirates scheduled the weekly Malpensa–JFK freighter for a December 5 start, with roughly 100 metric tons of capacity per flight."
   },
   {
     "slug": "fedex-october-2026-pilot-hires",
