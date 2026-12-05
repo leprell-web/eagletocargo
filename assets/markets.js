@@ -153,59 +153,85 @@ function xWidgets() {
   return xScript;
 }
 
-postsForm.hidden = false;
-postsForm.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  const url = postsSource.value;
-  const label = postsSource.selectedOptions[0].textContent;
+function createPostTimeline(option, height) {
+  const label = option.textContent;
+  const panel = document.createElement('section');
+  panel.className = 'market-x-panel';
+  const heading = document.createElement('h3');
+  heading.textContent = label;
+
   const feed = document.createElement('div');
   const link = document.createElement('a');
   link.className = 'twitter-timeline';
-  link.href = url;
-  link.dataset.height = '480';
+  link.href = option.value;
+  link.dataset.height = height;
   link.dataset.dnt = 'true';
   link.textContent = `Open ${label} on X`;
   feed.append(link);
-  postsSlot.replaceChildren(feed);
+  panel.append(heading, feed);
+  return { panel, feed, link, label };
+}
+
+function loadTimelines(widgets, group, timelines) {
+  return new Promise((resolve) => {
+    const observer = new MutationObserver(checkFrames);
+    const timer = window.setTimeout(finish, 9000);
+
+    function checkFrames() {
+      if (timelines.every(({ feed }) => feed.querySelector('iframe'))) finish();
+    }
+
+    function finish() {
+      observer.disconnect();
+      window.clearTimeout(timer);
+      resolve(timelines.map(({ feed }) => feed.querySelector('iframe')));
+    }
+
+    observer.observe(group, { childList: true, subtree: true });
+    try {
+      widgets.load(group);
+      checkFrames();
+    } catch {
+      finish();
+    }
+  });
+}
+
+postsForm.hidden = false;
+postsForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const allCarriers = postsSource.value === 'all';
+  const options = allCarriers ? Array.from(postsSource.querySelectorAll('optgroup option')) : [postsSource.selectedOptions[0]];
+  const timelines = options.map((option) => createPostTimeline(option, allCarriers ? '400' : '480'));
+  const group = document.createElement('div');
+  group.className = allCarriers ? 'market-x-timelines market-x-timelines--multiple' : 'market-x-timelines';
+  group.append(...timelines.map(({ panel }) => panel));
+  postsSlot.replaceChildren(group);
   postsSlot.hidden = false;
   postsStatus.textContent = 'Loading posts from X…';
   postsStatus.hidden = false;
 
-  let observer;
-  let timeout;
+  let frames = [];
   try {
     const widgets = await xWidgets();
-    if (!postsSlot.contains(feed)) return;
-
-    const rendered = new Promise((resolve, reject) => {
-      function markRendered() {
-        const iframe = feed.querySelector('iframe');
-        if (iframe) {
-          iframe.title = `${label} posts on X`;
-          resolve();
-          return true;
-        }
-        return false;
-      }
-      if (markRendered()) return;
-
-      observer = new MutationObserver(markRendered);
-      observer.observe(feed, { childList: true, subtree: true });
-      timeout = window.setTimeout(() => {
-        reject(new Error('The X timeline did not load.'));
-      }, 9000);
-      widgets.load(feed);
-    });
-
-    await rendered;
-    if (postsSlot.contains(feed)) postsStatus.hidden = true;
+    if (!postsSlot.contains(group)) return;
+    frames = await loadTimelines(widgets, group, timelines);
   } catch {
-    if (postsSlot.contains(feed)) {
-      feed.replaceChildren(link);
-      postsStatus.textContent = 'The embedded timeline is unavailable here. The account and newsroom links are still available.';
-    }
-  } finally {
-    observer?.disconnect();
-    window.clearTimeout(timeout);
+    // Account links remain usable when the embed script is blocked.
   }
+  if (!postsSlot.contains(group)) return;
+
+  timelines.forEach(({ feed, link, label }, index) => {
+    const iframe = frames[index];
+    if (iframe) {
+      iframe.title = `${label} posts on X`;
+    } else {
+      link.removeAttribute('class');
+      feed.replaceChildren(link);
+    }
+  });
+  const loadedCount = frames.filter(Boolean).length;
+  const allLoaded = loadedCount === timelines.length;
+  postsStatus.hidden = allLoaded;
+  postsStatus.textContent = allLoaded ? '' : 'Use the account links to open any unavailable timelines on X.';
 });

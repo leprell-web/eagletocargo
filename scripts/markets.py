@@ -2,6 +2,8 @@
 
 from datetime import date
 from html import escape
+import json
+from pathlib import Path
 import re
 
 
@@ -21,16 +23,34 @@ COMPANIES = (
     ("Cathay Cargo", "cathaypacific", "https://www.cathaycargo.com/en-us/news.html"),
 )
 
-SELECTED_RELEASES = (
-    ("2026-12-03", "FedEx", "FedEx explains how its teams prepare for winter weather disruptions",
-     "https://newsroom.fedex.com/newsroom/europe-english/fedex-prepares-for-the-holiday-peak-ai-and-meteorologists-help-anticipate-disruption"),
-    ("2026-11-24", "Cathay Cargo", "Cathay Cargo and DSV sign three-year sustainable aviation fuel deal",
-     "https://www.cathaycargo.com/en-us/news/20261124-1.html"),
-    ("2026-11-21", "Atlas Air", "Atlas’s Martin Drew discusses widebody freighters and the 2027 outlook",
-     "https://www.atlasairworldwide.com/2026/11/martin-drew-in-the-news-stat-times/"),
-    ("2026-11-17", "UPS", "UPS agrees to acquire Australia and New Zealand healthcare logistics provider Smartways",
-     "https://about.ups.com/us/en/newsroom/press-releases/our-strategy/ups-announces-agreement-to-acquire-smartways-logistics.html"),
-)
+NEWS_PATH = Path(__file__).resolve().parents[1] / "data" / "news.json"
+CARRIER_NEWSROOMS = {
+    "UPS Airlines": ("https://about.ups.com/us/en/newsroom/", "https://investors.ups.com/news-events/press-releases/"),
+    "FedEx": ("https://newsroom.fedex.com/", "https://investors.fedex.com/news-and-events/investor-news/"),
+    "Atlas Air": ("https://www.atlasairworldwide.com/",),
+    "Cathay Cargo": ("https://news.cathaypacific.com/", "https://www.cathaycargo.com/en-us/news/"),
+    "Emirates SkyCargo": ("https://www.emirates.com/media-centre/",),
+    "Lufthansa Cargo": ("https://newsroom.lufthansagroup.com/",),
+}
+
+
+def recent_releases():
+    rows = json.loads(NEWS_PATH.read_text(encoding="utf-8"))
+    releases = sorted(
+        (row for row in rows if row["url"].startswith(CARRIER_NEWSROOMS.get(row["carrier"], ()))),
+        key=lambda row: row["date"],
+        reverse=True,
+    )
+    newest_by_carrier = {}
+    remaining = []
+    for row in releases:
+        carrier = row["carrier"]
+        if carrier in newest_by_carrier:
+            remaining.append(row)
+        else:
+            newest_by_carrier[carrier] = row
+    selected = (list(newest_by_carrier.values()) + remaining)[:4]
+    return sorted(selected, key=lambda row: row["date"], reverse=True)
 
 
 def corporate_list_url():
@@ -69,9 +89,15 @@ def markets_page():
     )
     releases = "\n".join(
         '<li><div class="market-release-meta">'
-        f'<time datetime="{published}">{date.fromisoformat(published).strftime("%b %d, %Y").replace(" 0", " ")}</time>'
-        f'<span>{issuer}</span></div><a href="{escape(url, quote=True)}">{escape(headline)}</a></li>'
-        for published, issuer, headline, url in SELECTED_RELEASES
+        f'<time datetime="{row["date"]}">{date.fromisoformat(row["date"]).strftime("%b %d, %Y").replace(" 0", " ")}</time>'
+        f'<span>{escape(row["source"])}</span></div>'
+        f'<a href="{escape(row["url"], quote=True)}">{escape(row["title"])}</a></li>'
+        for row in recent_releases()
+    )
+    release_section = (
+        f'<h3 class="market-release-heading">From the newsrooms</h3>\n'
+        f'    <ul class="market-release-list">{releases}</ul>'
+        if releases else ""
     )
     return f'''
 <link rel="stylesheet" href="assets/markets.css">
@@ -117,7 +143,11 @@ def markets_page():
       <h2 id="corporate-posts-heading">Corporate posts</h2>
       <form class="market-x-form" id="market-x-form" hidden>
         <label class="market-select" for="market-x-source">X timeline
-          <select id="market-x-source">{list_option}{choices}</select>
+          <select id="market-x-source">
+            <option value="all">All carriers</option>
+            {list_option}
+            <optgroup label="Carrier accounts">{choices}</optgroup>
+          </select>
         </label>
         <button type="submit">Load posts</button>
       </form>
@@ -125,8 +155,7 @@ def markets_page():
     <div class="market-x-feed" id="market-x-feed" hidden></div>
     <p class="market-note" id="market-x-status" role="status" hidden></p>
     <ul class="market-source-list" aria-label="Official company channels">{sources}</ul>
-    <h3 class="market-release-heading">From the newsrooms</h3>
-    <ul class="market-release-list">{releases}</ul>
+    {release_section}
   </section>
 </div>
 '''.strip()

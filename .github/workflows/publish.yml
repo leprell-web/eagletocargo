@@ -31,11 +31,36 @@ jobs:
           else
             echo "::warning::The news feeds could not be read. Publishing the previous dispatches."
           fi
-      - name: Check hiring sources
+      - name: Decide whether to check hiring sources
+        id: hiring
         run: |
-          if python3 -c 'import json, pathlib, datetime; p=pathlib.Path("data/hiring-monitor.json"); raise SystemExit(0 if not p.exists() or (datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(json.loads(p.read_text())["checked_at"])).total_seconds() > 82800 else 1)'; then
-            python3 scripts/check_hiring.py --previous data/hiring-monitor.json --report data/hiring-monitor.json
-          fi
+          python3 - <<'PYTHON'
+          import datetime, json, os, pathlib
+          report = pathlib.Path("data/hiring-monitor.json")
+          due = True
+          if report.exists() and os.environ["GITHUB_EVENT_NAME"] == "schedule":
+              last_run = datetime.datetime.fromisoformat(json.loads(report.read_text())["checked_at"])
+              due = datetime.datetime.now(datetime.timezone.utc) - last_run >= datetime.timedelta(hours=23)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print(f"due={str(due).lower()}", file=output)
+          PYTHON
+      - uses: actions/setup-python@v6
+        if: steps.hiring.outputs.due == 'true'
+        with:
+          python-version: '3.12'
+      - name: Prepare browser for the UPS application check
+        continue-on-error: true
+        if: steps.hiring.outputs.due == 'true'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/hiring-venv"
+          "$RUNNER_TEMP/hiring-venv/bin/pip" install 'playwright==1.58.0'
+          "$RUNNER_TEMP/hiring-venv/bin/python" -m playwright install --with-deps chromium
+      - name: Verify hiring sources
+        if: steps.hiring.outputs.due == 'true'
+        run: |
+          interpreter="$RUNNER_TEMP/hiring-venv/bin/python"
+          if ! test -x "$interpreter"; then interpreter=python3; fi
+          "$interpreter" scripts/check_hiring.py --previous data/hiring-monitor.json --report data/hiring-monitor.json
       - name: Get Pages address
         id: pages
         uses: actions/configure-pages@v5

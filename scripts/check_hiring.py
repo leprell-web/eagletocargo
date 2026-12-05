@@ -9,8 +9,10 @@ from http.client import HTTPException
 import json
 import os
 from pathlib import Path
+import re
 import unicodedata
 from urllib.error import HTTPError, URLError
+from urllib.parse import parse_qs, urlsplit
 from urllib.request import Request, urlopen
 
 
@@ -71,9 +73,62 @@ def fetch_page(url):
         return payload.decode(response.headers.get_content_charset() or "utf-8", errors="replace")
 
 
+def fetch_application(source):
+    """Verify a rendered application form without entering any information."""
+    try:
+        from playwright.sync_api import Error, TimeoutError, sync_playwright
+    except ImportError as error:
+        raise ValueError("Playwright and its Chromium browser are needed for this application check") from error
+
+    expected = [normalize(phrase) for phrase in source["required"]]
+    closure = [normalize(phrase) for phrase in source.get("forbidden", ())]
+    wait_for_state = """([expected, closure]) => {
+        const text = document.body?.innerText.toLowerCase().replace(/\\s+/g, ' ') ?? '';
+        return expected.every((phrase) => text.includes(phrase)) ||
+            closure.some((phrase) => text.includes(phrase));
+    }"""
+    controls = 'input:not([type="hidden"]):visible, select:visible, textarea:visible'
+
+    try:
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch()
+            context = browser.new_context(locale="en-US", timezone_id="America/Kentucky/Louisville")
+            page = context.new_page()
+            page.set_default_timeout(12_000)
+            page.goto(source["url"], wait_until="domcontentloaded")
+            try:
+                page.wait_for_function(wait_for_state, arg=[expected, closure])
+            except TimeoutError:
+                page.goto(source["application_from"], wait_until="domcontentloaded")
+                name = re.compile(r"^apply now$", re.I)
+                apply_button = page.get_by_role("link", name=name).or_(page.get_by_role("button", name=name)).first
+                try:
+                    apply_button.click()
+                    page = context.pages[-1]
+                    page.wait_for_function(wait_for_state, arg=[expected, closure])
+                except TimeoutError:
+                    pass
+
+            visible = normalize(page.locator("body").inner_text())
+            if all(phrase in visible for phrase in expected):
+                page.locator(controls).first.wait_for(state="visible")
+
+            destination = urlsplit(page.url)
+            application = urlsplit(source["url"])
+            on_application_page = (
+                destination.netloc == application.netloc
+                and destination.path == application.path
+                and parse_qs(destination.query) == parse_qs(application.query)
+            )
+            return visible, on_application_page
+    except Error as error:
+        raise ValueError("Chromium could not verify the application form") from error
+
+
 def evaluate(source, reviewed, previous):
     same_review = previous.get("reviewed") == reviewed and previous.get("url") == source["url"]
     baseline = previous.get("baseline") if same_review else None
+    application = bool(source.get("application_from"))
     result = {
         "carrier": source["carrier"],
         "name": source["name"],
@@ -82,11 +137,19 @@ def evaluate(source, reviewed, previous):
         "baseline": baseline,
         "fingerprint": None,
     }
+    if application:
+        result["application_proof"] = previous.get("application_proof") if same_review else None
 
     try:
-        parser = VisibleText()
-        parser.feed(fetch_page(source["url"]))
-        parser.close()
+        if application:
+            text, on_application_page = fetch_application(source)
+            core_text = "\n".join(normalize(phrase) for phrase in source["required"])
+        else:
+            parser = VisibleText()
+            parser.feed(fetch_page(source["url"]))
+            parser.close()
+            text = normalize(" ".join(parser.parts))
+            core_text = normalize(" ".join(parser.main_parts)) or text
     except HTTPError as error:
         return dict(result, status="failed", message=f"HTTP {error.code}")
     except URLError as error:
@@ -94,22 +157,34 @@ def evaluate(source, reviewed, previous):
     except (OSError, ValueError, LookupError, HTTPException) as error:
         return dict(result, status="failed", message=f"Could not read source: {error}")
 
-    text = normalize(" ".join(parser.parts))
     if not text:
         return dict(result, status="failed", message="No readable page text")
 
-    core_text = normalize(" ".join(parser.main_parts)) or text
     fingerprint = sha256(core_text.encode("utf-8")).hexdigest()
     result["fingerprint"] = fingerprint
     for phrase in source.get("forbidden", ()):
         if normalize(phrase) in text:
+            if application:
+                if not on_application_page:
+                    return dict(result, status="failed", message="The jobs page displayed closure wording, but the exact application could not be verified")
+                result["application_proof"] = application_proof("closed")
+                return dict(result, status="closed", message=f"Rendered closure wording: {phrase}")
             return dict(result, status="changed", message=f"Closure wording found: {phrase}")
     for phrase in source["required"]:
         if normalize(phrase) not in text:
+            if application:
+                return dict(result, status="failed", message=f"Application form could not be verified ({phrase} missing)")
             return dict(result, status="changed", message=f"Expected wording missing: {phrase}")
+    if application:
+        result["application_proof"] = application_proof("open")
+        return dict(result, status="ok", baseline=fingerprint, message="Rendered role and application form verified")
     if baseline and fingerprint != baseline:
         return dict(result, status="changed", message="Page text differs from the saved baseline")
     return dict(result, status="ok", baseline=fingerprint, message="Source matches expected wording")
+
+
+def application_proof(status):
+    return {"status": status, "checked_at": datetime.now(timezone.utc).isoformat()}
 
 
 def read_json(path):
@@ -129,7 +204,7 @@ def previous_sources(path):
 
 
 def write_summary(report, message):
-    labels = {"ok": "Matches", "changed": "Review change", "failed": "Source unavailable"}
+    labels = {"ok": "Matches", "changed": "Review change", "failed": "Source unavailable", "closed": "Application closed"}
     lines = ["## Pilot hiring source checks", ""]
     if message:
         lines.extend([message, ""])

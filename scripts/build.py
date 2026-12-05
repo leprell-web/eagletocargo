@@ -119,14 +119,16 @@ def story(row):
     peer_rows = [r for r in NEWS if r["desk"] == row["desk"] and r != row][:3]
     is_feature = row["slug"] == FEATURE
     lead_photo = photo_block("atlas", "../") if is_feature else ""
+    hiring_link = '<a class="textlink" href="../hiring.html#ups">Current UPS hiring status and requirements</a>' if row["topic"] == "Pilot hiring" and row["carrier"] == "UPS Airlines" else ""
     article_url = f"{BASE}/{story_url(row)}"
     share = (f'<a class="textlink" href="https://twitter.com/intent/tweet?{e(urlencode({"text":row["title"], "url":article_url}))}">Share on X</a>' if BASE else "")
     markup = f'''<article class="brief"><nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Front page</a> / <a href="../{row["desk"]}.html">{e(deskname)}</a></nav>
 <div class="slugline">{e(row["topic"])}</div><h1 class="article-title">{title}</h1><p class="byline">{source}<span>·</span>{story_date(row)}</p>
 {lead_photo}{f'<p class="articlebody">{summary}</p>' if summary else ''}
-<div class="sourcebox"><a class="textlink" href="{e(row["url"])}">Read the original at {source}</a>{share}</div>
+<div class="sourcebox"><a class="textlink" href="{e(row["url"])}">Read the original at {source}</a>{hiring_link}{share}</div>
 <section class="related"><div class="sectionhead"><h2>More from {e(deskname)}</h2></div>{wire_rows(peer_rows,pre="../")}</section></article>'''
-    page(story_url(row), row["title"], markup, row["desk"], row["summary"] or f'{row["source"]} · {row["topic"]}', "atlas" if is_feature else None)
+    carrier_photo = {"Atlas Air": "atlas", "UPS Airlines": "ups", "Cathay Cargo": "cathay", "FedEx": "fedex"}.get(row["carrier"])
+    page(story_url(row), row["title"], markup, row["desk"], row["summary"] or f'{row["source"]} · {row["topic"]}', carrier_photo)
 
 
 def about():

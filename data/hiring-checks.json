@@ -1,17 +1,12 @@
 [
   {
-    "id": "ups-requisition",
+    "id": "ups-application",
     "carrier": "ups",
-    "name": "UPS First Officer R26031861",
-    "url": "https://www.jobs-ups.com/global/en/job/UPBUPSGLOBALR26031861EXTERNALENGLOBAL/First-Officer",
-    "required": ["the job you are trying to apply for has been filled"]
-  },
-  {
-    "id": "ups-airline-careers",
-    "carrier": "ups",
-    "name": "UPS Airline Careers",
-    "url": "https://www.jobs-ups.com/us/en/airline",
-    "required": ["the ups flightpath program"]
+    "name": "UPS First Officer application R26031861",
+    "url": "https://www.jobs-ups.com/us/en/apply?jobSeqNo=UPBUPSGLOBALR26031861EXTERNALENUS",
+    "application_from": "https://www.jobs-ups.com/us/en/job/R26031861/First-Officer",
+    "required": ["you are applying for", "first officer (r26031861)", "my information", "experience", "disclosures", "review"],
+    "forbidden": ["the job you are trying to apply for has been filled", "no longer accepting applications"]
   },
   {
     "id": "fedex-pilot-careers",

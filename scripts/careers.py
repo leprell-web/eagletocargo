@@ -18,29 +18,60 @@ def _records():
     with HIRING_DATA.open(encoding="utf-8") as source:
         carriers = json.load(source)
 
-    failed_checks = _source_flags()
+    report = _source_results()
+    flagged_carriers = {
+        result["carrier"] for result in (report or {}).values() if result["status"] != "ok"
+    }
     for carrier in carriers:
+        if application_check := carrier.get("application_check"):
+            _apply_application_check(carrier, (report or {}).get(application_check), report is None)
+
         age = (today - date.fromisoformat(carrier["checked"])).days
         if age > MAX_STATUS_AGE:
             carrier.update(status="unknown", label="Needs recheck")
-        elif failed_checks is None or carrier["id"] in failed_checks:
+        elif not application_check and (report is None or carrier["id"] in flagged_carriers):
             carrier.update(status="unknown", label="Source needs recheck")
     return carriers
 
 
-def _source_flags():
+def _source_results():
     report_path = os.environ.get("HIRING_CHECK_REPORT")
     if not report_path:
-        return set()
+        return {}
     try:
-        report = json.loads(Path(report_path).read_text(encoding="utf-8"))
-        return {
-            result["carrier"]
-            for result in report["sources"].values()
-            if result["status"] != "ok"
-        }
+        records = json.loads(Path(report_path).read_text(encoding="utf-8"))["sources"]
+        for record in records.values():
+            if not isinstance(record["carrier"], str) or not isinstance(record["status"], str):
+                raise ValueError("Invalid status report")
+        return records
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return None
+
+
+def _apply_application_check(carrier, result, monitor_unavailable):
+    if result and result.get("reviewed") == carrier["checked"]:
+        proof = result.get("application_proof")
+        if proof and proof.get("status") in {"open", "closed"}:
+            verification_date = datetime.fromisoformat(proof["checked_at"]).astimezone(LOUISVILLE).date()
+            if verification_date >= date.fromisoformat(carrier["checked"]):
+                carrier["checked"] = verification_date.isoformat()
+                if proof["status"] == "closed":
+                    carrier.update(
+                        status="closed",
+                        label="First Officer posting closed",
+                        update="UPS’s public application page marked the Louisville First Officer requisition R26031861 closed when checked.",
+                        apply="Check UPS Airline Careers for the next First Officer posting and use the job-alert signup there.",
+                    )
+                    carrier["links"] = [
+                        (label, url) for label, url in carrier["links"] if label != "Apply for First Officer"
+                    ]
+                else:
+                    carrier.update(status="open", label="First Officer hiring")
+
+        monitor_unavailable = result["status"] == "failed"
+
+    if monitor_unavailable:
+        carrier["status_note"] = "Automated recheck unavailable."
 
 
 def _date_label(iso_date):
@@ -56,13 +87,19 @@ def _status(color, label):
 
 
 def _summary_row(carrier):
+    note = _status_note(carrier)
     return f"""
         <tr>
           <th scope="row"><a href="#{escape(carrier['id'])}">{escape(carrier['name'])}</a></th>
-          <td>{_status(carrier['status'], carrier['label'])}</td>
+          <td>{_status(carrier['status'], carrier['label'])}{note}</td>
           <td>{escape(carrier['hiring_plan'] or 'Unannounced')}</td>
           <td>{_date_label(carrier['checked'])}</td>
         </tr>"""
+
+
+def _status_note(carrier):
+    note = carrier.get("status_note")
+    return f'<p class="careers-note">{escape(note)}</p>' if note else ""
 
 
 def _carrier_detail(carrier):
@@ -77,6 +114,7 @@ def _carrier_detail(carrier):
           <h3 id="{slug}-heading">{escape(carrier['name'])}</h3>
           <p class="careers-meta">{escape(carrier['base'])} · Checked {_date_label(carrier['checked'])}</p>
           <p class="careers-meta">{_status(carrier['status'], carrier['label'])}</p>
+          {_status_note(carrier)}
         </header>
         <div>
           <p>{escape(carrier['update'])}</p>
@@ -141,7 +179,7 @@ def hiring_page():
             <tbody>{rows}</tbody>
           </table>
         </div>
-        <p class="careers-note">Statuses reflect the public sources linked below. Editorial checks expire after a week, and a changed or unavailable source triggers a recheck. “Unannounced” means a current intake figure could not be confirmed from a public source. Always check the airline’s listing before submitting.</p>
+        <p class="careers-note">Statuses reflect the public sources linked below. A check expires after a week without confirmation. When an automated application recheck is unavailable, the last verified result is shown until it expires. “Unannounced” means a current intake figure could not be confirmed from a public source.</p>
       </section>
       <section class="careers-region" aria-labelledby="us-carriers">
         <h2 id="us-carriers">U.S. carriers</h2>{us_carriers}
