@@ -199,8 +199,8 @@
   {
     "slug": "can-a-crew-trust-the-clearance",
     "title": "Can a crew trust the clearance on the screen?",
-    "date": "2026-12-07",
-    "published_at": "2026-12-07T18:00:00-05:00",
+    "date": "2026-12-06",
+    "published_at": "2026-12-06T11:01:04-05:00",
     "genre": "Editorial",
     "topic": "Flight operations",
     "summary": "U.S. auditors found gaps in how ACARS and CPDLC messages are authenticated. European researchers are studying how to protect those links against future quantum computers.",
@@ -233,7 +233,7 @@
         "heading": "What could happen today?",
         "paragraphs": [
           "On September 21, the U.S. Government Accountability Office reported that protections on the systems it reviewed can leave messages open to interception or impersonation. Those are different problems. Someone reading a company message compromises its privacy. Someone passing off a false clearance as genuine challenges the crew’s ability to trust the sender. Neither risk requires a quantum computer.",
-          "GAO asked the FAA to work with industry and government partners on a plan to strengthen sender authentication and protect messages against alteration. The Department of Transportation agreed. As of December 5, GAO still listed that recommendation as open. Its finding describes a communications risk. It does not document anyone taking control of a cargo aircraft."
+          "GAO asked the FAA to work with industry and government partners on a plan to strengthen sender authentication and protect messages against alteration. The Department of Transportation agreed. As of December 6, GAO still listed that recommendation as open. Its finding describes a communications risk. It does not document anyone taking control of a cargo aircraft."
         ],
         "sources": [
           {
