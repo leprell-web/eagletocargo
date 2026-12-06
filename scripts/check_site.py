@@ -46,7 +46,7 @@ class Document(HTMLParser):
         super().__init__()
         self.ids = Counter()
         self.anchors = set()
-        self.h1 = 0
+        self.headings = []
         self.title = []
         self.language = ""
         self.metadata = defaultdict(list)
@@ -62,8 +62,8 @@ class Document(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         line = self.getpos()[0]
-        if tag == "h1":
-            self.h1 += 1
+        if tag in {"h1", "h2", "h3", "h4", "h5", "h6"}:
+            self.headings.append((int(tag[1]), line))
         if tag == "html":
             self.language = attrs.get("lang") or ""
         if attrs.get("id"):
@@ -227,8 +227,14 @@ class SiteCheck:
                 self.error(source, f"missing fragment #{fragment} in {relative}")
 
     def check_document(self, file, page, source_only):
-        if page.h1 != 1:
-            self.error(file, f"expected one h1, found {page.h1}")
+        h1_count = sum(level == 1 for level, _ in page.headings)
+        if h1_count != 1:
+            self.error(file, f"expected one h1, found {h1_count}")
+        previous = 0
+        for level, line in page.headings:
+            if level > previous + 1:
+                self.error(f"{file}:{line}", f"h{level} skips a heading level")
+            previous = level
         if len(page.title) != 1 or not page.title[0] or not page.language.strip():
             self.error(file, "expected one nonempty title and an html lang attribute")
         for identifier, count in page.ids.items():

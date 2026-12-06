@@ -129,10 +129,10 @@ def photo_block(key, pre="", href=None, placement="desk"):
     return f'<figure>{img}<figcaption>{e(caption)} <a href="{pre}about.html#{key}">{e(author)}</a></figcaption></figure>'
 
 
-def wire_item(row, pre="", excerpt=False):
+def wire_item(row, pre="", excerpt=False, heading="h3"):
     summary = f'<p class="excerpt">{e(row["summary"])}</p>' if excerpt and row["summary"] else ""
     attribution = f'<a href="{e(row["url"])}">{e(row["source"])}</a>'
-    return f'<article class="wire-item" data-newsdesk="{row["desk"]}"><div><h3><a href="{pre}{story_url(row)}">{e(row["title"])}</a></h3>{summary}<p>{attribution} · {e(row["topic"])}</p></div>{story_date(row, True)}</article>'
+    return f'<article class="wire-item" data-newsdesk="{row["desk"]}"><div><{heading}><a href="{pre}{story_url(row)}">{e(row["title"])}</a></{heading}>{summary}<p>{attribution} · {e(row["topic"])}</p></div>{story_date(row, True)}</article>'
 
 
 def wire_rows(rows, **options):
@@ -181,7 +181,7 @@ def desk(key, intro, photo=None):
         aside = f'<aside>{photo_block(photo)}<p class="byline"><a class="textlink" href="hiring.html#ups">UPS pilot hiring and application requirements</a></p></aside>'
     directory = {"us": ("us", "Browse U.S. carriers"), "world": ("international", "Browse international carriers")}.get(key)
     directory_link = f' <a class="textlink" href="carriers.html#{directory[0]}">{directory[1]}</a>' if directory else ""
-    markup = f'<div class="sectionpage"><h1>{e(title)}</h1><p class="intro">{e(intro)}{directory_link}</p><div class="deskgrid"><div class="desklist">{wire_rows(rows,excerpt=True)}</div>{aside}</div></div>'
+    markup = f'<div class="sectionpage"><h1>{e(title)}</h1><p class="intro">{e(intro)}{directory_link}</p><div class="deskgrid"><div class="desklist">{wire_rows(rows, excerpt=True, heading="h2")}</div>{aside}</div></div>'
     return page(key + ".html", DESK_TITLES[key], markup, key, desc=intro, photo=photo, page_type="CollectionPage")
 
 
