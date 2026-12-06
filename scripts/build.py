@@ -302,9 +302,9 @@ def analysis_page(feature):
     if share:
         body += f'<p class="rumor-share">{share}</p>'
     sources = [*feature.get("sources", [])]
-    for section in [*feature.get("sections", []), *feature.get("options", [])]:
+    for section in [*feature.get("body", []), *feature.get("sections", []), *feature.get("options", [])]:
         sources.extend(section.get("sources", []))
-    article = {"@type": "Article", "genre": "Analysis", "articleSection": "Rumor Desk",
+    article = {"@type": "Article", "genre": feature.get("genre", "Analysis"), "articleSection": "Rumor Desk",
                "headline": feature["title"], "datePublished": feature.get("published_at", feature["date"])}
     art = feature.get("illustration")
     preview_image = None

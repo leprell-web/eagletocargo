@@ -11,6 +11,12 @@ SHORT_LINKS = {
         "utm_campaign": "eagletocargo",
         "utm_content": "next-in-brown",
     }),
+    "acars/index.html": "../rumors/can-a-crew-trust-the-clearance.html?" + urlencode({
+        "utm_source": "x",
+        "utm_medium": "social",
+        "utm_campaign": "eagletocargo",
+        "utm_content": "acars-cartoon",
+    }),
 }
 
 

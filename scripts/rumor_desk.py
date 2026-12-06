@@ -54,7 +54,7 @@ def _paragraphs(value):
 
 
 def _feature_meta(row):
-    status = row.get("status", "Open question")
+    status = row.get("status", row.get("genre", "Open question"))
     scope = " · ".join(row[key] for key in ("carrier", "topic") if row.get(key))
     scope_note = f"<span>{e(scope)}</span>" if scope else ""
     return (f'<div class="rumor-meta"><span class="rumor-status">{e(status)}</span>'
@@ -188,9 +188,23 @@ def _analysis_section(section):
             f'{comparison}{_paragraphs(section["paragraphs"])}{_citations(section.get("sources", []))}</section>')
 
 
+def _editorial_body(blocks):
+    markup = []
+    for block in blocks:
+        heading = block.get("heading")
+        title = f'<div class="sectionhead"><h2>{e(heading)}</h2></div>' if heading else ""
+        links = " · ".join(_external_link(item["url"], item["label"]) for item in block.get("sources", []))
+        citations = f'<div class="rumor-note"><p>{links}</p></div>' if links else ""
+        markup.append(f'<div class="rumor-prose">{title}{_paragraphs(block["paragraphs"])}{citations}</div>')
+    return "".join(markup)
+
+
 def rumor_article_page(row, front="../index.html"):
     """Return the body of a permanent editorial rumors article."""
-    context = row.get("context", [])
+    genre = row.get("genre", "Analysis")
+    lede = f'<div class="rumor-prose">{_paragraphs(row["lede"])}</div>' if row.get("lede") else ""
+    body = (_editorial_body(row["body"]) if "body" in row
+            else f'<div class="rumor-prose">{_paragraphs(row.get("context", []))}</div>')
     watch = row.get("what_to_watch")
     updated = row.get("updated")
     updated_note = f'<p class="rumor-note">Updated {_time(updated)}</p>' if updated else ""
@@ -211,7 +225,7 @@ def rumor_article_page(row, front="../index.html"):
     return (f'''<article class="sectionpage rumor-article">
 <nav class="crumb" aria-label="Breadcrumb"><a href="{e(front)}">Front page</a> / <a href="../rumors.html">Rumor Desk</a></nav>'''
             f'{_feature_meta(row)}<h1 class="article-title">{e(row["title"])}</h1>'
-            '<p class="byline">Analysis by <a rel="author" href="../about.html#publisher">EagletoCargo</a></p>'
+            f'<p class="byline">{e(genre)} by <a rel="author" href="../about.html#publisher">EagletoCargo</a></p>'
             f'<p class="intro">{e(row["summary"])}</p>{updated_note}'
-            f'{figure}<div class="rumor-prose">{_paragraphs(context)}</div>{sections}'
+            f'{lede}{figure}{body}{sections}'
             f'{_comparison(row.get("options", []))}{watch_section}{sources_section}{TIP_LINK}</article>')

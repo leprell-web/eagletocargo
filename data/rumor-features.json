@@ -195,5 +195,105 @@
       }
     ],
     "updated": "2026-12-05T21:46:29-05:00"
+  },
+  {
+    "slug": "can-a-crew-trust-the-clearance",
+    "title": "Can a crew trust the clearance on the screen?",
+    "date": "2026-12-07",
+    "published_at": "2026-12-07T18:00:00-05:00",
+    "genre": "Editorial",
+    "topic": "Flight operations",
+    "summary": "U.S. auditors found gaps in how ACARS and CPDLC messages are authenticated. European researchers are studying how to protect those links against future quantum computers.",
+    "lede": "On an overnight freighter, a weather update from dispatch and a route clearance from air traffic control can both arrive as text. The crew needs to know who sent each one. If a clearance is in doubt, the time spent resolving it matters to the pilots, the controller and the sort waiting at the other end.",
+    "illustration": {
+      "file": "acars-dispatch-cartoon.jpg",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Two puzzled cargo pilots exchange a look. One covers his coffee. The ACARS screen reads, ‘Flip aircraft upside down. Box 12 says this side up.’",
+      "caption": "Editorial cartoon depicting an imagined dispatch message."
+    },
+    "body": [
+      {
+        "paragraphs": [
+          "ACARS carries messages between the aircraft and the ground, including weather and aircraft status reports. CPDLC is the application crews and controllers use to exchange clearances, requests and replies. Some CPDLC systems use ACARS to carry those messages. Others use a different network.",
+          "On a crewed freighter today, a revised route can arrive on the screen while the airplane keeps flying its existing clearance. On equipped aircraft, the pilots can load the proposed route into the flight management system without retyping it. The crew reviews the change, decides whether it can accept it and puts any accepted clearance into effect."
+        ],
+        "sources": [
+          {
+            "label": "FAA data link guidance",
+            "url": "https://www.faa.gov/regulations_policies/advisory_circulars/index.cfm/go/document.current/documentNumber/90-117"
+          },
+          {
+            "label": "FAA Data Communications Program",
+            "url": "https://www.faa.gov/air_traffic/technology/DataComm"
+          }
+        ]
+      },
+      {
+        "heading": "What could happen today?",
+        "paragraphs": [
+          "On September 21, the U.S. Government Accountability Office reported that protections on the systems it reviewed can leave messages open to interception or impersonation. Those are different problems. Someone reading a company message compromises its privacy. Someone passing off a false clearance as genuine challenges the crew’s ability to trust the sender. Neither risk requires a quantum computer.",
+          "GAO asked the FAA to work with industry and government partners on a plan to strengthen sender authentication and protect messages against alteration. The Department of Transportation agreed. As of December 5, GAO still listed that recommendation as open. Its finding describes a communications risk. It does not document anyone taking control of a cargo aircraft."
+        ],
+        "sources": [
+          {
+            "label": "GAO audit and recommendation 9",
+            "url": "https://www.gao.gov/products/gao-26-108439"
+          }
+        ]
+      },
+      {
+        "heading": "Where quantum computing comes in",
+        "paragraphs": [
+          "Some digital signatures that vouch for a sender today could become unreliable if a sufficiently powerful quantum computer becomes available. Post-quantum cryptography gives ordinary computers new ways to sign messages and establish secret keys. On December 3, the U.S. National Institute of Standards and Technology urged organizations to speed up that transition, starting with their most critical systems."
+        ],
+        "sources": [
+          {
+            "label": "NIST’s December 3 statement",
+            "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security"
+          },
+          {
+            "label": "NIST migration guidance",
+            "url": "https://www.nist.gov/publications/transition-post-quantum-cryptography-standards"
+          }
+        ]
+      },
+      {
+        "paragraphs": [
+          "Europe already has an aviation project asking how that would work. PostQat, funded through the SESAR air traffic management research program, explicitly includes ACARS and CPDLC. Its researchers are studying how aircraft and ground systems could verify each other’s identity, and how avionics could accept a new cryptographic method during decades of service. The project runs through February 2029. One deliverable is a roadmap for introducing the technology."
+        ],
+        "sources": [
+          {
+            "label": "SESAR project record",
+            "url": "https://www.sesar.eu/projects/PostQat"
+          },
+          {
+            "label": "Fraunhofer research update",
+            "url": "https://www.aisec.fraunhofer.de/en/media/press-releases/2026/postqat-makes-europes-air-traffic-management-quantum-secure.html"
+          }
+        ]
+      },
+      {
+        "heading": "Who makes the turn?",
+        "paragraphs": [
+          "In November 2023, Reliable Robotics flew a Cessna 208B Caravan with nobody aboard. A pilot on the ground commanded the flight. On a future remotely piloted freighter, the ground pilot could direct a change in course, heading or altitude through the aircraft’s command link. In a fully autonomous operation, the aircraft would make and carry out flight decisions without a pilot intervening."
+        ],
+        "sources": [
+          {
+            "label": "Reliable Robotics flight-test announcement",
+            "url": "https://www.businesswire.com/news/home/20231206413888/en/Reliable-Robotics-Flies-Large-Cargo-Aircraft-with-No-One-On-Board"
+          },
+          {
+            "label": "ICAO definitions of unmanned and remotely piloted aircraft",
+            "url": "https://www.icao.int/frequently-used-terms"
+          }
+        ]
+      },
+      {
+        "paragraphs": [
+          "A digital signature can help establish who sent a clearance. Whether the turn makes sense with a thunderstorm building on that side of the approach is a different question. At two in the morning, a freighter descending into Louisville is flying over people’s homes. Our view at EagletoCargo is that there should always be a pilot aboard with the authority to question the clearance and the ability to fly the airplane if the link goes quiet."
+        ]
+      }
+    ]
   }
 ]
