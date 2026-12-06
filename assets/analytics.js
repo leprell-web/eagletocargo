@@ -80,8 +80,6 @@
   let reviewed = false;
   let canPersist = true;
   let tag = null;
-  let tagLoaded = false;
-  let pageViewSent = false;
   window[disableKey] = true;
 
   function readChoice() {
@@ -104,9 +102,8 @@
   }
 
   function clearAnalyticsCookies() {
-    const cookieNames = new Set(
-      ["_ga", "_ga_" + measurementId.slice(2)].map(name => cookiePrefix + name)
-    );
+    const propertyCookie = "_ga_" + measurementId.slice(2);
+    const cookieNames = new Set([cookiePrefix + "_ga", cookiePrefix + propertyCookie, propertyCookie]);
     try {
       for (const cookie of document.cookie.split(";")) {
         const name = cookie.trim().split("=", 1)[0];
@@ -128,12 +125,8 @@
     window[layerName].push(arguments);
   }
 
-  function sendPageView() {
-    if (!tagLoaded || choice !== "allow" || pageViewSent) return;
-    pageViewSent = true;
-    command("consent", "update", { ...adsDenied, analytics_storage: "granted" });
-    command("js", new Date());
-    command("config", measurementId, {
+  function queueCommands() {
+    const configuration = {
       ...view,
       send_page_view: false,
       allow_google_signals: false,
@@ -141,29 +134,37 @@
       cookie_domain: "none",
       cookie_path: cookiePath,
       cookie_prefix: cookiePrefix,
-    });
+    };
+    window[layerName] = [];
+    command("consent", "default", { ...adsDenied, analytics_storage: "denied" });
+    command("consent", "update", { ...adsDenied, analytics_storage: "granted" });
+    command("set", { ...configuration, ads_data_redaction: true, url_passthrough: false });
+    command("js", new Date());
+    command("config", measurementId, configuration);
     command("event", "page_view", { ...view, send_to: measurementId });
   }
 
   function loadTag() {
-    if (tag) {
-      sendPageView();
+    if (tag) return;
+    const anchor = location.hash.slice(1);
+    const knownAnchor = /^[a-z][a-z0-9_-]*$/i.test(anchor) && document.getElementById(anchor);
+    const cleanAddress = page.pathname + (knownAnchor ? location.hash : "");
+    try {
+      // Some tag bootstrap paths read location directly, even with a clean page_location.
+      if (location.pathname + location.search + location.hash !== cleanAddress) {
+        history.replaceState(history.state, "", cleanAddress);
+      }
+    } catch {
+      window[disableKey] = true;
       return;
     }
-    window[layerName] = [];
-    command("consent", "default", { ...adsDenied, analytics_storage: "denied" });
-    command("set", "ads_data_redaction", true);
-    command("set", "url_passthrough", false);
+    queueCommands();
     const url = new URL("https://www.googletagmanager.com/gtag/js");
     url.search = new URLSearchParams({ id: measurementId, l: layerName });
     tag = document.createElement("script");
     tag.async = true;
     tag.referrerPolicy = "no-referrer";
     tag.src = url.href;
-    tag.addEventListener("load", () => {
-      tagLoaded = true;
-      sendPageView();
-    }, { once: true });
     tag.addEventListener("error", () => {
       tag.remove();
       tag = null;

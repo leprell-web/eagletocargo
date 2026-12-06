@@ -31,6 +31,8 @@ The public homepage includes a Google verification tag scoped to the GitHub Page
 
 ## Sharing on X and measuring traffic
 
+The EagletoCargo GA4 property uses Louisville time. Visits begin when a reader allows audience analytics. Use the footer’s Analytics preferences control to change that choice. The web stream is enabled only on the exact published address in `scripts/analytics.py`. When moving to a custom domain, update the stream’s Website URL in GA4 and add the new canonical site address to `STREAMS` with the same public measurement ID before deploying. This keeps the publication’s traffic history together.
+
 Use the story’s **Share on X** link or the Rumor Desk analysis’s **Share this question on X** link to open the X composer. The link in the draft points to that specific EagletoCargo page and carries `utm_source=x`, `utm_medium=social` and `utm_campaign=eagletocargo`. If you compose a post directly in X, append `?utm_source=x&utm_medium=social&utm_campaign=eagletocargo` to the clean story URL. Anyone using a share link includes the same campaign tags, so `x / social` counts attributable visits from both publisher posts and reader shares. [Google Analytics campaign tagging](https://support.google.com/analytics/answer/10917952)
 
 In GA4, open **Reports → Acquisition → Traffic acquisition**. Choose the last 28 complete days and use **Compare → Previous period**. Record Sessions and Engaged sessions for all traffic, then switch the table dimension to **Session source / medium** and record the same counts for `x / social`. Use the raw counts for periods with no baseline. [GA4 Traffic acquisition](https://support.google.com/analytics/answer/12923437) · [GA4 date comparisons](https://support.google.com/analytics/answer/13412290)

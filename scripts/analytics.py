@@ -1,9 +1,19 @@
 """First-party consent controls for the publication's Google Analytics stream."""
+from functools import lru_cache
+from hashlib import sha256
 from html import escape
+from pathlib import Path
 
 
 # Measurement IDs identify a public web stream and appear in the rendered page.
 STREAMS = {"https://leprell-web.github.io/eagletocargo/": "G-1R812Z0LWX"}
+
+
+@lru_cache(maxsize=1)
+def loader_path():
+    asset = "assets/analytics.js"
+    version = sha256((Path(__file__).resolve().parents[1] / asset).read_bytes()).hexdigest()[:12]
+    return f"{asset}?v={version}"
 
 
 def analytics_controls(home, prefix):
@@ -12,7 +22,7 @@ def analytics_controls(home, prefix):
         return "", "", ""
     assets = escape(prefix) + "assets/"
     head = (f'<link rel="stylesheet" href="{assets}analytics.css">'
-            f'<script defer src="{assets}analytics.js" data-measurement-id="{escape(measurement_id)}" '
+            f'<script defer src="{escape(prefix)}{loader_path()}" data-measurement-id="{escape(measurement_id)}" '
             f'data-site-url="{escape(home)}"></script>')
     settings = ('<button type="button" class="analytics-preferences" data-analytics-open '
                 'aria-controls="analytics-consent" aria-expanded="false" hidden>Analytics preferences</button>')

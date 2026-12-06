@@ -11,7 +11,7 @@ import sys
 from urllib.parse import quote, unquote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
-from analytics import STREAMS
+from analytics import STREAMS, loader_path
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -249,7 +249,7 @@ class SiteCheck:
         if stream:
             if not re.fullmatch(r"G-[A-Z0-9]+", stream):
                 self.error(file, "invalid GA4 measurement ID")
-            expected_loader = self.public_url("assets/analytics.js")
+            expected_loader = urljoin(self.public_url("index.html"), loader_path())
             valid_loaders = [loader for loader in page.analytics_loaders
                              if loader["data-measurement-id"] == stream
                              and loader.get("data-site-url") == self.public_url("index.html")
