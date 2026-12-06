@@ -16,6 +16,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    outputs:
+      edition_sha: ${{ steps.save.outputs.edition_sha }}
     permissions:
       contents: write
       pages: read
@@ -101,6 +103,7 @@ jobs:
           fi
           python3 scripts/check_site.py
       - name: Save new stories and hiring source checks
+        id: save
         run: |
           # Reddit API listings belong to this edition only.
           python3 - <<'PYTHON'
@@ -115,17 +118,15 @@ jobs:
           PYTHON
           git add data/news.json data/rumor-discussions.json
           if test -f data/hiring-monitor.json; then git add data/hiring-monitor.json; fi
-          if ! git diff --cached --quiet; then
-            if test -f data/refresh.json; then git add data/refresh.json; fi
-            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh newsroom and hiring sources'
-            git push origin HEAD:main
-          fi
+          bash scripts/save_edition.sh
       - uses: actions/upload-pages-artifact@v3
+        if: steps.save.outputs.edition_sha != ''
         with:
           path: dist
 
   deploy:
     needs: build
+    if: needs.build.outputs.edition_sha != ''
     runs-on: ubuntu-latest
     permissions:
       pages: write
