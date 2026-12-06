@@ -39,7 +39,8 @@ else
     printf '%s\n' "$push_log" >&2
     # A concurrent branch update is the only push rejection that supersedes this edition.
     case "$push_log" in
-      *$'\t[rejected] (fetch first)'*|*$'\t[rejected] (non-fast-forward)'*)
+      *$'\t[rejected] (fetch first)'*|*$'\t[rejected] (non-fast-forward)'*|\
+      *$'\t[remote rejected] (incorrect old value provided)'*)
         remote=$(remote_main)
         if [[ "$remote" != "$base" ]]; then
           skip_edition "$base" "$remote"
