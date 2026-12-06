@@ -8,7 +8,9 @@
     "date": "2026-12-05",
     "source": "UPS Careers",
     "url": "https://www.jobs-ups.com/us/en/job/R26031861/First-Officer",
-    "summary": "UPS’s application for permanent First Officer requisition R26031861 was open when EagletoCargo checked on December 5. The listing requires 1,500 total fixed-wing hours and 1,000 qualifying pilot-in-command hours."
+    "summary": "UPS’s application for permanent First Officer requisition R26031861 was open when EagletoCargo checked on December 5. The listing requires 1,500 total fixed-wing hours and 1,000 qualifying pilot-in-command hours.",
+    "published_at": "2026-12-05T15:48:50-05:00",
+    "source_date_label": "Source checked"
   },
   {
     "slug": "atlas-air-pilot-resignations-december-2026",
@@ -19,7 +21,9 @@
     "date": "2026-12-05",
     "source": "Teamsters Local 2750",
     "url": "https://wp.iap2750.org/",
-    "summary": "The union representing Atlas pilots counted 193 resignations through December 5, exceeding its figure of 157 for all of 2025. Its dashboard listed 15 departures in November. The figures cover resignations and do not give the size of the pilot group."
+    "summary": "The union representing Atlas pilots counted 193 resignations through December 5, exceeding its figure of 157 for all of 2025. Its dashboard listed 15 departures in November. The figures cover resignations and do not give the size of the pilot group.",
+    "published_at": "2026-12-05T15:57:36-05:00",
+    "source_date_label": "Source checked"
   },
   {
     "slug": "xeneta-weaker-air-cargo-growth-in-november-a-sign-of-a-slowing-market-70bf3512",
@@ -151,7 +155,8 @@
     "date": "2026-12-03",
     "source": "Cathay Group",
     "url": "https://news.cathaypacific.com/the-cathay-group-strengthens-its-chinese-mainland-cargo-network-with-its-first-freighter-service-to-wuhan-8hx3pc",
-    "summary": "Cathay says its first scheduled Wuhan freighter service began December 2. Air Hong Kong operates the A330 twice a week, adding about 120 metric tons of weekly capacity to and from Wuhan."
+    "summary": "Cathay says its first scheduled Wuhan freighter service began December 2. Air Hong Kong operates the A330 twice a week, adding about 120 metric tons of weekly capacity to and from Wuhan.",
+    "published_at": "2026-12-05T15:44:56-05:00"
   },
   {
     "slug": "cathay-cargo-begins-first-scheduled-freighter-service-to-wuhan-tianhe-602cd4b8",
@@ -273,7 +278,13 @@
     "date": "2026-12-01",
     "source": "FedEx Investor Relations",
     "url": "https://investors.fedex.com/news-and-events/investor-news/investor-news-details/2026/Update-on-FedEx-MD-11-Replacement-Strategy/default.aspx",
-    "summary": "FedEx expects eight 777Fs through 2029 and eight 777-8Fs from 2032 through 2034. It plans to retire the MD-11 fleet by 2032."
+    "summary": "FedEx expects eight 777Fs through 2029 and eight 777-8Fs from 2032 through 2034. It plans to retire the MD-11 fleet by 2032.",
+    "published_at": "2026-12-05T15:44:56-05:00",
+    "body": [
+      "FedEx says its jet fleet is 8% smaller than it was in fiscal 2022. With the new order, it still targets $1 billion or less in aircraft capital spending each year."
+    ],
+    "updated_at": "2026-12-05T19:25:53-05:00",
+    "photo": "fedex"
   },
   {
     "slug": "diogo-elias-to-leave-avianca-cargo-371a67ad",
@@ -317,7 +328,8 @@
     "date": "2026-11-30",
     "source": "IATA",
     "url": "https://www.iata.org/en/pressroom/2026-releases/11-30-air-cargo-demand-up-in-october",
-    "summary": "International demand rose 5.7% year over year, while total cargo capacity increased 0.3%, according to IATA."
+    "summary": "International demand rose 5.7% year over year, while total cargo capacity increased 0.3%, according to IATA.",
+    "published_at": "2026-12-05T15:44:56-05:00"
   },
   {
     "slug": "d-j-vu-in-miami-as-fedex-md-11-freighter-overshoots-runway-6684f5c2",
@@ -350,7 +362,8 @@
     "date": "2026-11-25",
     "source": "Air China Cargo investor filing · CNINFO",
     "url": "https://static.cninfo.com.cn/finalpage/2026-11-25/1225687692.PDF",
-    "summary": "In its November investor update, Air China Cargo also reported two 777Fs awaiting delivery. Its October operating fleet totaled 24 freighters, including 14 Boeing 777s, two 747s and eight Airbus A330s."
+    "summary": "In its November investor update, Air China Cargo also reported two 777Fs awaiting delivery. Its October operating fleet totaled 24 freighters, including 14 Boeing 777s, two 747s and eight Airbus A330s.",
+    "published_at": "2026-12-05T17:29:31-05:00"
   },
   {
     "slug": "emirates-skycargo-delivers-aircrafted-first-aid-kits-to-communities-in-495f87d9",
@@ -427,7 +440,8 @@
     "date": "2026-11-18",
     "source": "Civil Aviation Administration of China",
     "url": "https://www.caac.gov.cn/English/BeltAndRoad/202611/t20261118_232103.html",
-    "summary": "The first flight left Shanghai Pudong on November 17 with more than 92 metric tons on board. The China Eastern subsidiary plans four flights a week on the route."
+    "summary": "The first flight left Shanghai Pudong on November 17 with more than 92 metric tons on board. The China Eastern subsidiary plans four flights a week on the route.",
+    "published_at": "2026-12-05T17:29:31-05:00"
   },
   {
     "slug": "cathay-october-cargo-traffic",
@@ -438,7 +452,8 @@
     "date": "2026-11-18",
     "source": "Cathay Group",
     "url": "https://news.cathaypacific.com/the-cathay-group-releases-traffic-figures-for-october-2026-cdlj2j",
-    "summary": "Tonnage rose 7.5% from a year earlier, supported by exports from Northeast and Southeast Asia. Cargo capacity rose 0.5%."
+    "summary": "Tonnage rose 7.5% from a year earlier, supported by exports from Northeast and Southeast Asia. Cargo capacity rose 0.5%.",
+    "published_at": "2026-12-05T15:44:56-05:00"
   },
   {
     "slug": "ups-smartways-healthcare-air-freight",
@@ -449,7 +464,8 @@
     "date": "2026-11-17",
     "source": "UPS Investor Relations",
     "url": "https://investors.ups.com/news-events/press-releases/detail/2175/ups-announces-agreement-to-acquire-smartways-logistics",
-    "summary": "Smartways uses partner airlines to move urgent medical shipments in Australia and New Zealand. UPS expects the purchase to close in the first half of 2027, subject to regulatory approval."
+    "summary": "Smartways uses partner airlines to move urgent medical shipments in Australia and New Zealand. UPS expects the purchase to close in the first half of 2027, subject to regulatory approval.",
+    "published_at": "2026-12-05T15:44:56-05:00"
   },
   {
     "slug": "emirates-virgin-cargo-interline",
@@ -460,7 +476,8 @@
     "date": "2026-11-17",
     "source": "Emirates Media Centre",
     "url": "https://www.emirates.com/media-centre/emirates-skycargo-and-virgin-atlantic-cargo-sign-mou-to-strengthen-global-connectivity/",
-    "summary": "The cargo divisions signed a memorandum of understanding to explore easier interline booking and expand transfer options across their networks."
+    "summary": "The cargo divisions signed a memorandum of understanding to explore easier interline booking and expand transfer options across their networks.",
+    "published_at": "2026-12-05T15:44:56-05:00"
   },
   {
     "slug": "ups-accident-in-miami-sidelines-767-freighter-during-busy-shipping-sea-584d181f",
@@ -482,7 +499,8 @@
     "date": "2026-11-16",
     "source": "FedEx Newsroom",
     "url": "https://newsroom.fedex.com/newsroom/asia-english/fedex-launches-guangzhou-baiyun-airport-international-cargo-terminal-4-to-accelerate-gba-trade-and-global-connectivity",
-    "summary": "Terminal 4 combines warehousing and sorting under customs supervision. FedEx says the new system can sort up to 28,000 shipments an hour."
+    "summary": "Terminal 4 combines warehousing and sorting under customs supervision. FedEx says the new system can sort up to 28,000 shipments an hour.",
+    "published_at": "2026-12-05T15:44:56-05:00"
   },
   {
     "slug": "fedex-expands-capacity-at-southern-china-air-hub-260e337d",
@@ -504,7 +522,8 @@
     "date": "2026-11-16",
     "source": "China Southern Airlines filing · HKEX",
     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1116/2026111600906.pdf#page=2",
-    "summary": "The airline group recorded a 1.43% year-over-year decline in cargo and mail traffic, measured by weight and distance. Capacity fell 1.94%, bringing the cargo and mail load factor to 52.75%."
+    "summary": "The airline group recorded a 1.43% year-over-year decline in cargo and mail traffic, measured by weight and distance. Capacity fell 1.94%, bringing the cargo and mail load factor to 52.75%.",
+    "published_at": "2026-12-05T17:29:31-05:00"
   },
   {
     "slug": "cargojet-fleet-optimization-boosts-productivity-fuels-record-q3-revenu-bed018b5",
@@ -537,7 +556,8 @@
     "date": "2026-11-12",
     "source": "Atlas Air Worldwide",
     "url": "https://www.atlasairworldwide.com/2026/11/atlas-air-worldwide-and-nippon-cargo-airlines-mark-10-years-of-collaboration/",
-    "summary": "The partnership began in 2016 with a single 747-400 freighter and grew to five aircraft by 2019, supporting trade between Asia and North America through Narita."
+    "summary": "The partnership began in 2016 with a single 747-400 freighter and grew to five aircraft by 2019, supporting trade between Asia and North America through Narita.",
+    "published_at": "2026-12-05T15:44:56-05:00"
   },
   {
     "slug": "singapore-airlines-half-year-cargo-results",
@@ -548,7 +568,8 @@
     "date": "2026-11-11",
     "source": "Singapore Airlines Group",
     "url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/Press_Release/NR-0526.pdf#page=2",
-    "summary": "The group earned S$1.39 billion in cargo revenue in the six months through September. Cargo yields rose 25.4% from a year earlier, and the share of cargo capacity filled rose two percentage points to 58.5%."
+    "summary": "The group earned S$1.39 billion in cargo revenue in the six months through September. Cargo yields rose 25.4% from a year earlier, and the share of cargo capacity filled rose two percentage points to 58.5%.",
+    "published_at": "2026-12-05T17:29:31-05:00"
   },
   {
     "slug": "latam-cargo-to-increase-flower-exports-with-bogota-terminal-expansion-f3c4607e",
@@ -570,7 +591,8 @@
     "date": "2026-11-10",
     "source": "Emirates Media Centre",
     "url": "https://www.emirates.com/media-centre/emirates-skycargo-introduces-new-freighter-service-connecting-milan-with-new-york/",
-    "summary": "Emirates scheduled the weekly Malpensa–JFK freighter for a December 5 start, with roughly 100 metric tons of capacity per flight."
+    "summary": "Emirates scheduled the weekly Malpensa–JFK freighter for a December 5 start, with roughly 100 metric tons of capacity per flight.",
+    "published_at": "2026-12-05T15:44:56-05:00"
   },
   {
     "slug": "latam-october-cargo-growth",
@@ -581,7 +603,8 @@
     "date": "2026-11-09",
     "source": "LATAM Airlines Group",
     "url": "https://s205.q4cdn.com/986550758/files/doc_news/2026/Nov/09/Comunicado-Octubre-2026-ENG.pdf",
-    "summary": "LATAM reported 89,000 tons of cargo for October. Cargo capacity increased 3.4% from October 2025 across the group, which moves freight on dedicated 767s and passenger aircraft."
+    "summary": "LATAM reported 89,000 tons of cargo for October. Cargo capacity increased 3.4% from October 2025 across the group, which moves freight on dedicated 767s and passenger aircraft.",
+    "published_at": "2026-12-05T17:29:31-05:00"
   },
   {
     "slug": "latam-airlines-dusts-off-covid-playbook-to-move-cargo-in-passenger-cab-a2404f39",
@@ -603,7 +626,8 @@
     "date": "2026-11-09",
     "source": "Ezhou Airport Economic Zone",
     "url": "https://lkjjq.ezhou.gov.cn/lkzx/lkdt/202611/t20261109_792682.shtml",
-    "summary": "The new twice-weekly service links Ezhou with Addis Ababa, São Paulo and Santiago. The airport economic zone reported the first arrival at Ezhou brought Chilean cherries on November 9."
+    "summary": "The new twice-weekly service links Ezhou with Addis Ababa, São Paulo and Santiago. The airport economic zone reported the first arrival at Ezhou brought Chilean cherries on November 9.",
+    "published_at": "2026-12-05T17:29:31-05:00"
   },
   {
     "slug": "dhl-calls-out-air-cargo-contribution-to-16-q3-profit-gain-b18c8059",
@@ -636,7 +660,8 @@
     "date": "2026-11-05",
     "source": "FedEx ALPA",
     "url": "https://fdx.alpa.org/Portals/7/Documents/communications/public/2026/11/2026-11-05-podcast-scheduling.pdf?ver=LQm1aUujSMt0UaRHf6657A%3D%3D#page=3",
-    "summary": "FedEx hired 27 pilots in October, according to Captain Marty Harrington, the pilots’ union scheduling chair. He also reported 32 retirements and five resignations that month, leaving the pilot group ten smaller."
+    "summary": "FedEx hired 27 pilots in October, according to Captain Marty Harrington, the pilots’ union scheduling chair. He also reported 32 retirements and five resignations that month, leaving the pilot group ten smaller.",
+    "published_at": "2026-12-05T15:57:36-05:00"
   },
   {
     "slug": "ups-boeing-767-deliveries",
@@ -647,7 +672,8 @@
     "date": "2026-11-04",
     "source": "UPS 10-Q · SEC EDGAR",
     "url": "https://www.sec.gov/Archives/edgar/data/1090727/000162828026070246/ups-20260930.htm",
-    "summary": "UPS began winding down related third-party aircraft leases after taking delivery of the nine 767s. It had increased leasing after retiring the MD-11 fleet."
+    "summary": "UPS began winding down related third-party aircraft leases after taking delivery of the nine 767s. It had increased leasing after retiring the MD-11 fleet.",
+    "published_at": "2026-12-05T15:44:56-05:00"
   },
   {
     "slug": "lufthansa-cargo-third-quarter-results",
@@ -658,7 +684,8 @@
     "date": "2026-11-03",
     "source": "Lufthansa Group",
     "url": "https://newsroom.lufthansagroup.com/en/lufthansa-group-increases-operating-profit--strong-demand-and-cost-discipline-more-than-offset-higher-fuel-costs",
-    "summary": "The cargo unit reported €162 million in third-quarter adjusted operating profit, compared with €49 million a year earlier."
+    "summary": "The cargo unit reported €162 million in third-quarter adjusted operating profit, compared with €49 million a year earlier.",
+    "published_at": "2026-12-05T15:44:56-05:00"
   },
   {
     "slug": "fedex-transpacific-777-capacity",
@@ -669,7 +696,8 @@
     "date": "2026-11-03",
     "source": "FedEx Newsroom",
     "url": "https://newsroom.fedex.com/newsroom/asia-english/fedex-expands-asia-u-s-capacity-ahead-of-peak-season-to-support-semiconductors-ai-supply-chains-premium-e-commerce-and-advanced-industrial-manufacturing",
-    "summary": "FedEx added 1.25 million pounds of weekly capacity, with flights connecting Asian gateways to Memphis via Anchorage."
+    "summary": "FedEx added 1.25 million pounds of weekly capacity, with flights connecting Asian gateways to Memphis via Anchorage.",
+    "published_at": "2026-12-05T15:44:56-05:00"
   },
   {
     "slug": "boeing-icelease-767-conversions",
@@ -680,7 +708,8 @@
     "date": "2026-11-02",
     "source": "Boeing",
     "url": "https://investors.boeing.com/investors/news/press-release-details/2026/Boeing-and-Icelease-Sign-Agreement-for-up-to-Three-767-300-Boeing-Converted-Freighters/default.aspx",
-    "summary": "ST Engineering is set to convert the first 767-300 in Singapore. Boeing expects delivery in the second quarter of 2027."
+    "summary": "ST Engineering is set to convert the first 767-300 in Singapore. Boeing expects delivery in the second quarter of 2027.",
+    "published_at": "2026-12-05T15:44:56-05:00"
   },
   {
     "slug": "boeing-global-freighter-forecast-2045",
@@ -691,7 +720,8 @@
     "date": "2026-10-28",
     "source": "Boeing",
     "url": "https://investors.boeing.com/investors/news/press-release-details/2026/Boeing-Global-Freighter-Fleet-to-Exceed-4000-Airplanes-as-Air-Cargo-Traffic-Doubles-by-2045/default.aspx",
-    "summary": "Boeing’s 20-year outlook projects that global air cargo traffic will double, with time-sensitive manufacturing and e-commerce shipments contributing to growth."
+    "summary": "Boeing’s 20-year outlook projects that global air cargo traffic will double, with time-sensitive manufacturing and e-commerce shipments contributing to growth.",
+    "published_at": "2026-12-05T15:44:56-05:00"
   },
   {
     "slug": "ups-clark-air-cargo-hub",
@@ -702,7 +732,8 @@
     "date": "2026-10-15",
     "source": "UPS Newsroom",
     "url": "https://about.ups.com/us/en/newsroom/press-releases/customer-first/ups-boosts-service-on-over-1-100-global-trade-lanes-with-opening.html",
-    "summary": "The more than $80 million Philippine hub supports a network of 170 weekly flight segments into and out of Clark."
+    "summary": "The more than $80 million Philippine hub supports a network of 170 weekly flight segments into and out of Clark.",
+    "published_at": "2026-12-05T15:44:56-05:00"
   },
   {
     "slug": "faa-hybrid-electric-cargo-test",
@@ -713,6 +744,7 @@
     "date": "2026-08-31",
     "source": "FAA",
     "url": "https://www.faa.gov/newsroom/faa-announces-key-demonstrations-first-remotely-piloted-hybrid-electric-flight-cargo",
-    "summary": "Elroy Air and Louisiana’s transport department conducted the demonstration at Houma–Terrebonne Airport through the FAA’s eVTOL Integration Pilot Program."
+    "summary": "Elroy Air and Louisiana’s transport department conducted the demonstration at Houma–Terrebonne Airport through the FAA’s eVTOL Integration Pilot Program.",
+    "published_at": "2026-12-05T15:44:56-05:00"
   }
 ]

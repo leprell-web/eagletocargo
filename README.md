@@ -13,7 +13,7 @@ python3 scripts/build.py
 python3 -m http.server 8000 --directory dist
 ```
 
-Open [the preview](http://localhost:8000). Set the SITE_URL environment variable to the public base URL before building to enable absolute share links and social preview metadata.
+Open [the preview](http://localhost:8000). Set `SITE_URL` to the public base address to preview canonical URLs, social previews, the sitemap and the RSS feed. Run `python3 scripts/check_site.py` with the same environment to validate the edition.
 
 ## Publishing
 
@@ -23,9 +23,15 @@ To use an IONOS domain with the existing publication, save the custom domain in 
 
 If the files themselves will live at IONOS, configure the build’s `SITE_URL` for that address and add deployment of the contents of `dist/` to the IONOS web root after each scheduled build. Use the hosting account’s SFTP credentials stored as GitHub Actions secrets. A one-time upload publishes that edition only. [IONOS SFTP setup](https://www.ionos.com/help/hosting/setting-up-and-managing-ftp-access/creating-an-sftp/ssh-account/)
 
+## Search and feeds
+
+The build puts section pages, written briefs and editorial fleet analysis in `sitemap.xml`. A dispatch that consists of an outside headline and link keeps its share URL and is marked `noindex,follow`. The latest 30 dispatches also appear in `feed.xml`. Core stories, sources and hiring records are present in the initial HTML. The publication check runs on each deployment and verifies page metadata, internal links and anchors, sitemap membership and RSS permalinks.
+
+The public homepage includes a Google verification tag scoped to the GitHub Pages edition. Keep this tag in place for the verified owner. For indexing reports, verify the exact public URL prefix in [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters/), then submit that edition’s `sitemap.xml`. When moving to a custom domain, use its public URL for the build, verify the new address and redirect old URLs to the matching pages. A host-root build also publishes `/robots.txt` with the sitemap location. On a project path such as `/eagletocargo/`, the host owner controls `/robots.txt`.
+
 ## Editing coverage
 
-- News records live in data/news.json. Keep the slug stable when correcting a story. Choose us, world or industry for its desk. Give each item its original source and publication date. The news importer adds headlines and links from public RSS feeds. Editors can add original context in the summary field.
+- News records live in data/news.json. Keep the slug stable when correcting a story. Choose us, world or industry for its desk. Give each item its original source and publication date. The news importer adds headlines and links from public RSS feeds. For an original brief, add an editorial `summary`, its first publication date in `published_at`, and additional paragraphs in `body` if needed. Include a time and UTC offset when known. Use `updated_at` only for a substantive editorial change. Keep the external source date in `date`. Set `source_date_label` to “Source checked” for an observed listing without a dated announcement.
 - Choose a major development for the lead by adding a short ISO date in `lead_through` to its news record. The selection expires on that date at the end of the Louisville day, or after its first week of publication, whichever comes first. The default lead is the latest eligible news from any desk. Recruiting listings run in the dispatches and the hiring tracker. A story can lead with or without an aircraft photo. Photo captions give the date and credit.
 - Use American English in editorial copy, including “resume,” “license” and “program.” Keep official names and attributed publisher headlines as issued.
 - Pilot hiring records live in data/hiring.json. Recheck the named role and source before editing the status or verification date. Record how a pilot can apply in the access field. When a carrier or its pilot union confirms past hires, include the date, number if available and source in the carrier notes. Reserve hiring_plan for a published future target with a defined time period.

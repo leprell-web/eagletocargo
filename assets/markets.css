@@ -74,9 +74,14 @@
 .market-note a,
 .market-local-list a,
 .market-source-links a,
-.market-x-feed a,
-.markets-page .tradingview-widget-copyright a {
+.market-x-feed a {
   color: var(--market-green);
+  text-decoration-line: underline;
+}
+
+.markets-page .tradingview-widget-copyright a {
+  /* Keep TradingView's attribution readable when its embed stylesheet loads. */
+  color: var(--market-green) !important;
   text-decoration-line: underline;
 }
 
@@ -128,7 +133,7 @@
 
 .market-quotes {
   min-height: 5.25rem;
-  margin-bottom: 0.55rem;
+  margin-top: 0.85rem;
   overflow-x: auto;
 }
 

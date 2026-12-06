@@ -217,7 +217,7 @@ def _carrier_detail(carrier):
           <h4>How to apply</h4>
           <p>{escape(carrier['apply'])}</p>
           <ul class="careers-source-links" aria-label="Official sources">{sources}</ul>
-          <p class="careers-note"><a href="{escape(correction_url)}" aria-label="Report a hiring correction for {escape(carrier['name'])}">Report a correction for this carrier</a></p>
+          <p class="careers-note"><a href="{escape(correction_url)}">Report a hiring correction for {escape(carrier['name'])}</a></p>
         </div>
       </article>"""
 

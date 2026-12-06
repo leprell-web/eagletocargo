@@ -1,4 +1,3 @@
-document.documentElement.classList.add("js");
 const menu = document.querySelector(".mobilemenu");
 if (menu) {
   menu.addEventListener("click", () => {
@@ -7,11 +6,19 @@ if (menu) {
     menu.textContent = open ? "Close menu" : "Sections";
   });
 }
-const filters = document.querySelectorAll("[data-filter]");
-function filterWire(desk) {
-  filters.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.filter === desk)));
-  document.querySelectorAll("[data-newsdesk]").forEach(row => {
-    row.hidden = desk !== "all" && row.dataset.newsdesk !== desk;
-  });
+const wire = document.querySelector("#latest-dispatches");
+if (wire) {
+  const filters = wire.querySelectorAll("[data-filter]");
+  const dispatches = wire.querySelectorAll("[data-newsdesk]");
+  for (const button of filters) {
+    button.addEventListener("click", () => {
+      const desk = button.dataset.filter;
+      for (const filter of filters) {
+        filter.setAttribute("aria-pressed", String(filter === button));
+      }
+      for (const article of dispatches) {
+        article.hidden = desk !== "all" && article.dataset.newsdesk !== desk;
+      }
+    });
+  }
 }
-filters.forEach(button => button.addEventListener("click", () => filterWire(button.dataset.filter)));

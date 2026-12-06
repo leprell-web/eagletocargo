@@ -1,4 +1,5 @@
 """Build the EagletoCargo publication as a portable static site."""
+from collections import defaultdict
 from datetime import date, datetime
 from html import escape as e
 import json
@@ -11,7 +12,9 @@ from zoneinfo import ZoneInfo
 
 from careers import guides_page, hiring_page, hiring_teaser
 from carriers import directory_page
+from discovery import RSS_FILE, SITEMAP_FILE, canonical_url, write_discovery
 from markets import markets_page
+from metadata import page_metadata
 from rumor_desk import rumor_article_page, rumor_desk_page, rumor_features, rumor_url
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,6 +22,8 @@ OUT = ROOT / "dist"
 BASE = os.environ.get("SITE_URL", "").rstrip("/")
 NOW = datetime.now(ZoneInfo("America/Kentucky/Louisville"))
 DESKS = {"us": "U.S. carriers", "world": "International", "industry": "Industry & tech"}
+DESK_TITLES = {"us": "U.S. cargo airline news", "world": "International cargo airline news",
+               "industry": "Air freight industry and technology", "ups": "UPS Watch and UPS Airlines news"}
 NAV = [("index", "Front page"), *DESKS.items(), ("hiring", "Pilot hiring"), ("guides", "Career guides"), ("markets", "Markets & posts"), ("rumors", "Rumor Desk")]
 PHOTOS = {
     "atlas": ("An Atlas Air 747-8F taxis at Huntsville, May 2017.", "formulanone", "Atlas_Air_N854GT_Boeing_747-8F_(34448998950).jpg", "2.0"),
@@ -26,7 +31,7 @@ PHOTOS = {
     "fedex": ("A FedEx 777F taxis at Sydney, April 2025.", "Windmemories", "20250402_Boeing_777-F_of_FedEx_Express_(N875FD)_taxiing_at_SYD.jpg", "4.0"),
     "cathay": ("A Cathay Pacific freighter departs Hong Kong, May 2014.", "Windmemories", "A_Cathay_Pacific_Boeing_747F_(B-LJI)_taking_off_from_HKG.jpg", "4.0"),
 }
-DEFAULT_DESC = "Cargo airline reporting, fleet and route news, pilot hiring and career guides."
+HOME_DESC = "Cargo airline news from U.S. and international carriers, with fleet orders, freighter routes, pilot hiring requirements and interview guides."
 NEWS = sorted(json.loads((ROOT / "data/news.json").read_text()), key=lambda row: row["date"], reverse=True)
 CARRIER_PHOTOS = {"UPS Airlines": "ups", "Atlas Air": "atlas", "FedEx": "fedex", "Cathay Cargo": "cathay"}
 
@@ -55,6 +60,16 @@ def format_date(iso, short=False):
     return f"{day:%b} {day.day}" + ("" if short and day.year == NOW.year else f", {day.year}")
 
 
+def editorial_time(iso):
+    if len(iso) == 10:
+        label = format_date(iso)
+    else:
+        stamp = datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(NOW.tzinfo)
+        hour = stamp.strftime("%I").lstrip("0")
+        label = f'{format_date(stamp.date().isoformat())}, {hour}:{stamp:%M %p %Z}'
+    return f'<time datetime="{e(iso)}">{label}</time>'
+
+
 def story_url(row):
     return "stories/" + quote(row["slug"], safe="") + ".html"
 
@@ -63,32 +78,52 @@ def story_date(row, short=False):
     return f'<time datetime="{e(row["date"])}">{format_date(row["date"], short)}</time>'
 
 
-def page(file, title, body, active=None, desc=DEFAULT_DESC, photo=None):
+def page(file, title, body, active=None, *, desc, photo=None, page_type="WebPage",
+         indexable=True, article=None, trail=()):
     pre = "../" if "/" in file else ""
-    links = "".join(f'<li><a href="{pre}{key}.html"' + (' aria-current="page"' if key == active else '') + f'>{e(label)}</a></li>' for key, label in NAV)
-    canonical = f'<link rel="canonical" href="{e(BASE)}/{file}"><meta property="og:url" content="{e(BASE)}/{file}">' if BASE else ""
-    image = f'<meta property="og:image" content="{e(BASE)}/assets/{photo}.jpg"><meta property="og:image:alt" content="{e(PHOTOS[photo][0])}">' if photo and BASE else ""
+    home_link = (pre or "./") if BASE else pre + "index.html"
+    links = []
+    for key, label in NAV:
+        href = home_link if key == "index" else f"{pre}{key}.html"
+        current = ' aria-current="page"' if file == key + ".html" else (' aria-current="location"' if key == active else '')
+        links.append(f'<li><a href="{href}"{current}>{e(label)}</a></li>')
+    url = canonical_url(BASE, file)
+    home_url = canonical_url(BASE, "index.html")
+    image = (f"{BASE}/assets/{photo}.jpg", PHOTOS[photo][0]) if photo and BASE else None
+    metadata = page_metadata(home_url, url, title, desc, page_type, indexable, image,
+                             article, trail, f"{BASE}/{RSS_FILE}")
+    discovery_links = (f'<a href="{pre}{RSS_FILE}">RSS feed</a><a href="{pre}{SITEMAP_FILE}">Sitemap</a>' if BASE else "")
+    careers_css = f'<link rel="stylesheet" href="{pre}assets/careers.css">' if active in {"index", "hiring", "guides"} else ""
     section_css = f'<link rel="stylesheet" href="{pre}assets/rumors.css">' if active == "rumors" else ""
     heading = title + " | EagletoCargo" if title != "EagletoCargo" else title + " | Cargo airline news"
     html = f'''<!doctype html>
 <html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(heading)}</title><meta name="description" content="{e(desc)}">
-<meta property="og:title" content="{e(title)}"><meta property="og:site_name" content="EagletoCargo">
-<meta property="og:description" content="{e(desc)}"><meta property="og:type" content="{'article' if pre else 'website'}">
-<meta name="twitter:card" content="{'summary_large_image' if image else 'summary'}"><meta name="twitter:site" content="@EagletoCargo">{canonical}{image}
-<link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}assets/site.css"><link rel="stylesheet" href="{pre}assets/careers.css">{section_css}<script src="{pre}assets/site.js" defer></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap mastrow"><a class="wordmark" href="{pre}index.html" aria-label="EagletoCargo front page"><span class="wing" aria-hidden="true"><i></i><i></i><i></i></span><span class="logotype">Eagle<em>to</em>Cargo</span></a>
+<script>document.documentElement.classList.add("js")</script><title>{e(heading)}</title>{metadata}
+<link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="{pre}assets/site.css">{careers_css}{section_css}<script src="{pre}assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap mastrow"><a class="wordmark" href="{home_link}" aria-label="EagletoCargo front page"><span class="wing" aria-hidden="true"><i></i><i></i><i></i></span><span class="logotype">Eagle<em>to</em>Cargo</span></a>
 <div class="mastdate"><time datetime="{NOW.date().isoformat()}">{NOW:%A, %B} {NOW.day}, {NOW.year}</time><span>Air freight news &amp; pilot careers</span></div></div></header>
-<nav class="navshell" aria-label="Sections"><div class="wrap navrow"><button class="mobilemenu" type="button" aria-controls="section-links" aria-expanded="false">Sections</button><ul id="section-links" class="navlinks">{links}</ul><a class="follow" href="https://x.com/EagletoCargo"><b aria-hidden="true">𝕏</b> @EagletoCargo</a></div></nav>
-<main class="wrap sitecontent" id="main">{body}</main><footer class="foot"><div class="wrap"><b>EagletoCargo</b><div class="footlinks"><a href="{pre}carriers.html">Carrier directory</a><a href="{pre}ups.html">UPS Watch</a><a href="{pre}about.html">Sources &amp; credits</a><a href="https://x.com/EagletoCargo">@EagletoCargo on X</a></div></div></footer></body></html>'''
+<nav class="navshell" aria-label="Sections"><div class="wrap navrow"><button class="mobilemenu" type="button" aria-controls="section-links" aria-expanded="false">Sections</button><ul id="section-links" class="navlinks">{"".join(links)}</ul><a class="follow" href="https://x.com/EagletoCargo"><b aria-hidden="true">𝕏</b> @EagletoCargo</a></div></nav>
+<main class="wrap sitecontent" id="main">{body}</main><footer class="foot"><div class="wrap"><b>EagletoCargo</b><div class="footlinks"><a href="{pre}carriers.html">Carrier directory</a><a href="{pre}ups.html">UPS Watch</a><a href="{pre}about.html">About &amp; sources</a>{discovery_links}<a href="https://x.com/EagletoCargo">@EagletoCargo on X</a></div></div></footer></body></html>'''
     dest = OUT / file
     dest.parent.mkdir(exist_ok=True, parents=True)
     dest.write_text(html, encoding="utf-8")
+    return file if indexable else None
 
 
-def photo_block(key, pre="", href=None):
+PHOTO_HEIGHTS = {"atlas": 966, "cathay": 966, "fedex": 966, "ups": 968}
+PHOTO_SIZES = {
+    "lead": "(max-width: 730px) 92vw, (max-width: 1390px) 50vw, 690px",
+    "story": "(max-width: 920px) 92vw, 840px",
+    "desk": "(max-width: 730px) min(92vw, 420px), (max-width: 1390px) 35vw, 470px",
+}
+
+
+def photo_block(key, pre="", href=None, placement="desk"):
     caption, author, _, _ = PHOTOS[key]
-    img = f'<img src="{pre}assets/{key}.jpg" alt="{e(caption)}" width="1450" height="967">'
+    srcset = ", ".join(f"{pre}assets/{key}-{w}.webp {w}w" for w in (480, 768, 960, 1450))
+    loading = 'fetchpriority="high"' if placement in {"lead", "story"} else 'loading="lazy"'
+    img = (f'<picture><source type="image/webp" srcset="{srcset}" sizes="{PHOTO_SIZES[placement]}">'
+           f'<img src="{pre}assets/{key}.jpg" alt="{e(caption)}" width="1450" height="{PHOTO_HEIGHTS[key]}" {loading}></picture>')
     if href:
         img = f'<a class="photoframe" href="{e(href)}">{img}</a>'
     return f'<figure>{img}<figcaption>{e(caption)} <a href="{pre}about.html#{key}">{e(author)}</a></figcaption></figure>'
@@ -96,7 +131,8 @@ def photo_block(key, pre="", href=None):
 
 def wire_item(row, pre="", excerpt=False):
     summary = f'<p class="excerpt">{e(row["summary"])}</p>' if excerpt and row["summary"] else ""
-    return f'<article class="wire-item" data-newsdesk="{row["desk"]}"><div><h3><a href="{pre}{story_url(row)}">{e(row["title"])}</a></h3>{summary}<p>{e(row["source"])} · {e(row["topic"])}</p></div>{story_date(row, True)}</article>'
+    attribution = f'<a href="{e(row["url"])}">{e(row["source"])}</a>'
+    return f'<article class="wire-item" data-newsdesk="{row["desk"]}"><div><h3><a href="{pre}{story_url(row)}">{e(row["title"])}</a></h3>{summary}<p>{attribution} · {e(row["topic"])}</p></div>{story_date(row, True)}</article>'
 
 
 def wire_rows(rows, **options):
@@ -110,7 +146,7 @@ def home():
     lead = ""
     if feature:
         lead_image = CARRIER_PHOTOS.get(feature["carrier"])
-        picture = photo_block(lead_image, href=story_url(feature)) if lead_image else ""
+        picture = photo_block(lead_image, href=story_url(feature), placement="lead") if lead_image else ""
         summary = f'<p class="standfirst">{e(feature["summary"])}</p>' if feature["summary"] else ""
         action = (f'<a class="textlink" href="{story_url(feature)}">Read the brief</a>' if summary else
                   f'<a class="textlink" href="{e(feature["url"])}">Read at {e(feature["source"])}</a>')
@@ -124,7 +160,7 @@ def home():
         refreshed = f'<p class="byline">Last feed check · {run:%b} {run.day}, {run.year} · {run:%H:%M %Z}</p>'
     return f'''
 {lead or '<h1 class="article-title">Cargo airline news</h1>'}
-<div class="frontgrid"><section><div class="sectionhead"><h2>Latest dispatches</h2><a href="carriers.html">Carrier directory</a></div><div class="wiretabs" role="group" aria-label="Filter dispatches by desk">{tabs}</div>{wire_rows(selected[:30])}{refreshed}</section>
+<div class="frontgrid"><section id="latest-dispatches"><div class="sectionhead"><h2>Latest dispatches</h2><a href="carriers.html">Carrier directory</a></div><div class="wiretabs" role="group" aria-label="Filter dispatches by desk">{tabs}</div>{wire_rows(selected[:30])}{refreshed}</section>
 <aside><section class="asidebox"><h2>Pilot hiring</h2>{hiring_teaser()}<a href="hiring.html" class="textlink">See the full hiring tracker</a></section>
 <section class="ups-pick"><h2>UPS Watch</h2>{ups_panel}<div class="ups-links"><a class="textlink" href="ups.html">All UPS coverage</a><a class="textlink" href="hiring.html#ups">UPS pilot hiring</a></div></section></aside></div>'''
 
@@ -146,30 +182,83 @@ def desk(key, intro, photo=None):
     directory = {"us": ("us", "Browse U.S. carriers"), "world": ("international", "Browse international carriers")}.get(key)
     directory_link = f' <a class="textlink" href="carriers.html#{directory[0]}">{directory[1]}</a>' if directory else ""
     markup = f'<div class="sectionpage"><h1>{e(title)}</h1><p class="intro">{e(intro)}{directory_link}</p><div class="deskgrid"><div class="desklist">{wire_rows(rows,excerpt=True)}</div>{aside}</div></div>'
-    page(key+".html",title,markup,key,desc=intro,photo=photo)
+    return page(key + ".html", DESK_TITLES[key], markup, key, desc=intro, photo=photo, page_type="CollectionPage")
 
 
-def story(row):
+def related_groups(rows):
+    # Keep the newest candidates at each level of specificity. Four are enough
+    # to present three related stories after excluding the current permalink.
+    groups = defaultdict(list)
+    for row in rows:
+        for key in related_keys(row):
+            if len(groups[key]) < 4:
+                groups[key].append(row)
+    return groups
+
+
+def related_keys(row):
+    desk, carrier, topic = row["desk"], row["carrier"], row["topic"]
+    return ((desk, carrier, topic), (desk, carrier, None), (desk, None, topic), (desk, None, None))
+
+
+def related_stories(row, groups):
+    seen = {row["slug"]}
+    for key in related_keys(row):
+        for other in groups[key]:
+            if other["slug"] not in seen:
+                yield other
+                seen.add(other["slug"])
+                if len(seen) == 4:
+                    return
+
+
+def story(row, groups):
     deskname = DESKS[row["desk"]]
     title = e(row["title"])
     source = e(row["source"])
-    summary = e(row["summary"])
-    peer_rows = [r for r in NEWS if r["desk"] == row["desk"] and r != row][:3]
-    carrier_photo = CARRIER_PHOTOS.get(row["carrier"])
-    lead_photo = photo_block(carrier_photo, "../") if carrier_photo and row == LEAD else ""
+    summary = row["summary"].strip()
+    path = story_url(row)
+    peer_rows = related_stories(row, groups)
+    # Only describe an article image when that image is also in the story.
+    carrier_photo = row.get("photo")
+    lead_photo = photo_block(carrier_photo, "../", placement="story") if carrier_photo else ""
     hiring_link = ""
     if row["topic"] in {"Pilot hiring", "Pilot staffing"}:
         carrier_id = {"UPS Airlines": "ups", "FedEx": "fedex", "Atlas Air": "atlas"}.get(row["carrier"])
         if carrier_id:
             hiring_link = f'<a class="textlink" href="../hiring.html#{carrier_id}">Current {e(row["carrier"])} hiring status and requirements</a>'
-    article_url = f"{BASE}/{story_url(row)}"
+    article_url = canonical_url(BASE, path)
     share = (f'<a class="textlink" href="https://twitter.com/intent/tweet?{e(urlencode({"text":row["title"], "url":article_url}))}">Share on X</a>' if BASE else "")
-    markup = f'''<article class="brief"><nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Front page</a> / <a href="../{row["desk"]}.html">{e(deskname)}</a></nav>
-<div class="slugline">{e(row["topic"])}</div><h1 class="article-title">{title}</h1><p class="byline">{source}<span>·</span>{story_date(row)}</p>
-{lead_photo}{f'<p class="articlebody">{summary}</p>' if summary else ''}
+    article = None
+    byline = f'<p class="byline">Headline from {source}<span>·</span>{story_date(row)}</p>'
+    if summary:
+        published = row.get("published_at")
+        edition = f'<span>·</span>Published {editorial_time(published)}' if published else ""
+        updated = row.get("updated_at")
+        if updated:
+            edition += f'<span>·</span>Updated {editorial_time(updated)}'
+        byline = (f'<p class="byline">Brief by <a rel="author" href="../about.html#publisher">EagletoCargo</a>{edition}</p>'
+                  f'<p class="byline">{e(row.get("source_date_label", "Source dated"))} {story_date(row)}<span>·</span>{source}</p>')
+        article = {"@type": "NewsArticle", "headline": row["title"], "articleSection": deskname,
+                   "isBasedOn": row["url"], "citation": row["url"]}
+        if published:
+            article["datePublished"] = published
+        if updated:
+            article["dateModified"] = updated
+        if carrier_photo and BASE:
+            article["image"] = f"{BASE}/assets/{carrier_photo}.jpg"
+    paragraphs = [summary, *row.get("body", [])] if summary else []
+    copy = "".join(f'<p class="articlebody">{e(p)}</p>' for p in paragraphs)
+    trail = [("Front page", canonical_url(BASE, "index.html")), (deskname, canonical_url(BASE, row["desk"] + ".html")),
+             (row["title"], article_url)]
+    front = "../" if BASE else "../index.html"
+    markup = f'''<article class="brief"><nav class="crumb" aria-label="Breadcrumb"><a href="{front}">Front page</a> / <a href="../{row["desk"]}.html">{e(deskname)}</a></nav>
+<div class="slugline">{e(row["topic"])}</div><h1 class="article-title">{title}</h1>{byline}
+{lead_photo}{copy}
 <div class="sourcebox"><a class="textlink" href="{e(row["url"])}">Read the original at {source}</a>{hiring_link}{share}</div>
 <section class="related"><div class="sectionhead"><h2>More from {e(deskname)}</h2></div>{wire_rows(peer_rows,pre="../")}</section></article>'''
-    page(story_url(row), row["title"], markup, row["desk"], row["summary"] or f'{row["source"]} · {row["topic"]}', carrier_photo)
+    return page(path, row["title"], markup, row["desk"], desc=summary or f'{row["title"]} — a linked headline from {row["source"]}.',
+                photo=carrier_photo, indexable=bool(summary), article=article, trail=trail)
 
 
 def about():
@@ -177,36 +266,72 @@ def about():
     for key,(caption,author,file,version) in PHOTOS.items():
         url = "https://commons.wikimedia.org/wiki/File:" + quote(file)
         credits.append(f'<li id="{key}">{e(caption)} <a href="{url}">{e(author)}, via Wikimedia Commons</a>. Resized and cropped for display under <a href="https://creativecommons.org/licenses/by-sa/{version}/">CC BY-SA {version}</a>.</li>')
-    return f'''<div class="sectionpage brief"><h1>Sources &amp; credits</h1><p class="intro">EagletoCargo covers freighter fleets, routes and the cargo flight deck, with a dedicated watch on UPS Airlines.</p>
-<div class="sectionhead"><h2>News and hiring</h2></div><p>Each dispatch carries its source and publication date. The U.S. and international desks group carriers by home market. The hourly feeds include Emirates SkyCargo, Lufthansa Cargo, industry publications and regulatory sources. The <a href="carriers.html">carrier directory</a> links to coverage by airline. Editors can select a lead from any desk. Pilot application notices appear in the dispatches and hiring tracker.</p>
-<p>The hiring tracker links to airline postings, recruiting instructions and dated carrier or pilot-union reports. Each entry shows when its status was checked. A forward hiring target carries its own source and timeframe.</p>
+    return f'''<div class="sectionpage brief"><h1>About EagletoCargo</h1>
+<p class="intro" id="publisher">EagletoCargo is an independent publication covering cargo airlines and the pilots who fly for them.</p>
+<div class="sectionhead"><h2 id="standards">How we cover cargo aviation</h2></div>
+<p>The <a href="us.html">U.S.</a> and <a href="world.html">international</a> desks follow carriers by home market. We also cover freighter technology, regulation and cargo demand. Major developments from any desk can lead the front page. <a href="ups.html">UPS Watch</a> has a dedicated archive.</p>
+<p>Our hourly feed checks collect headlines from airline newsrooms, industry publications and public agencies. A linked headline names the original publisher and takes readers to its coverage. An EagletoCargo brief adds our own summary and a link to the underlying source. On a brief, “Published” is the date the piece first appeared here. The source date tells you when the underlying report appeared or when we checked a listing.</p>
+<p>On the <a href="rumors.html">Rumor Desk</a>, we distinguish reader tips and forum discussions from announcements. A fleet comparison identifies the evidence for each option and what would settle the question.</p>
+<div class="sectionhead related"><h2>Pilot hiring sources</h2></div>
+<p>The <a href="hiring.html">hiring tracker</a> identifies the role, links to the carrier or pilot union, and gives the date we checked its status. A vacancy in a bid, an advertised opening and a published hiring target measure different things. We publish a planned hire count when a source gives a number and a timeframe.</p>
+<div class="sectionhead related"><h2 id="corrections">Corrections and contact</h2></div>
+<p>Use the <a href="hiring.html#report-correction">hiring correction form</a> to flag a closed listing, a changed minimum or an incorrect hiring figure. Include the carrier, the detail that changed and a source if you have one. For a news correction, contact <a href="https://x.com/EagletoCargo">@EagletoCargo on X</a> with the story link. We check the underlying source and correct the original page so shared links still reach it.</p>
 <div class="sectionhead related"><h2>Photography</h2></div><ul class="creditlist">{"".join(credits)}</ul></div>'''
+
+
+def analysis_page(feature):
+    path = rumor_url(feature)
+    front = "../" if BASE else "../index.html"
+    body = rumor_article_page(feature, front)
+    url = canonical_url(BASE, path)
+    if url:
+        share = urlencode({"text": f'Rumor Desk | {feature["title"]}', "url": url})
+        body += f'<p class="rumor-share"><a class="textlink" href="https://twitter.com/intent/tweet?{e(share)}">Share this question on X</a></p>'
+    sources = [*feature.get("sources", [])]
+    for option in feature.get("options", []):
+        sources.extend(option.get("sources", []))
+    article = {"@type": "Article", "genre": "Analysis", "articleSection": "Rumor Desk",
+               "headline": feature["title"], "datePublished": feature.get("published_at", feature["date"])}
+    if feature.get("updated"):
+        article["dateModified"] = feature["updated"]
+    if sources:
+        article["citation"] = list(dict.fromkeys(source["url"] for source in sources))
+    trail = [("Front page", canonical_url(BASE)), ("Rumor Desk", canonical_url(BASE, "rumors.html")), (feature["title"], url)]
+    return page(path, feature["title"], body, "rumors", desc=feature["summary"], article=article, trail=trail)
 
 
 def main():
     OUT.mkdir(exist_ok=True)
     shutil.copytree(ROOT / "assets", OUT / "assets", dirs_exist_ok=True)
     (OUT / ".nojekyll").touch()
-    page("index.html","EagletoCargo",home(),"index",photo=CARRIER_PHOTOS.get(LEAD["carrier"]) if LEAD else None)
-    desk("us","Fleet, network and operating news from U.S.-based cargo carriers.","fedex")
-    desk("world","Freighter operators and cargo divisions based outside the United States.","cathay")
-    desk("industry","Cargo demand, new aircraft technology and developments across the industry.")
-    desk("ups","Fleet deliveries, air hubs and network changes at UPS Airlines.","ups")
-    page("carriers.html", "Carrier directory", directory_page(NEWS, story_url))
-    page("hiring.html","Pilot hiring tracker",hiring_page(),"hiring")
-    page("guides.html","Pilot career guides",guides_page(),"guides")
-    page("markets.html","Markets & corporate posts",markets_page(),"markets")
-    page("rumors.html", "Rumor Desk", rumor_desk_page(), "rumors", desc="Public cargo airline discussions and sourced analysis of open fleet and pilot hiring questions.")
+    indexable = [
+        page("index.html", "EagletoCargo", home(), "index", desc=HOME_DESC, page_type="CollectionPage",
+             photo=CARRIER_PHOTOS.get(LEAD["carrier"]) if LEAD else None),
+        desk("us", "Fleet, network and operating news from U.S. cargo carriers, including FedEx, UPS Airlines and Atlas Air.", "fedex"),
+        desk("world", "Freighter fleets, cargo routes and airline news from international operators including Emirates SkyCargo, Cathay Cargo and Lufthansa Cargo.", "cathay"),
+        desk("industry", "Air freight demand, freighter technology, trade and regulation across the cargo airline industry."),
+        desk("ups", "Fleet deliveries, pilot staffing, air hubs and network changes at UPS Airlines.", "ups"),
+        page("carriers.html", "Cargo airline directory", directory_page(NEWS, story_url), page_type="CollectionPage",
+             desc="Find U.S. and international cargo airlines, the markets they serve, their official sites and recent EagletoCargo coverage."),
+        page("hiring.html", "Cargo airline pilot hiring tracker", hiring_page(), "hiring", page_type="CollectionPage",
+             desc="Check cargo pilot openings, reported hiring plans, application links and published first officer requirements by carrier. Each profile gives its source and verification date."),
+        page("guides.html", "Pilot resumes and airline interviews", guides_page(), "guides",
+             desc="Prepare a cargo pilot resume and logbook, practice technical and behavioral interviews, and find independent airline interview preparation resources."),
+        page("markets.html", "Cargo airline stocks and corporate posts", markets_page(), "markets",
+             desc="Compare publicly traded cargo carriers and their parent companies, track relative share price changes, and read company releases and official posts."),
+        page("rumors.html", "Cargo airline Rumor Desk", rumor_desk_page(), "rumors", page_type="CollectionPage",
+             desc="Follow open questions about cargo fleets and pilot hiring, with links to public discussions and sourced analysis of the evidence."),
+        page("about.html", "About EagletoCargo, sources and corrections", about(), page_type="AboutPage",
+             desc="How EagletoCargo selects cargo news, checks pilot hiring claims, labels rumors and handles corrections. Contact the publication or find a photo credit."),
+    ]
     features = rumor_features()
-    for feature in features:
-        path = rumor_url(feature)
-        body = rumor_article_page(feature)
-        if BASE:
-            share = urlencode({"text": f'Rumor Desk | {feature["title"]}', "url": f"{BASE}/{path}"})
-            body += f'<p class="rumor-share"><a class="textlink" href="https://twitter.com/intent/tweet?{e(share)}">Share this question on X</a></p>'
-        page(path, feature["title"] + " | Rumor Desk", body, "rumors", desc=feature["summary"])
-    page("about.html","Sources & credits",about())
-    for row in NEWS: story(row)
+    indexable.extend(analysis_page(feature) for feature in features)
+    groups = related_groups(NEWS)
+    for row in NEWS:
+        path = story(row, groups)
+        if path:
+            indexable.append(path)
+    write_discovery(OUT, BASE, indexable, ((story_url(row), row) for row in NEWS), today=NOW.date())
     print(f"Built {len(NEWS)} dispatches, {len(features)} rumor features and 11 section pages in {OUT}")
 
 

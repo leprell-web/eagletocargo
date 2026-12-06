@@ -201,7 +201,6 @@ def markets_page():
       <h2 id="market-quotes-heading">Stock quotes</h2>
       <p>Delayed quotes in U.S. dollars.</p>
     </div>
-    <div class="market-quotes" id="market-quotes" role="region" aria-label="Scrollable U.S. dollar quotes" tabindex="0" hidden></div>
     <ul class="market-security-list" aria-label="U.S. dollar quote sources">{quotes}</ul>
     <p class="market-note">The quotes cover entire companies, including their cargo businesses. ADRs are depositary receipts traded in U.S. dollars.</p>
     <h3 class="market-release-heading">Local market quotes</h3>
@@ -209,6 +208,7 @@ def markets_page():
     <p class="market-note"><a href="https://ir.apollo.com/news-events/press-releases/detail/435/investor-group-led-by-apollo-together-with-j-f-lehman">Atlas Air Worldwide</a> is privately held.
       <a href="https://www.emirates.com/english/about-us/financial-transparency/annual-reports/">Emirates</a> and
       <a href="https://www.almeezan.qa/ClarificationsNoteDetails.aspx?id=16411&amp;language=ar">Qatar Airways</a> are wholly government-owned. These companies have no publicly traded shares.</p>
+    <div class="market-quotes" id="market-quotes" role="region" aria-label="Scrollable U.S. dollar quotes" tabindex="0" hidden></div>
   </section>
 
   <section class="market-section" aria-labelledby="market-chart-heading">

@@ -153,7 +153,7 @@ def _comparison(options):
             f'<div class="rumor-options">{"".join(entries)}</div></section>')
 
 
-def rumor_article_page(row):
+def rumor_article_page(row, front="../index.html"):
     """Return the body of a permanent editorial rumors article."""
     context = row.get("context", [])
     watch = row.get("what_to_watch")
@@ -168,9 +168,10 @@ def rumor_article_page(row):
         '<section class="rumor-block rumor-sources" id="sources"><div class="sectionhead"><h2>Sources</h2></div>'
         f'{citations}</section>' if citations else ""
     )
-    return ('''<article class="sectionpage rumor-article">
-<nav class="crumb" aria-label="Breadcrumb"><a href="../rumors.html">Rumor Desk</a></nav>'''
+    return (f'''<article class="sectionpage rumor-article">
+<nav class="crumb" aria-label="Breadcrumb"><a href="{e(front)}">Front page</a> / <a href="../rumors.html">Rumor Desk</a></nav>'''
             f'{_feature_meta(row)}<h1 class="article-title">{e(row["title"])}</h1>'
+            '<p class="byline">Analysis by <a rel="author" href="../about.html#publisher">EagletoCargo</a></p>'
             f'<p class="intro">{e(row["summary"])}</p>{updated_note}'
             f'<div class="rumor-prose">{_paragraphs(context)}</div>'
             f'{_comparison(row.get("options", []))}{watch_section}{sources_section}</article>')
