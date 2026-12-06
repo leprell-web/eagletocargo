@@ -352,7 +352,7 @@ def collect(prior, now, earliest, today, limit):
             previous = previous_sources.get(source.name, {})
             status = {"name": source.name, "url": source.page, "checked_at": stamp,
                       "status": "unavailable" if issue else "ok"}
-            if issue:
+            if issue and not source.subreddit:
                 status["detail"] = issue
             if source.subreddit:
                 last_success = previous.get("last_success_at") if issue else stamp

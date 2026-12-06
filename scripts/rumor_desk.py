@@ -4,6 +4,7 @@ from datetime import date, datetime, timezone
 from html import escape as e
 import json
 from pathlib import Path
+import re
 from urllib.parse import quote, urlsplit
 
 
@@ -73,7 +74,7 @@ def _feature_rows(rows):
 
 def _discussion_rows(rows):
     if not rows:
-        return '<p class="rumor-note">No public threads are listed. Check source availability for coverage of the latest scan.</p>'
+        return '<p class="rumor-note">No public threads are listed. Visit the boards or communities to browse discussions.</p>'
 
     entries = []
     for row in sorted(rows, key=lambda item: item["date"], reverse=True):
@@ -86,26 +87,44 @@ def _discussion_rows(rows):
     return f'<ul class="rumor-list">{"".join(entries)}</ul>'
 
 
-def _source_status(data):
-    sources = data.get("sources", [])
-    if not sources:
-        return '<p class="rumor-note">Public-source checks are pending.</p>'
-
+def _source_panels(data):
     latest_check = data.get("checked_at")
-    heading = f'<p class="rumor-note">Last scan {_check_time(latest_check)}</p>' if latest_check else ""
-    items = []
-    for source in sources:
+    checks = []
+    communities = []
+    for source in data.get("sources", []):
+        url = urlsplit(source["url"])
+        community = re.fullmatch(r"/(r/[A-Za-z0-9_]+)/?", url.path) if url.hostname in {"reddit.com", "www.reddit.com"} else None
+        if community and source["status"] != "ok":
+            link = _external_link(source["url"], f"{community[1]} community")
+            communities.append(f"<li><p>{link}</p></li>")
+            continue
+
         status = {"ok": "Reached", "unavailable": "Unavailable"}.get(source["status"], "Waiting for a check")
-        name = _external_link(source["url"], source["name"])
+        label = f"{source['name']} community" if community else source["name"]
+        name = _external_link(source["url"], label)
         date_checked = source.get("checked_at")
         checked = f" · {_check_time(date_checked)}" if date_checked else ""
-        detail = source.get("detail") or source.get("limit")
+        detail = None if community else source.get("detail") or source.get("limit")
         detail_note = f'<p class="rumor-note">{e(detail)}</p>' if detail else ""
-        items.append(f'<li><p>{name}</p><p class="rumor-note">{status}{checked}</p>'
-                     f'{detail_note}</li>')
-    info = ('<p class="rumor-note">Checks cover public feeds and indexes. A feed can miss recent, private, '
-            'or unindexed threads.</p>')
-    return f'{heading}<ul class="rumor-list rumor-source-status">{"".join(items)}</ul>{info}'
+        checks.append(f'<li><p>{name}</p><p class="rumor-note">{status}{checked}</p>{detail_note}</li>')
+
+    scanned = f'<p class="rumor-note">Last scan {_check_time(latest_check)}</p>' if latest_check and checks else ""
+    checked_sources = (
+        f'{scanned}<ul class="rumor-list rumor-source-status">{"".join(checks)}</ul>'
+        '<p class="rumor-note">Links open the discussion boards. Feed and index checks can miss recent, '
+        'private, or unindexed threads.</p>'
+        if checks else '<p class="rumor-note">Public-source checks are pending.</p>'
+    )
+    reddit = (
+        '<section class="rumor-block rumor-monitor" aria-labelledby="rumor-communities">'
+        '<div class="sectionhead"><h2 id="rumor-communities">Reddit communities</h2></div>'
+        '<p class="rumor-note">Browse these communities on Reddit. Automatic checks are currently unavailable for the communities below.</p>'
+        f'<ul class="rumor-list rumor-source-status">{"".join(communities)}</ul></section>'
+        if communities else ""
+    )
+    return ('<aside><section class="rumor-block rumor-monitor" aria-labelledby="rumor-checks">'
+            '<div class="sectionhead"><h2 id="rumor-checks">Source checks</h2></div>'
+            f'{checked_sources}</section>{reddit}</aside>')
 
 
 def rumor_desk_page():
@@ -124,8 +143,7 @@ def rumor_desk_page():
 <p class="rumor-note">These links open third-party conversations. Treat claims in those threads as unverified.</p>
 <p class="rumor-note">For bankruptcy or restructuring tips, editors check company statements and court filings before publishing a claim.</p>'''
             f'{_discussion_rows(current.values())}</section></div>'
-            '''<aside class="rumor-block rumor-monitor"><div class="sectionhead"><h2>Source checks</h2></div>'''
-            f'{_source_status(discussions)}</aside></div></div>')
+            f'{_source_panels(discussions)}</div></div>')
 
 
 def _citations(sources):
