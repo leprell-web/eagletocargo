@@ -32,6 +32,8 @@
   font-size: .94rem;
 }
 
+.rumor-tip { margin: .75rem 0; }
+
 .rumor-feature,
 .rumor-thread {
   padding: 1rem 0;

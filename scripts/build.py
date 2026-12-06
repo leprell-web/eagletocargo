@@ -22,6 +22,7 @@ from short_links import write_short_links
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dist"
 BASE = os.environ.get("SITE_URL", "").rstrip("/")
+CONTACT_EMAIL = "admin@eagletocargo.com"
 NOW = datetime.now(ZoneInfo("America/Kentucky/Louisville"))
 DESKS = {"us": "U.S. carriers", "world": "International", "industry": "Industry & tech"}
 DESK_TITLES = {"us": "U.S. cargo airline news", "world": "International cargo airline news",
@@ -114,7 +115,7 @@ def page(file, title, body, active=None, *, desc, photo=None, preview_image=None
 <body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap mastrow"><a class="wordmark" href="{home_link}" aria-label="EagletoCargo front page"><span class="wing" aria-hidden="true"><i></i><i></i><i></i></span><span class="logotype">Eagle<em>to</em>Cargo</span></a>
 <div class="mastdate"><time datetime="{NOW.date().isoformat()}">{NOW:%A, %B} {NOW.day}, {NOW.year}</time><span>Air freight news &amp; pilot careers</span></div></div></header>
 <nav class="navshell" aria-label="Sections"><div class="wrap navrow"><button class="mobilemenu" type="button" aria-controls="section-links" aria-expanded="false">Sections</button><ul id="section-links" class="navlinks">{"".join(links)}</ul><a class="follow" href="https://x.com/EagletoCargo"><b aria-hidden="true">𝕏</b> @EagletoCargo</a></div></nav>
-<main class="wrap sitecontent" id="main">{body}</main><footer class="foot"><div class="wrap"><b>EagletoCargo</b><div class="footlinks"><a href="{pre}carriers.html">Carrier directory</a><a href="{pre}ups.html">UPS Watch</a><a href="{pre}about.html">About &amp; sources</a>{discovery_links}<a href="https://x.com/EagletoCargo">@EagletoCargo on X</a>{preferences}</div></div></footer>{consent}</body></html>'''
+<main class="wrap sitecontent" id="main">{body}</main><footer class="foot"><div class="wrap"><b>EagletoCargo</b><div class="footlinks"><a href="{pre}carriers.html">Carrier directory</a><a href="{pre}ups.html">UPS Watch</a><a href="{pre}about.html">About &amp; sources</a><a href="mailto:{CONTACT_EMAIL}">Contact us</a>{discovery_links}<a href="https://x.com/EagletoCargo">@EagletoCargo on X</a>{preferences}</div></div></footer>{consent}</body></html>'''
     dest = OUT / file
     dest.parent.mkdir(exist_ok=True, parents=True)
     dest.write_text(html, encoding="utf-8")
@@ -286,7 +287,8 @@ def about():
 <div class="sectionhead related"><h2>Pilot hiring sources</h2></div>
 <p>The <a href="hiring.html">hiring tracker</a> identifies the role, links to the carrier or pilot union, and gives the date we checked its status. A vacancy in a bid, an advertised opening and a published hiring target measure different things. We publish a planned hire count when a source gives a number and a timeframe.</p>
 <div class="sectionhead related"><h2 id="corrections">Corrections and contact</h2></div>
-<p>Use the <a href="hiring.html#report-correction">hiring correction form</a> to flag a closed listing, a changed minimum or an incorrect hiring figure. Include the carrier, the detail that changed and a source if you have one. For a news correction, contact <a href="https://x.com/EagletoCargo">@EagletoCargo on X</a> with the story link. We check the underlying source and correct the original page so shared links still reach it.</p>
+<p>Use the <a href="hiring.html#report-correction">hiring correction form</a> to flag a closed listing, a changed minimum or an incorrect hiring figure. Include the carrier, the detail that changed and a source if you have one.</p>
+<p>For general questions or news corrections, email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> or contact <a href="https://x.com/EagletoCargo">@EagletoCargo on X</a>. Include the story link with a correction. We check the underlying source and correct the original page so shared links still reach it.</p>
 {privacy_note(canonical_url(BASE))}
 <div class="sectionhead related"><h2>Photography</h2></div><ul class="creditlist">{"".join(credits)}</ul></div>'''
 

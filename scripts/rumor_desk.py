@@ -9,6 +9,8 @@ from urllib.parse import quote, urlsplit
 
 
 DATA = Path(__file__).resolve().parents[1] / "data"
+TIP_LINK = ('<p class="rumor-note rumor-tip"><a href="mailto:rumor@eagletocargo.com" '
+            'aria-label="Heard a rumor? Email the Rumor Desk">Heard a rumor?</a></p>')
 
 
 def _read(filename, default):
@@ -138,7 +140,7 @@ def rumor_desk_page():
 <div class="rumor-layout">
   <div>
     <section class="rumor-block"><div class="sectionhead"><h2>Open questions</h2></div>'''
-            f'{_feature_rows(rumor_features())}</section>'
+            f'{_feature_rows(rumor_features())}{TIP_LINK}</section>'
             '''<section class="rumor-block rumor-discussions"><div class="sectionhead"><h2>Public discussions</h2></div>
 <p class="rumor-note">These links open third-party conversations. Treat claims in those threads as unverified.</p>
 <p class="rumor-note">For bankruptcy or restructuring tips, editors check company statements and court filings before publishing a claim.</p>'''
@@ -212,4 +214,4 @@ def rumor_article_page(row, front="../index.html"):
             '<p class="byline">Analysis by <a rel="author" href="../about.html#publisher">EagletoCargo</a></p>'
             f'<p class="intro">{e(row["summary"])}</p>{updated_note}'
             f'{figure}<div class="rumor-prose">{_paragraphs(context)}</div>{sections}'
-            f'{_comparison(row.get("options", []))}{watch_section}{sources_section}</article>')
+            f'{_comparison(row.get("options", []))}{watch_section}{sources_section}{TIP_LINK}</article>')
