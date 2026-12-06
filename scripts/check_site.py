@@ -13,6 +13,7 @@ import xml.etree.ElementTree as ET
 
 from analytics import STREAMS, loader_path
 from discovery import dispatch_guid
+from short_links import SHORT_LINKS
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -57,6 +58,8 @@ class Document(HTMLParser):
         self.feeds = []
         self.references = []
         self.json_ld = []
+        self.refreshes = []
+        self.script_count = 0
         self.analytics_loaders = []
         self.capture = None
         self.buffer = []
@@ -78,6 +81,8 @@ class Document(HTMLParser):
             key = (attrs.get("name") or attrs.get("property") or "").lower()
             value = attrs.get("content") or ""
             self.metadata[key].append(value)
+            if (attrs.get("http-equiv") or "").lower() == "refresh":
+                self.refreshes.append(value)
             if key in IMAGE_META:
                 self.references.append((line, f"meta {key}", value, "image"))
         if tag == "link":
@@ -86,8 +91,10 @@ class Document(HTMLParser):
                 self.canonicals.append(attrs.get("href") or "")
             if "alternate" in rel and attrs.get("type") in {"application/rss+xml", "application/atom+xml"}:
                 self.feeds.append(attrs.get("href") or "")
-        if tag == "script" and "data-measurement-id" in attrs:
-            self.analytics_loaders.append(attrs)
+        if tag == "script":
+            self.script_count += 1
+            if "data-measurement-id" in attrs:
+                self.analytics_loaders.append(attrs)
         if tag == "base":
             self.references.append((line, "base href", attrs.get("href") or "", "base"))
         if tag == "title" or tag == "style" or (tag == "script" and attrs.get("type") == "application/ld+json"):
@@ -233,6 +240,8 @@ class SiteCheck:
                 self.error(source, f"missing fragment #{fragment} in {relative}")
 
     def check_document(self, file, page, source_only):
+        if page.refreshes:
+            self.error(file, "unexpected HTML refresh on an editorial page")
         h1_count = sum(level == 1 for level, _ in page.headings)
         if h1_count != 1:
             self.error(file, f"expected one h1, found {h1_count}")
@@ -321,6 +330,17 @@ class SiteCheck:
                         if isinstance(value, str):
                             self.check_reference(file, 1, f"JSON-LD {field}", value, "asset")
 
+    def check_short_link(self, file, page, target):
+        if page.refreshes != [f"0; url={target}"]:
+            self.error(file, "expected an immediate refresh to the tracked article URL")
+        anchors = [value for _, attribute, value, _ in page.references if attribute == "a href"]
+        if anchors != [target]:
+            self.error(file, "expected a direct fallback anchor to the same tracked article URL")
+        if page.robot_tokens() != {"noindex", "follow"} or "index" in page.robot_tokens("googlebot"):
+            self.error(file, "short link must have robots noindex,follow")
+        if page.script_count or page.canonicals or page.feeds:
+            self.error(file, "short link must not load scripts or declare an editorial canonical or feed")
+
     def sitemap_urls(self, file="sitemap.xml", allow_index=True):
         try:
             root = ET.parse(self.dist / file).getroot()
@@ -390,17 +410,22 @@ class SiteCheck:
             self.error(self.dist, "missing built front page index.html")
         for file in sorted(stories.keys() - self.pages.keys()):
             self.error(file, "dispatch present in news data is missing from the edition")
+        for file in sorted(SHORT_LINKS.keys() - self.pages.keys()):
+            self.error(file, "configured short link is missing from the edition")
         for file, page in self.pages.items():
             if file.startswith("stories/") and file not in stories:
                 self.error(file, "dispatch is absent from current news data; check for stale build files")
-            self.check_document(file, page, stories.get(file) is False)
+            if file in SHORT_LINKS:
+                self.check_short_link(file, page, SHORT_LINKS[file])
+            else:
+                self.check_document(file, page, stories.get(file) is False)
             for reference in page.references:
                 self.check_reference(file, *reference)
         for file in sorted(self.dist.rglob("*.css")):
             for value in css_urls(file.read_text(encoding="utf-8")):
                 self.check_reference(file.relative_to(self.dist).as_posix(), 1, "CSS URL", value, "css")
         if self.base:
-            indexable = {self.public_url(file) for file in self.pages if stories.get(file) is not False}
+            indexable = {self.public_url(file) for file in self.pages if file not in SHORT_LINKS and stories.get(file) is not False}
             self.check_discovery(indexable, stories)
         elif any((self.dist / file).is_file() for file in ("sitemap.xml", "feed.xml")):
             self.error(self.dist, "discovery files are present in a build without SITE_URL")
@@ -412,7 +437,7 @@ class SiteCheck:
             unseen = self.page_links[destination] - reachable
             reachable.update(unseen)
             pending.extend(unseen)
-        for file in sorted(self.pages.keys() - reachable):
+        for file in sorted(self.pages.keys() - reachable - SHORT_LINKS.keys()):
             self.error(file, "page cannot be reached through internal links from the front page")
 
 

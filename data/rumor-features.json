@@ -1,37 +1,36 @@
 [
   {
     "slug": "ups-next-widebody-freighter",
-    "title": "Would a Boeing 777 or an Airbus A350F fit UPS?",
+    "title": "Would a Boeing 777 or an Airbus A350F fit the UPS ramp?",
     "date": "2026-12-05",
     "status": "Open question",
     "carrier": "UPS Airlines",
     "topic": "Fleet planning",
-    "summary": "FedEx signed for eight 777Fs and eight 777-8Fs. Atlas chose the A350F. For UPS, the differences show up in the delivery dates, the number of pallet positions and what fits through the cargo door.",
+    "summary": "Park an A350F and a 777-8F with its wingtips folded, and their published wingspans differ by just four inches. Both span about 43 feet more than UPS’s retired MD-11F. What could park beside them during the Louisville night sort?",
     "context": [
-      "When FedEx announced its Boeing deal on December 1, readers on r/aviation began asking what UPS might buy next. As of December 5, we could find no public UPS order for any of these three aircraft and no announced date for a decision.",
-      "UPS’s September 30 fleet table lists 278 aircraft owned or operated, including 52 Airbus A300-600s and 30 Boeing 747-8Fs. The only outstanding orders in the table were nine 767-300s. Separately, UPS had already taken delivery of nine 767-300s that year and had begun returning aircraft leased after the MD-11 retirement.",
-      "The question for a larger twin is which lanes would fill it. An express flight can run out of pallet positions before it reaches its weight limit, and waiting for more freight can mean missing the sort at the other end. UPS lists 34 main-deck pallet positions and a nose door for long freight on its 747-8F. The three twins considered here use side doors, which matters on a route that sees those loads."
+      "FedEx ordered eight 777Fs and eight 777-8Fs. Atlas ordered 20 A350Fs. When FedEx announced its deal on December 1, a commenter on r/aviation turned the conversation to UPS. As of December 5, we found no announced UPS order for any of the three airplanes or a date for a decision.",
+      "UPS does have more 767s coming. Its September 30 fleet table showed nine 767-300s on order. Nine others had arrived earlier in the year, allowing UPS to begin reducing its use of third-party aircraft leases after the MD-11 retirement."
     ],
     "options": [
       {
         "name": "Boeing 777F",
-        "advantages": "The current 777F already flies scheduled freight. UPS could evaluate its performance on comparable routes and use an established market for training and heavy maintenance. The main deck takes 27 standard 96-by-125-inch pallets. Boeing lists a maximum gross structural payload of 107 metric tons and about 5,000 nautical miles at that load.",
-        "tradeoffs": "It has less main-deck volume than the 777-8F. An in-service design still requires an available aircraft. FedEx expects its eight through 2029. UPS would need delivery slots of its own.",
+        "advantages": "The 777F already flies scheduled freight, giving UPS actual route performance to study and established training and maintenance providers to call. Its main deck takes 27 standard 96-by-125-inch pallets. Boeing lists 5,000 nautical miles at a 107-metric-ton payload.",
+        "tradeoffs": "Four fewer main-deck positions than the 777-8F could matter on express routes where boxes fill the deck before the airplane reaches its weight limit. Availability is a separate question. FedEx expects its eight through 2029. UPS would need a delivery slot, a lease or a used airplane.",
         "sources": [
           {
             "label": "Boeing freighter specifications",
             "url": "https://www.boeing.com/commercial/freighters"
           },
           {
-            "label": "Boeing 777F main-deck arrangement, page 32",
-            "url": "https://www.boeing.com/content/dam/boeing/boeingdotcom/commercial/airports/acaps/777_2lr_3er_f.pdf#page=32"
+            "label": "Boeing on the 777F’s main-deck pallets",
+            "url": "https://investors.boeing.com/investors/news/press-release-details/2019/Boeing-and-China-Airlines-Finalize-Order-for-Six-777-Freighters/default.aspx"
           }
         ]
       },
       {
         "name": "Boeing 777-8F",
-        "advantages": "Boeing lists 31 main-deck pallet positions and 17% more cargo volume than the current 777F. On a long lane where boxes fill the deck before the airplane reaches its weight limit, that extra space could be more valuable to UPS than the increase in payload. Boeing lists 118 metric tons maximum gross structural payload and 5,000 nautical miles at 110 metric tons.",
-        "tradeoffs": "The 777-8F has yet to enter service. Boeing’s third-quarter filing put first delivery about two years after its planned 2027 delivery of the passenger 777-9, implying about 2029. FedEx scheduled its own eight for 2032 through 2034. UPS would need a delivery slot and enough traffic in both directions to pay for the larger aircraft.",
+        "advantages": "The 777-8F has 31 main-deck pallet positions. Boeing puts total cargo volume 17% above the 777F and quotes 5,000 nautical miles at 110 metric tons. On a busy UPS route, those four extra main-deck positions could keep shipments on tonight’s sort.",
+        "tradeoffs": "Timing is the catch. Boeing’s third-quarter filing put the first 777-8F delivery about two years after its projected 2027 handover of the passenger 777-9. That points to roughly 2029 and depends on certification. FedEx’s own eight are due in 2032 through 2034.",
         "sources": [
           {
             "label": "Boeing 777-8F specifications",
@@ -49,8 +48,8 @@
       },
       {
         "name": "Airbus A350F",
-        "advantages": "The A350F is Airbus’s purpose-built long-haul freighter. Its roughly 4.3-meter-wide main-deck door could make awkward loads easier to handle. Airbus lists 30 main-deck pallet positions, up to 111 metric tons of payload and 4,700 nautical miles at 109 metric tons. Atlas’s order for 20 gives the aircraft a direct U.S. cargo comparison.",
-        "tradeoffs": "The A350F first flew on September 29, 2026. Airbus targets the second half of 2027 for entry into service. For UPS, introducing it would mean training crews and mechanics and stocking parts for a new type. Its value would depend on how often UPS could sell the extra door clearance or fill those pallet positions.",
+        "advantages": "The A350F takes 30 main-deck pallets. Its side cargo door opens about 14 feet wide, useful for loads that are awkward to turn through a smaller opening. Airbus quotes a 111-metric-ton maximum payload and 4,700 nautical miles at 109 metric tons.",
+        "tradeoffs": "The A350F first flew on September 29, 2026. Airbus targets the second half of 2027 for entry into service, while Atlas expects its 20 aircraft from 2029 through 2034. A UPS delivery window would have to be negotiated. The wide side door still serves a different job from the nose door on UPS’s 747-8F, which can take long freight straight in.",
         "sources": [
           {
             "label": "Airbus A350F specifications",
@@ -67,7 +66,7 @@
         ]
       }
     ],
-    "what_to_watch": "The first useful evidence would be a named UPS order, a lease commitment, or an update to its fleet table. Aircraft count and delivery dates would help answer whether the aim was near-term capacity or longer-term replacement. All three types would require UPS training and maintenance investment. The manufacturers quote range at different payloads. Winds, reserves and runway limits also affect how much a given flight can carry.",
+    "what_to_watch": "A UPS order or lease with delivery dates would answer what is coming and when. A Worldport dock plan would show how many of the new freighters UPS could load side by side on a busy night. Until UPS discloses either, the wingspan figures describe the space planners have to find.",
     "sources": [
       {
         "label": "December 1 r/aviation thread on FedEx’s 777-8F",
@@ -78,14 +77,123 @@
         "url": "https://investors.ups.com/sec-filings/all-sec-filings/content/0001628280-26-070246/ups-20260930.htm"
       },
       {
-        "label": "UPS third-quarter financial statements, Aircraft Fleet worksheet",
-        "url": "https://investors.ups.com/_assets/_744cda6bb687048fd16eaf139ac25fb9/ups/db/1111/11042/file/2026+Q3+Financial+Info+for+Website.xlsx"
+        "label": "FedEx delivery windows",
+        "url": "https://investors.fedex.com/news-and-events/investor-news/investor-news-details/2026/Update-on-FedEx-MD-11-Replacement-Strategy/default.aspx"
+      },
+      {
+        "label": "Atlas Air’s A350F order",
+        "url": "https://www.atlasairworldwide.com/2026/03/atlas-air-worldwide-places-landmark-order-for-20-airbus-a350f-aircraft/"
       },
       {
         "label": "UPS Air Cargo aircraft dimensions and pallet positions",
         "url": "https://aircargo.ups.com/en-us/aircraft"
       }
     ],
-    "published_at": "2026-12-05T17:36:51-05:00"
+    "published_at": "2026-12-05T17:36:51-05:00",
+    "illustration": {
+      "file": "next-in-brown.jpg",
+      "width": 1400,
+      "height": 788,
+      "alt": "Concept illustration of an Airbus A350F above a Boeing 777-8F, both in UPS colors.",
+      "caption": "EagletoCargo fleet concept. The Airbus A350F is above the Boeing 777-8F, shown with its wingtips extended."
+    },
+    "sections": [
+      {
+        "heading": "How much room would they need at Worldport?",
+        "table": {
+          "caption": "Tip-to-tip wingspan compared with the retired UPS MD-11F",
+          "columns": [
+            "Aircraft and wing position",
+            "Wingspan",
+            "Wider than MD-11F"
+          ],
+          "rows": [
+            [
+              "MD-11F",
+              "169 ft 10 in",
+              "Baseline"
+            ],
+            [
+              "Airbus A350F",
+              "212 ft 5 in",
+              "42 ft 7 in"
+            ],
+            [
+              "Boeing 777F",
+              "212 ft 7 in",
+              "42 ft 9 in"
+            ],
+            [
+              "Boeing 777-8F, tips folded",
+              "212 ft 9 in",
+              "42 ft 11 in"
+            ],
+            [
+              "Boeing 777-8F, tips extended",
+              "235 ft 5 in",
+              "65 ft 7 in"
+            ]
+          ]
+        },
+        "paragraphs": [
+          "Picture one of these twins on an old MD-11 parking centerline. Each wingtip would reach roughly 21½ feet farther to the side, even with the 777-8F folded. The A350F and the current 777F have fixed wings. The 777-8F needs room for its full span where it extends its tips before takeoff.",
+          "The distinction at Louisville is between a parking spot and a working cargo dock. At Worldport, pilot Ken Hoke documented aircraft-specific nosewheel stop marks that line up the cargo door with the loading equipment. The new twin has to reach that mark, leave clearance to the airplane next door and give loaders and tugs room to work. Length matters on the turn in, too. The 777-8F is 23 feet 5 inches longer than the current 777F.",
+          "Louisville already has room for big wings in parts of the operation. The contractor that built UPS’s northwest maintenance apron designed it for seven 747-8Fs. Which sort docks could take a new twin with the neighboring position occupied? We found no public UPS assessment that answers that stand by stand."
+        ],
+        "sources": [
+          {
+            "label": "Airbus A350F dimensions",
+            "url": "https://www.aircraft.airbus.com/en/aircraft/freighters/a350f"
+          },
+          {
+            "label": "Boeing freighter dimensions",
+            "url": "https://www.boeing.com/commercial/freighters"
+          },
+          {
+            "label": "Boeing MD-11 specifications, page 34",
+            "url": "https://www.boeing.com/content/dam/boeing/v2/company/history/pdf/Boeing_Products.pdf#page=34"
+          },
+          {
+            "label": "FAA guidance on 777 folding wingtips",
+            "url": "https://www.faa.gov/sites/faa.gov/files/arp-eb-94b-B-777-folding-wings.pdf#page=5"
+          },
+          {
+            "label": "Ken Hoke on parking at Worldport",
+            "url": "https://aerosavvy.com/ups-worldport/"
+          },
+          {
+            "label": "Louisville maintenance apron design",
+            "url": "https://www.henselphelps.com/project/ups-northwest-aircraft-maintenance-complex/"
+          }
+        ]
+      },
+      {
+        "heading": "Would Boeing have a head start at UPS?",
+        "paragraphs": [
+          "By manufacturer, Boeing already accounts for 226 of the 278 aircraft UPS reported owning or operating on September 30, about 81%. That breaks down to 108 Boeing 767-300s, 75 757-200s and 43 747s. Airbus supplies the other 52, all A300-600s. UPS lists aircraft operated by outside carriers separately.",
+          "That Boeing experience could ease part of a 777 introduction. UPS’s engineering and purchasing teams already work with Boeing on parts support, service bulletins and maintenance planning across three fleets. Airbus has a working relationship in Louisville, too. Its cockpit upgrade with UPS covered 52 A300s and two simulators.",
+          "The biggest training advantage would belong to an airline already flying the aircraft family. UPS flies neither a 777 nor an A350. Its 757/767 and 747 pilot qualifications do not cover the 777F, and an A300 qualification does not cover the A350. Either choice would mean arranging simulator time, training mechanics and stocking new parts. Even the two Boeings use different engines, the GE90 on the 777F and the GE9X on the 777-8F."
+        ],
+        "sources": [
+          {
+            "label": "UPS third-quarter financial statements, Aircraft Fleet worksheet",
+            "url": "https://investors.ups.com/_assets/_744cda6bb687048fd16eaf139ac25fb9/ups/db/1111/11042/file/2026+Q3+Financial+Info+for+Website.xlsx"
+          },
+          {
+            "label": "Airbus on the UPS A300 fleet retrofit",
+            "url": "https://www.aircraft.airbus.com/en/newsroom/news/2023-04-ups-a300-600f-cockpits-looking-fresh-after-retrofit"
+          },
+          {
+            "label": "FAA pilot type ratings",
+            "url": "https://registry.faa.gov/TypeRatings/"
+          },
+          {
+            "label": "Boeing freighter engines and specifications",
+            "url": "https://www.boeing.com/commercial/freighters"
+          }
+        ]
+      }
+    ],
+    "updated": "2026-12-05T21:46:29-05:00"
   }
 ]

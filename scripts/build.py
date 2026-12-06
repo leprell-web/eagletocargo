@@ -17,6 +17,7 @@ from discovery import RSS_FILE, SITEMAP_FILE, canonical_url, write_discovery
 from markets import markets_page
 from metadata import page_metadata
 from rumor_desk import rumor_article_page, rumor_desk_page, rumor_features, rumor_url
+from short_links import write_short_links
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dist"
@@ -87,7 +88,7 @@ def story_date(row, short=False):
     return f'<time datetime="{e(row["date"])}">{format_date(row["date"], short)}</time>'
 
 
-def page(file, title, body, active=None, *, desc, photo=None, page_type="WebPage",
+def page(file, title, body, active=None, *, desc, photo=None, preview_image=None, page_type="WebPage",
          indexable=True, article=None, trail=()):
     pre = "../" if "/" in file else ""
     home_link = (pre or "./") if BASE else pre + "index.html"
@@ -98,7 +99,7 @@ def page(file, title, body, active=None, *, desc, photo=None, page_type="WebPage
         links.append(f'<li><a href="{href}"{current}>{e(label)}</a></li>')
     url = canonical_url(BASE, file)
     home_url = canonical_url(BASE, "index.html")
-    image = (f"{BASE}/assets/{photo}.jpg", PHOTOS[photo][0]) if photo and BASE else None
+    image = (f"{BASE}/assets/{photo}.jpg", PHOTOS[photo][0]) if photo and BASE else preview_image
     metadata = page_metadata(home_url, url, title, desc, page_type, indexable, image,
                              article, trail, f"{BASE}/{RSS_FILE}")
     discovery_links = (f'<a href="{pre}{RSS_FILE}">RSS feed</a><a href="{pre}{SITEMAP_FILE}">Sitemap</a>' if BASE else "")
@@ -299,16 +300,22 @@ def analysis_page(feature):
     if share:
         body += f'<p class="rumor-share">{share}</p>'
     sources = [*feature.get("sources", [])]
-    for option in feature.get("options", []):
-        sources.extend(option.get("sources", []))
+    for section in [*feature.get("sections", []), *feature.get("options", [])]:
+        sources.extend(section.get("sources", []))
     article = {"@type": "Article", "genre": "Analysis", "articleSection": "Rumor Desk",
                "headline": feature["title"], "datePublished": feature.get("published_at", feature["date"])}
+    art = feature.get("illustration")
+    preview_image = None
+    if BASE and art:
+        article["image"] = canonical_url(BASE, "assets/" + art["file"])
+        preview_image = (article["image"], art["alt"])
     if feature.get("updated"):
         article["dateModified"] = feature["updated"]
     if sources:
         article["citation"] = list(dict.fromkeys(source["url"] for source in sources))
     trail = [("Front page", canonical_url(BASE)), ("Rumor Desk", canonical_url(BASE, "rumors.html")), (feature["title"], url)]
-    return page(path, feature["title"], body, "rumors", desc=feature["summary"], article=article, trail=trail)
+    return page(path, feature["title"], body, "rumors", desc=feature["summary"],
+                preview_image=preview_image, article=article, trail=trail)
 
 
 def main():
@@ -342,6 +349,7 @@ def main():
         path = story(row, groups)
         if path:
             indexable.append(path)
+    write_short_links(OUT)
     write_discovery(OUT, BASE, indexable, ((story_url(row), row) for row in NEWS), today=NOW.date())
     print(f"Built {len(NEWS)} dispatches, {len(features)} rumor features and 11 section pages in {OUT}")
 

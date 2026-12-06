@@ -70,6 +70,19 @@
 
 .rumor-source-status li > :first-child { font-weight: 650; }
 .rumor-article .intro { margin: 0 0 1.2rem; }
+.rumor-illustration { max-width: 52rem; margin: 1rem 0 1.5rem; }
+.rumor-illustration img { width: 100%; height: auto; }
+.rumor-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 1.25rem;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.rumor-table caption { text-align: left; color: var(--muted); padding-bottom: .5rem; }
+.rumor-table :is(th, td) { border-bottom: 1px solid var(--rule); padding: .5rem .4rem; }
+.rumor-table thead { background: #edf1eb; }
+.rumor-table :is(th, td):first-child { padding-left: .55rem; }
 .rumor-discussions > .rumor-note + .rumor-note { margin-top: .4rem; }
 .rumor-article:has(+ .rumor-share) { margin-bottom: 0; }
 
@@ -112,4 +125,5 @@
 
 @media (max-width: 730px) {
   .rumor-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .rumor-table { font-size: .94rem; line-height: 1.25; }
 }

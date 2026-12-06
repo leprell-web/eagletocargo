@@ -171,12 +171,32 @@ def _comparison(options):
             f'<div class="rumor-options">{"".join(entries)}</div></section>')
 
 
+def _analysis_section(section):
+    table = section.get("table")
+    comparison = ""
+    if table:
+        headers = "".join(f'<th scope="col">{e(label)}</th>' for label in table["columns"])
+        rows = []
+        for label, *values in table["rows"]:
+            cells = "".join(f"<td>{e(value)}</td>" for value in values)
+            rows.append(f'<tr><th scope="row">{e(label)}</th>{cells}</tr>')
+        comparison = (f'<table class="rumor-table"><caption>{e(table["caption"])}</caption>'
+                      f'<thead><tr>{headers}</tr></thead><tbody>{"".join(rows)}</tbody></table>')
+    return (f'<section class="rumor-block rumor-prose"><div class="sectionhead"><h2>{e(section["heading"])}</h2></div>'
+            f'{comparison}{_paragraphs(section["paragraphs"])}{_citations(section.get("sources", []))}</section>')
+
+
 def rumor_article_page(row, front="../index.html"):
     """Return the body of a permanent editorial rumors article."""
     context = row.get("context", [])
     watch = row.get("what_to_watch")
     updated = row.get("updated")
     updated_note = f'<p class="rumor-note">Updated {_time(updated)}</p>' if updated else ""
+    art = row.get("illustration")
+    figure = (f'<figure class="rumor-illustration"><img src="../assets/{e(art["file"])}" '
+              f'width="{int(art["width"])}" height="{int(art["height"])}" alt="{e(art["alt"])}">'
+              f'<figcaption>{e(art["caption"])}</figcaption></figure>') if art else ""
+    sections = "".join(_analysis_section(section) for section in row.get("sections", []))
     watch_section = (
         '<section class="rumor-block rumor-prose"><div class="sectionhead"><h2>What to watch</h2></div>'
         f'{_paragraphs(watch)}</section>' if watch else ""
@@ -191,5 +211,5 @@ def rumor_article_page(row, front="../index.html"):
             f'{_feature_meta(row)}<h1 class="article-title">{e(row["title"])}</h1>'
             '<p class="byline">Analysis by <a rel="author" href="../about.html#publisher">EagletoCargo</a></p>'
             f'<p class="intro">{e(row["summary"])}</p>{updated_note}'
-            f'<div class="rumor-prose">{_paragraphs(context)}</div>'
+            f'{figure}<div class="rumor-prose">{_paragraphs(context)}</div>{sections}'
             f'{_comparison(row.get("options", []))}{watch_section}{sources_section}</article>')
