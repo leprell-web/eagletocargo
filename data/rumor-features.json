@@ -101,7 +101,7 @@
       {
         "heading": "How much room would they need at Worldport?",
         "table": {
-          "caption": "Tip-to-tip wingspan compared with the retired UPS MD-11F",
+          "caption": "Published wingspans and their difference from the MD-11F’s nominal span",
           "columns": [
             "Aircraft and wing position",
             "Wingspan",
@@ -109,7 +109,7 @@
           ],
           "rows": [
             [
-              "MD-11F",
+              "MD-11F, nominal span",
               "169 ft 10 in",
               "Baseline"
             ],
@@ -150,8 +150,8 @@
             "url": "https://www.boeing.com/commercial/freighters"
           },
           {
-            "label": "Boeing MD-11 specifications, page 34",
-            "url": "https://www.boeing.com/content/dam/boeing/v2/company/history/pdf/Boeing_Products.pdf#page=34"
+            "label": "Boeing MD-11 airport planning manual, nominal span (page 2-4)",
+            "url": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/MD11.pdf#page=14"
           },
           {
             "label": "FAA guidance on 777 folding wingtips",
