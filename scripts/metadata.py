@@ -3,8 +3,9 @@ from html import escape
 import json
 
 
-# Public proof of ownership for this URL-prefix property in Google Search Console.
+# Public proof of ownership for each URL-prefix property in Google Search Console.
 SEARCH_CONSOLE = {
+    "https://eagletocargo.com/": "-T75KFFC8qLXF3Dm7rhKB4b6w1meEvOgfhg_GfCJeDs",
     "https://leprell-web.github.io/eagletocargo/": "JtAPu_LPGYTGoiglE7GrVFaREjm8xfG-3lriE6oZw5s",
 }
 

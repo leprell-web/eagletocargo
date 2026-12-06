@@ -12,6 +12,7 @@ from urllib.parse import quote, unquote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
 from analytics import STREAMS, loader_path
+from discovery import dispatch_guid
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -362,13 +363,13 @@ class SiteCheck:
         if channel is None or channel.findtext("link") != self.public_url("index.html"):
             self.error("feed.xml", "expected an RSS channel linked to the canonical front page")
             return
-        expected = {self.public_url(file) for file in stories}
+        expected = {self.public_url(file): dispatch_guid(self.base, file) for file in stories}
         seen = set()
         for item in channel.findall("item"):
             link = item.findtext("link") or ""
             guid = item.find("guid")
-            if link not in expected or guid is None or guid.text != link or guid.get("isPermaLink", "true") != "true":
-                self.error("feed.xml", f"item needs a valid dispatch permalink as link and GUID: {link!r}")
+            if link not in expected or guid is None or guid.text != expected[link] or guid.get("isPermaLink", "true") != "true":
+                self.error("feed.xml", f"item needs its canonical link and stable dispatch GUID: {link!r}")
             if link in seen:
                 self.error("feed.xml", f"duplicate item URL {link!r}")
             if not (item.findtext("title") or "").strip():

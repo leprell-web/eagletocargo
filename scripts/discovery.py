@@ -13,6 +13,8 @@ from xml.sax.saxutils import escape as escape_xml
 
 RSS_FILE = "feed.xml"
 SITEMAP_FILE = "sitemap.xml"
+# Keep the identifiers existing subscribers saw before the custom-domain move.
+RSS_GUID_BASES = {"https://eagletocargo.com/": "https://leprell-web.github.io/eagletocargo/"}
 RSS_LIMIT = 30
 SITEMAP_URL_LIMIT = 50_000
 SITEMAP_INDEX_LIMIT = 50_000
@@ -58,6 +60,11 @@ def canonical_url(site_url, page_path="index.html"):
         is_directory = True
     joined = "/".join(part for part in (_encoded_path(base.path), path) if part)
     return urlunsplit((base.scheme, host, f"/{joined}" + ("/" if joined and is_directory else ""), "", ""))
+
+
+def dispatch_guid(site_url, page_path):
+    base = canonical_url(site_url)
+    return canonical_url(RSS_GUID_BASES.get(base, base), page_path)
 
 
 def _xml_documents(root_tag, entry_tag, locations, count_limit):
@@ -152,7 +159,7 @@ def _feed_items(base, dispatches, today):
             continue
         if source_date <= today:
             link = canonical_url(base, path)
-            eligible.append((source_date, link, title, source, original, dispatch))
+            eligible.append((source_date, link, path, title, source, original, dispatch))
     seen = set()
     for item in sorted(eligible, key=lambda item: item[0], reverse=True):
         link = item[1]
@@ -176,11 +183,11 @@ def _write_feed(output, base, dispatches, today):
     ET.SubElement(channel, f"{{{ATOM_NS}}}link", {
         "href": canonical_url(base, RSS_FILE), "rel": "self", "type": "application/rss+xml",
     })
-    for source_date, link, title, source, original, dispatch in _feed_items(base, dispatches, today):
+    for source_date, link, path, title, source, original, dispatch in _feed_items(base, dispatches, today):
         item = ET.SubElement(channel, "item")
         ET.SubElement(item, "title").text = title
         ET.SubElement(item, "link").text = link
-        ET.SubElement(item, "guid", {"isPermaLink": "true"}).text = link
+        ET.SubElement(item, "guid", {"isPermaLink": "true"}).text = dispatch_guid(base, path)
         summary = _xml_text(dispatch.get("summary"))
         publication_date, pub_date = _publication_dates(dispatch.get("published_at")) if summary else (source_date, None)
         if pub_date:

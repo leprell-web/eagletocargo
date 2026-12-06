@@ -6,7 +6,10 @@ from pathlib import Path
 
 
 # Measurement IDs identify a public web stream and appear in the rendered page.
-STREAMS = {"https://leprell-web.github.io/eagletocargo/": "G-1R812Z0LWX"}
+STREAMS = dict.fromkeys((
+    "https://eagletocargo.com/",
+    "https://leprell-web.github.io/eagletocargo/",
+), "G-1R812Z0LWX")
 
 
 @lru_cache(maxsize=1)
