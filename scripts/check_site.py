@@ -11,6 +11,8 @@ import sys
 from urllib.parse import quote, unquote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
+from analytics import STREAMS
+
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL_BASE = "https://local.invalid"
@@ -54,6 +56,7 @@ class Document(HTMLParser):
         self.feeds = []
         self.references = []
         self.json_ld = []
+        self.analytics_loaders = []
         self.capture = None
         self.buffer = []
         self.feed(source)
@@ -82,6 +85,8 @@ class Document(HTMLParser):
                 self.canonicals.append(attrs.get("href") or "")
             if "alternate" in rel and attrs.get("type") in {"application/rss+xml", "application/atom+xml"}:
                 self.feeds.append(attrs.get("href") or "")
+        if tag == "script" and "data-measurement-id" in attrs:
+            self.analytics_loaders.append(attrs)
         if tag == "base":
             self.references.append((line, "base href", attrs.get("href") or "", "base"))
         if tag == "title" or tag == "style" or (tag == "script" and attrs.get("type") == "application/ld+json"):
@@ -240,6 +245,20 @@ class SiteCheck:
         for identifier, count in page.ids.items():
             if count > 1:
                 self.error(file, f"duplicate id {identifier!r}")
+        stream = STREAMS.get(self.public_url("index.html"))
+        if stream:
+            if not re.fullmatch(r"G-[A-Z0-9]+", stream):
+                self.error(file, "invalid GA4 measurement ID")
+            expected_loader = self.public_url("assets/analytics.js")
+            valid_loaders = [loader for loader in page.analytics_loaders
+                             if loader["data-measurement-id"] == stream
+                             and loader.get("data-site-url") == self.public_url("index.html")
+                             and urljoin(self.public_url(file), loader.get("src", "")) == expected_loader
+                             and "defer" in loader]
+            if len(valid_loaders) != 1 or len(page.analytics_loaders) != 1 or "analytics-consent" not in page.ids:
+                self.error(file, "expected one first-party Analytics loader and reader preference controls")
+        elif page.analytics_loaders:
+            self.error(file, "an Analytics loader is configured outside a registered publication")
         required = REQUIRED_META | ({"og:url"} if self.base else set())
         for key in sorted(required):
             values = page.metadata[key]

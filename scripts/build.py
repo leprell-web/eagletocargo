@@ -10,6 +10,7 @@ import shutil
 from urllib.parse import quote, urlencode
 from zoneinfo import ZoneInfo
 
+from analytics import analytics_controls, privacy_note
 from careers import guides_page, hiring_page, hiring_teaser
 from carriers import directory_page
 from discovery import RSS_FILE, SITEMAP_FILE, canonical_url, write_discovery
@@ -74,6 +75,14 @@ def story_url(row):
     return "stories/" + quote(row["slug"], safe="") + ".html"
 
 
+def share_on_x(title, article_url, label="Share on X"):
+    if not article_url:
+        return ""
+    campaign = urlencode({"utm_source": "x", "utm_medium": "social", "utm_campaign": "eagletocargo"})
+    intent = urlencode({"text": title, "url": f"{article_url}?{campaign}"})
+    return f'<a class="textlink" href="https://twitter.com/intent/tweet?{e(intent)}">{e(label)}</a>'
+
+
 def story_date(row, short=False):
     return f'<time datetime="{e(row["date"])}">{format_date(row["date"], short)}</time>'
 
@@ -95,15 +104,16 @@ def page(file, title, body, active=None, *, desc, photo=None, page_type="WebPage
     discovery_links = (f'<a href="{pre}{RSS_FILE}">RSS feed</a><a href="{pre}{SITEMAP_FILE}">Sitemap</a>' if BASE else "")
     careers_css = f'<link rel="stylesheet" href="{pre}assets/careers.css">' if active in {"index", "hiring", "guides"} else ""
     section_css = f'<link rel="stylesheet" href="{pre}assets/rumors.css">' if active == "rumors" else ""
+    analytics_head, preferences, consent = analytics_controls(home_url, pre)
     heading = title + " | EagletoCargo" if title != "EagletoCargo" else title + " | Cargo airline news"
     html = f'''<!doctype html>
 <html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script>document.documentElement.classList.add("js")</script><title>{e(heading)}</title>{metadata}
-<link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="{pre}assets/site.css">{careers_css}{section_css}<script src="{pre}assets/site.js" defer></script></head>
+<link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="{pre}assets/site.css">{careers_css}{section_css}{analytics_head}<script src="{pre}assets/site.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap mastrow"><a class="wordmark" href="{home_link}" aria-label="EagletoCargo front page"><span class="wing" aria-hidden="true"><i></i><i></i><i></i></span><span class="logotype">Eagle<em>to</em>Cargo</span></a>
 <div class="mastdate"><time datetime="{NOW.date().isoformat()}">{NOW:%A, %B} {NOW.day}, {NOW.year}</time><span>Air freight news &amp; pilot careers</span></div></div></header>
 <nav class="navshell" aria-label="Sections"><div class="wrap navrow"><button class="mobilemenu" type="button" aria-controls="section-links" aria-expanded="false">Sections</button><ul id="section-links" class="navlinks">{"".join(links)}</ul><a class="follow" href="https://x.com/EagletoCargo"><b aria-hidden="true">𝕏</b> @EagletoCargo</a></div></nav>
-<main class="wrap sitecontent" id="main">{body}</main><footer class="foot"><div class="wrap"><b>EagletoCargo</b><div class="footlinks"><a href="{pre}carriers.html">Carrier directory</a><a href="{pre}ups.html">UPS Watch</a><a href="{pre}about.html">About &amp; sources</a>{discovery_links}<a href="https://x.com/EagletoCargo">@EagletoCargo on X</a></div></div></footer></body></html>'''
+<main class="wrap sitecontent" id="main">{body}</main><footer class="foot"><div class="wrap"><b>EagletoCargo</b><div class="footlinks"><a href="{pre}carriers.html">Carrier directory</a><a href="{pre}ups.html">UPS Watch</a><a href="{pre}about.html">About &amp; sources</a>{discovery_links}<a href="https://x.com/EagletoCargo">@EagletoCargo on X</a>{preferences}</div></div></footer>{consent}</body></html>'''
     dest = OUT / file
     dest.parent.mkdir(exist_ok=True, parents=True)
     dest.write_text(html, encoding="utf-8")
@@ -228,7 +238,7 @@ def story(row, groups):
         if carrier_id:
             hiring_link = f'<a class="textlink" href="../hiring.html#{carrier_id}">Current {e(row["carrier"])} hiring status and requirements</a>'
     article_url = canonical_url(BASE, path)
-    share = (f'<a class="textlink" href="https://twitter.com/intent/tweet?{e(urlencode({"text":row["title"], "url":article_url}))}">Share on X</a>' if BASE else "")
+    share = share_on_x(row["title"], article_url)
     article = None
     byline = f'<p class="byline">Headline from {source}<span>·</span>{story_date(row)}</p>'
     if summary:
@@ -276,6 +286,7 @@ def about():
 <p>The <a href="hiring.html">hiring tracker</a> identifies the role, links to the carrier or pilot union, and gives the date we checked its status. A vacancy in a bid, an advertised opening and a published hiring target measure different things. We publish a planned hire count when a source gives a number and a timeframe.</p>
 <div class="sectionhead related"><h2 id="corrections">Corrections and contact</h2></div>
 <p>Use the <a href="hiring.html#report-correction">hiring correction form</a> to flag a closed listing, a changed minimum or an incorrect hiring figure. Include the carrier, the detail that changed and a source if you have one. For a news correction, contact <a href="https://x.com/EagletoCargo">@EagletoCargo on X</a> with the story link. We check the underlying source and correct the original page so shared links still reach it.</p>
+{privacy_note(canonical_url(BASE))}
 <div class="sectionhead related"><h2>Photography</h2></div><ul class="creditlist">{"".join(credits)}</ul></div>'''
 
 
@@ -284,9 +295,9 @@ def analysis_page(feature):
     front = "../" if BASE else "../index.html"
     body = rumor_article_page(feature, front)
     url = canonical_url(BASE, path)
-    if url:
-        share = urlencode({"text": f'Rumor Desk | {feature["title"]}', "url": url})
-        body += f'<p class="rumor-share"><a class="textlink" href="https://twitter.com/intent/tweet?{e(share)}">Share this question on X</a></p>'
+    share = share_on_x(f'Rumor Desk | {feature["title"]}', url, "Share this question on X")
+    if share:
+        body += f'<p class="rumor-share">{share}</p>'
     sources = [*feature.get("sources", [])]
     for option in feature.get("options", []):
         sources.extend(option.get("sources", []))

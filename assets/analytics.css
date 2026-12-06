@@ -1,0 +1,87 @@
+.analytics-consent[hidden],
+.analytics-preferences[hidden] {
+  display: none;
+}
+
+.analytics-consent {
+  position: fixed;
+  inset-inline: max(0.75rem, calc((100% - 44rem) / 2));
+  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.35rem;
+  max-block-size: 65vh;
+  overflow: auto;
+  padding: 0.95rem 1.15rem;
+  border: 1px solid var(--rule, #c7cec8);
+  border-top: 3px solid var(--green, #18503f);
+  background: #fff;
+  color: var(--ink, #18221f);
+  box-shadow: 0 0.25rem 1rem #18221f24;
+}
+
+.analytics-consent h2 {
+  margin: 0 0 0.22rem;
+  font-size: 1.45rem;
+}
+
+.analytics-consent h2:focus {
+  outline: 2px solid var(--green, #18503f);
+  outline-offset: 2px;
+}
+
+.analytics-consent p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.analytics-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.analytics-actions button {
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--green, #18503f);
+  background: #fff;
+  color: var(--green, #18503f);
+  font-weight: 700;
+}
+
+.analytics-actions button:hover,
+.analytics-actions button:focus-visible {
+  background: #edf3ee;
+}
+
+.analytics-preferences {
+  min-height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 0.19em;
+}
+
+.analytics-status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  padding: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 540px) {
+  .analytics-consent {
+    display: grid;
+    padding: 0.75rem;
+  }
+}
