@@ -179,9 +179,8 @@
 .careers-teaser { margin: 0; }
 
 .careers-teaser li {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
   align-items: baseline;
   gap: .15rem .65rem;
   border-bottom: 1px solid var(--careers-rule);
@@ -193,6 +192,16 @@
 .careers-teaser a { font-weight: 700; text-decoration: none; }
 .careers-teaser a:hover { text-decoration: underline; }
 .careers-teaser .careers-status { color: var(--careers-muted); font-size: .78rem; }
+.careers-teaser .careers-status span {
+  flex-basis: .7rem;
+  height: .7rem;
+  margin-top: .13rem;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 35%);
+}
+
+.careers-teaser .careers-status--open { --careers-status-color: #16803c; }
+.careers-teaser :is(.careers-status--limited, .careers-status--unknown) { --careers-status-color: #edbd22; }
+.careers-teaser .careers-status--closed { --careers-status-color: #c92731; }
 
 .careers-guide > section:not(.careers-region) { max-width: 49rem; }
 
