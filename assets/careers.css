@@ -153,6 +153,16 @@
 
 .careers-overview > .careers-note { max-width: 52rem; }
 
+.careers-corrections > p { max-width: 46rem; }
+.careers-corrections iframe {
+  display: block;
+  width: 100%;
+  max-width: 48rem;
+  height: 68rem;
+  margin-top: 1rem;
+  border: 1px solid var(--careers-rule);
+}
+
 .careers-detail {
   display: grid;
   grid-template-columns: minmax(11.5rem, 1fr) minmax(0, 2.3fr);

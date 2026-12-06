@@ -5,11 +5,14 @@ from html import escape
 import json
 import os
 from pathlib import Path
+from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 
 
 HIRING_DATA = Path(__file__).resolve().parents[1] / "data" / "hiring.json"
 HIRING_CHECKS = HIRING_DATA.with_name("hiring-checks.json")
+CORRECTION_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdYle9JOEkGcUM8PLqhxxjfhRt9rlnrXhnBMZ99-6m3nQG8GQ/viewform"
+CORRECTION_AIRLINE_FIELD = "entry.35902474"
 MAX_STATUS_AGE = 7
 LOUISVILLE = ZoneInfo("America/Kentucky/Louisville")
 ROLE_CHECKS = {
@@ -187,6 +190,7 @@ def _carrier_detail(carrier):
         for label, url in carrier["links"]
     )
     slug = escape(carrier["id"])
+    correction_url = CORRECTION_FORM + "?" + urlencode({CORRECTION_AIRLINE_FIELD: carrier["name"]})
     bid_note = ""
     if bid := carrier.get("bid"):
         bid_note = f'''<h4 id="{slug}-bid">{escape(bid["heading"])}</h4>
@@ -213,6 +217,7 @@ def _carrier_detail(carrier):
           <h4>How to apply</h4>
           <p>{escape(carrier['apply'])}</p>
           <ul class="careers-source-links" aria-label="Official sources">{sources}</ul>
+          <p class="careers-note"><a href="{escape(correction_url)}" aria-label="Report a hiring correction for {escape(carrier['name'])}">Report a correction for this carrier</a></p>
         </div>
       </article>"""
 
@@ -246,6 +251,7 @@ def hiring_page():
           <a href="#us-carriers">U.S. carriers</a>
           <a href="#international-carriers">International carriers</a>
           <a href="guides.html">Resumes &amp; interviews</a>
+          <a href="#report-correction">Report an error</a>
         </nav>
       </header>
       <section class="careers-overview" aria-labelledby="hiring-overview">
@@ -277,6 +283,12 @@ def hiring_page():
       </section>
       <section class="careers-region" aria-labelledby="international-carriers">
         <h2 id="international-carriers">International carriers</h2>{international}
+      </section>
+      <section class="careers-region careers-corrections" aria-labelledby="report-correction">
+        <h2 id="report-correction">Report a hiring correction</h2>
+        <p>Tell us which listing needs a change and what it should say. Include the airline’s posting if you have a link. We review reports before updating the tracker.</p>
+        <p><a href="{CORRECTION_FORM}">Open the full-page form</a></p>
+        <iframe title="Pilot hiring correction form" src="{CORRECTION_FORM}?embedded=true" loading="lazy" referrerpolicy="no-referrer"></iframe>
       </section>
     </div>"""
 
