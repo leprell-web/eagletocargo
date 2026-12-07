@@ -232,8 +232,19 @@ def story(row, groups):
     path = story_url(row)
     peer_rows = related_stories(row, groups)
     # Only describe an article image when that image is also in the story.
-    carrier_photo = row.get("photo")
+    art = row.get("illustration")
+    carrier_photo = row.get("photo") if not art else None
     lead_photo = photo_block(carrier_photo, "../", placement="story") if carrier_photo else ""
+    preview_image = None
+    if art:
+        image_path = "assets/" + art["file"]
+        lead_photo = (f'<figure class="article-illustration"><img src="../{e(image_path)}" '
+                      f'width="{int(art["width"])}" height="{int(art["height"])}" alt="{e(art["alt"])}">'
+                      f'<figcaption>{e(art["caption"])}</figcaption></figure>')
+        if BASE:
+            preview_image = (canonical_url(BASE, image_path), art["alt"])
+    original = row["source"] == "EagletoCargo"
+    sources = row.get("sources", [])
     hiring_link = ""
     if row["topic"] in {"Pilot hiring", "Pilot staffing"}:
         carrier_id = {"UPS Airlines": "ups", "FedEx": "fedex", "Atlas Air": "atlas"}.get(row["carrier"])
@@ -249,28 +260,45 @@ def story(row, groups):
         updated = row.get("updated_at")
         if updated:
             edition += f'<span>·</span>Updated {editorial_time(updated)}'
-        byline = (f'<p class="byline">Brief by <a rel="author" href="../about.html#publisher">EagletoCargo</a>{edition}</p>'
-                  f'<p class="byline">{e(row.get("source_date_label", "Source dated"))} {story_date(row)}<span>·</span>{source}</p>')
-        article = {"@type": "NewsArticle", "headline": row["title"], "articleSection": deskname,
-                   "isBasedOn": row["url"], "citation": row["url"]}
+        credit = "By" if original else "Brief by"
+        byline = f'<p class="byline">{credit} <a rel="author" href="../about.html#publisher">EagletoCargo</a>{edition}</p>'
+        article = {"@type": "NewsArticle", "headline": row["title"], "articleSection": deskname}
+        if not original:
+            byline += f'<p class="byline">{e(row.get("source_date_label", "Source dated"))} {story_date(row)}<span>·</span>{source}</p>'
+            article.update(isBasedOn=row["url"], citation=row["url"])
+        if sources:
+            article["citation"] = [item["url"] for item in sources]
         if published:
             article["datePublished"] = published
         if updated:
             article["dateModified"] = updated
-        if carrier_photo and BASE:
+        if preview_image:
+            article["image"] = preview_image[0]
+        elif carrier_photo and BASE:
             article["image"] = f"{BASE}/assets/{carrier_photo}.jpg"
     paragraphs = [summary, *row.get("body", [])] if summary else []
+    deck = ""
+    if original and summary:
+        deck = f'<p class="standfirst article-deck">{e(summary)}</p>'
+        paragraphs = row.get("body", [])
     copy = "".join(f'<p class="articlebody">{e(p)}</p>' for p in paragraphs)
+    for section in row.get("sections", []):
+        copy += f'<h2 class="article-subhead">{e(section["heading"])}</h2>'
+        copy += "".join(f'<p class="articlebody">{e(p)}</p>' for p in section["paragraphs"])
+    if sources:
+        citations = "".join(f'<li><a href="{e(item["url"])}">{e(item["label"])}</a></li>' for item in sources)
+        copy += f'<section class="article-sources"><h2>Sources</h2><ul>{citations}</ul></section>'
+    source_link = "" if original else f'<a class="textlink" href="{e(row["url"])}">Read the original at {source}</a>'
     trail = [("Front page", canonical_url(BASE, "index.html")), (deskname, canonical_url(BASE, row["desk"] + ".html")),
              (row["title"], article_url)]
     front = "../" if BASE else "../index.html"
     markup = f'''<article class="brief"><nav class="crumb" aria-label="Breadcrumb"><a href="{front}">Front page</a> / <a href="../{row["desk"]}.html">{e(deskname)}</a></nav>
-<div class="slugline">{e(row["topic"])}</div><h1 class="article-title">{title}</h1>{byline}
+<div class="slugline">{e(row["topic"])}</div><h1 class="article-title">{title}</h1>{deck}{byline}
 {lead_photo}{copy}
-<div class="sourcebox"><a class="textlink" href="{e(row["url"])}">Read the original at {source}</a>{hiring_link}{share}</div>
+<div class="sourcebox">{source_link}{hiring_link}{share}</div>
 <section class="related"><div class="sectionhead"><h2>More from {e(deskname)}</h2></div>{wire_rows(peer_rows,pre="../")}</section></article>'''
     return page(path, row["title"], markup, row["desk"], desc=summary or f'{row["title"]} — a linked headline from {row["source"]}.',
-                photo=carrier_photo, indexable=bool(summary), article=article, trail=trail)
+                photo=carrier_photo, preview_image=preview_image, indexable=bool(summary), article=article, trail=trail)
 
 
 def about():

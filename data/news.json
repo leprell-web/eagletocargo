@@ -1,5 +1,113 @@
 [
   {
+    "slug": "holiday-peak",
+    "title": "After Christmas, the freight starts coming back",
+    "desk": "industry",
+    "carrier": "Industry",
+    "topic": "Flight operations",
+    "date": "2026-12-07",
+    "published_at": "2026-12-07",
+    "source": "EagletoCargo",
+    "url": "https://eagletocargo.com/stories/holiday-peak.html",
+    "summary": "On the domestic side, peak can mean more nights flying around the sort. On long-haul trips, it can mean spending Christmas several time zones from home.",
+    "body": [
+      "A pilot can help get Christmas presents to a city overnight and spend the next morning asleep in a hotel there. Another crew might leave on an overseas trip days before Christmas and get home after it. By the time those packages reach a doorstep, the people who flew them may already have moved their own holiday plans.",
+      "Summer is a busy season for many U.S. passenger airlines. At parcel carriers, the year-end rush builds toward a shipping deadline. To get a gift to the door by Christmas, the airline works backward from the delivery route to the local sort, the overnight flight and the truck that brings the order in from the retailer."
+    ],
+    "sections": [
+      {
+        "heading": "Domestic flying follows the sort",
+        "paragraphs": [
+          "On an overnight run, crews bring the evening’s freight into a hub. Once it’s sorted, outbound flights carry it to the cities where drivers will load their trucks in the morning. During peak, an airline can add a departure to the overnight schedule or move overflow on a daytime flight. For pilots, that can mean another night away or a report time at an hour they usually spend asleep.",
+          "A freighter can run out of pallet positions, usable space or the weight it can carry that night. There can be room for a small box and nowhere to put the next pallet. UPS brings in seasonal workers and uses charter aircraft to supplement its fleet. A contractor can fly an extra load, but ramp and sort crews still have to unload it and get the packages onto their next flights or trucks before those connections leave."
+        ]
+      },
+      {
+        "heading": "International flying can pick up earlier",
+        "paragraphs": [
+          "Some of the holiday rush starts overseas, before a shopper places an order. FedEx’s pilot union has described international flying picking up in November as companies stock U.S. warehouses for December. An inbound freighter can be carrying the inventory that will go out on several domestic flights or trucks weeks later.",
+          "Adding a long-haul flight can put a crew on the road for several days. The airplane still has to come back or fly onward, and the crew’s report times shift as it crosses time zones. On some of the longest flights, relief pilots take turns at the controls so their colleagues can rest. Between flights, an overnight layover can mean trying to sleep when it’s still the middle of the day back home."
+        ]
+      },
+      {
+        "heading": "On hot standby",
+        "paragraphs": [
+          "Peak can mean more airport hot standby. A pilot reports to the airport with a flight bag and no trip assigned. If an inbound crew is delayed or a late flight gets added, scheduling already has qualified pilots at the airport. A standby shift can end without a takeoff. On a night when a delay could cost an entire load its connection, having a crew on hand gives the airline a chance to keep that freight moving."
+        ]
+      },
+      {
+        "heading": "When Christmas moves to a day off",
+        "paragraphs": [
+          "The time away can add up well before Christmas Day. A pilot on a run of night flights can spend December weekends working while family plans happen during the hours set aside for sleep. A pilot on a multi-day trip overseas can have Christmas Day itself off and still spend it in a crew hotel.",
+          "Seniority can help a pilot get the trips and days off they ask for. For the crews working through the holidays, families may open presents early because a trip leaves the next day. If a pilot is already on the road, Christmas morning might be a video call, with dinner saved for the first day everyone is home."
+        ]
+      },
+      {
+        "heading": "January sends the freight back",
+        "paragraphs": [
+          "As the Christmas shipping rush eases, the work changes direction. In its 2025 survey with Happy Returns, the National Retail Federation estimated that 17% of holiday sales would be returned. Most returns occur in January, according to the federation. Some retailers ship individual returns, while programs like Happy Returns collect them at drop-off points and send them on in bulk. Some of that freight can move by truck."
+        ]
+      }
+    ],
+    "illustration": {
+      "file": "holiday-peak-returns.jpg",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Two cheerful cargo pilots stand beside wrapped gifts being loaded in December. In January, they look worn out beside a tower of return boxes. The captain says, ‘We just flew these.’",
+      "caption": "EagletoCargo editorial cartoon. The return leg."
+    },
+    "sources": [
+      {
+        "label": "BTS July passenger traffic",
+        "url": "https://www.bts.gov/newsroom/july-2026-us-airline-traffic-data-down-18-same-month-last-year"
+      },
+      {
+        "label": "NRF holiday retail calendar",
+        "url": "https://nrf.com/research-insights/holiday-data-and-trends/winter-holidays/winter-holiday-faqs"
+      },
+      {
+        "label": "How FedEx adjusts holiday flying",
+        "url": "https://newsroom.fedex.com/newsroom/united-states-english/fedex-during-the-holiday-season-frequently-asked-questions"
+      },
+      {
+        "label": "UPS seasonal staffing",
+        "url": "https://about.ups.com/us/en/our-stories/customer-first/how-ups-is-helping-customers-ship-with-confidence-this-peak-seas.html"
+      },
+      {
+        "label": "UPS annual filing on aircraft charters",
+        "url": "https://investors.ups.com/sec-filings/all-sec-filings/xbrl_doc_only/4964"
+      },
+      {
+        "label": "FedEx pilots on the November-to-December shift",
+        "url": "https://fdx.alpa.org/Portals/7/Documents/communications/public/2025/10/2025-10-02-podcast-scheduling.pdf?ver=49QT_kCnEy9Ye2-4t5x1mg%3D%3D#page=1"
+      },
+      {
+        "label": "A cargo pilot describes the schedule",
+        "url": "https://www.alpa.org/advancing-aviation/future-of-the-profession/become-a-pilot/a-day-in-the-life/cargo-pilot"
+      },
+      {
+        "label": "FAA guidance on onboard crew rest",
+        "url": "https://www.faa.gov/regulations_policies/advisory_circulars/index.cfm/go/document.information/documentID/22511"
+      },
+      {
+        "label": "How airport standby works",
+        "url": "https://www.alpa.org/advancing-aviation/future-of-the-profession/become-a-pilot/a-day-in-the-life/reserve-pilot"
+      },
+      {
+        "label": "How pilots request schedules and days off",
+        "url": "https://www.alpa.org/articles/2023/11/pbs-applications-at-alpa-workshop"
+      },
+      {
+        "label": "NRF and Happy Returns 2025 survey",
+        "url": "https://nrf.com/media-center/press-releases/consumers-expected-to-return-nearly-850-billion-in-merchandise-in-2025"
+      },
+      {
+        "label": "How UPS’s Happy Returns consolidates freight",
+        "url": "https://happyreturns.com/box-free-return-bar-network"
+      }
+    ]
+  },
+  {
     "slug": "united-cargo-standing-on-shoulders-of-giants-fa3b3369",
     "title": "United Cargo: Standing on shoulders of giants",
     "desk": "us",

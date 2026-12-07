@@ -17,6 +17,12 @@ SHORT_LINKS = {
         "utm_campaign": "eagletocargo",
         "utm_content": "acars-cartoon",
     }),
+    "peak/index.html": "../stories/holiday-peak.html?" + urlencode({
+        "utm_source": "x",
+        "utm_medium": "social",
+        "utm_campaign": "eagletocargo",
+        "utm_content": "peak-reply",
+    }),
 }
 
 
