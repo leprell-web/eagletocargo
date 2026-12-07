@@ -1,5 +1,61 @@
 [
   {
+    "slug": "united-cargo-standing-on-shoulders-of-giants-fa3b3369",
+    "title": "United Cargo: Standing on shoulders of giants",
+    "desk": "us",
+    "carrier": "United Cargo",
+    "topic": "Operations",
+    "date": "2026-12-07",
+    "source": "Air Cargo News",
+    "url": "https://www.aircargonews.net/interviews/2026/12/united-cargo-standing-on-shoulders-of-giants/",
+    "summary": ""
+  },
+  {
+    "slug": "qatar-airways-cargo-support-transportation-of-cultural-treasures-ecb3c116",
+    "title": "Qatar Airways Cargo support transportation of cultural treasures",
+    "desk": "world",
+    "carrier": "Qatar Airways Cargo",
+    "topic": "Operations",
+    "date": "2026-12-07",
+    "source": "Air Cargo Week",
+    "url": "https://aircargoweek.com/qatar-airways-cargo-support-transportation-of-cultural-treasures/",
+    "summary": ""
+  },
+  {
+    "slug": "my-freighter-adds-cairo-liege-route-amid-reported-aircraft-deal-f8106e4d",
+    "title": "My Freighter adds Cairo-Liege route amid reported aircraft deal",
+    "desk": "world",
+    "carrier": "My Freighter",
+    "topic": "Routes",
+    "date": "2026-12-07",
+    "source": "Air Cargo News",
+    "url": "https://www.aircargonews.net/freighter-operator/2026/12/my-freighter-adds-cairo-liege-route-amid-reported-aircraft-deal/",
+    "summary": "",
+    "lead_through": "2026-12-07"
+  },
+  {
+    "slug": "hi-tech-still-soaking-up-airfreight-capacity-ahead-of-supply-demand-im-f97ad6c9",
+    "title": "Hi-tech still soaking up airfreight capacity ahead of supply-demand imbalance",
+    "desk": "industry",
+    "carrier": "Industry",
+    "topic": "Traffic",
+    "date": "2026-12-07",
+    "source": "The Loadstar",
+    "url": "https://theloadstar.com/hi-tech-still-soaking-up-airfreight-capacity-ahead-of-supply-demand-imbalance/",
+    "summary": ""
+  },
+  {
+    "slug": "asl-eyes-tailwinds-as-operating-profit-fortunes-turn-around-7f60fc11",
+    "title": "ASL eyes tailwinds as operating profit fortunes turn around",
+    "desk": "world",
+    "carrier": "ASL Aviation Holdings",
+    "topic": "Operations",
+    "date": "2026-12-07",
+    "source": "Air Cargo Week",
+    "url": "https://aircargoweek.com/asl-eyes-tailwinds-as-operating-profit-fortunes-turn-around/",
+    "summary": ""
+  },
+  {
     "slug": "news-in-brief-podcast-week-48-mepc-85-rising-bafs-and-airfreight-predi-9a170542",
     "title": "News in Brief Podcast | Week 48 | MEPC 85, rising BAFs and airfreight predictions",
     "desk": "industry",
@@ -45,7 +101,11 @@
     "date": "2026-12-04",
     "source": "Air Cargo News",
     "url": "https://www.aircargonews.net/supply-chains/2026/12/xeneta-weaker-air-cargo-growth-in-november-a-sign-of-a-slowing-market/",
-    "summary": ""
+    "summary": "",
+    "alternate_urls": [
+      "https://payloadasia.com/2026/12/xeneta-lower-global-airfreight-growth-november-sign-weakening-market/",
+      "https://aircargoweek.com/lower-global-airfreight-growth-in-november-could-signal-weakening-market/"
+    ]
   },
   {
     "slug": "united-cargo-appoints-acp-worldwide-as-general-sales-agent-for-austral-44e5489e",
@@ -167,7 +227,10 @@
     "source": "Cathay Group",
     "url": "https://news.cathaypacific.com/the-cathay-group-strengthens-its-chinese-mainland-cargo-network-with-its-first-freighter-service-to-wuhan-8hx3pc",
     "summary": "Cathay says its first scheduled Wuhan freighter service began December 2. Air Hong Kong operates the A330 twice a week, adding about 120 metric tons of weekly capacity to and from Wuhan.",
-    "published_at": "2026-12-05T15:44:56-05:00"
+    "published_at": "2026-12-05T15:44:56-05:00",
+    "alternate_urls": [
+      "https://payloadasia.com/2026/12/cathay-group-strengthens-chinese-mainland-cargo-network-first-freighter-service-wuhan/"
+    ]
   },
   {
     "slug": "cathay-cargo-begins-first-scheduled-freighter-service-to-wuhan-tianhe-602cd4b8",

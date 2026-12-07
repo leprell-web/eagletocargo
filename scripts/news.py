@@ -86,6 +86,7 @@ CARRIERS = (
     ("world", "Silk Way West Airlines", r"(?i)\bsilk way(?: west)?(?: airlines)?\b"),
     ("world", "Cargojet", r"(?i)\bcargojet\b"),
     ("world", "Cargolux", r"(?i)\bcargolux\b"),
+    ("world", "My Freighter", r"\bMy Freighter\b"),
     ("world", "Air Canada Cargo", r"(?i)\bair canada(?: cargo)?\b"),
     ("world", "LATAM Cargo", r"(?i)\b(?:latam(?: airlines)? cargo|latam airlines)\b"),
     ("world", "Avianca Cargo", r"(?i)\bavianca(?: cargo)?\b"),
@@ -113,7 +114,7 @@ CARRIERS = tuple((desk, carrier, re.compile(pattern)) for desk, carrier, pattern
 CARGO_OPERATORS = {
     "ABX Air", "AIRZETA", "AeroLogic", "Air Transport International", "Air Transport Services Group",
     "Amazon Air", "Amerijet", "Atlas Air", "CMA CGM Air Cargo", "Cargojet", "Cargolux",
-    "Challenge Group", "China Cargo Airlines", "FedEx", "Kalitta Air", "MSC Air Cargo",
+    "Challenge Group", "China Cargo Airlines", "FedEx", "Kalitta Air", "MSC Air Cargo", "My Freighter",
     "Maersk Air Cargo", "Nippon Cargo Airlines", "Silk Way West Airlines", "UPS Airlines",
     "Western Global Airlines",
 }
@@ -295,8 +296,8 @@ def fetch_feed(feed, earliest, today):
 
 
 def merge_articles(existing, incoming):
-    def url_key(article):
-        parts = urlsplit(canonical_url(article["url"]))
+    def url_key(url):
+        parts = urlsplit(canonical_url(url))
         host = (parts.hostname or "").removeprefix("www.")
         path = parts.path.rstrip("/")
         if host in {"emirates.com", "skycargo.com"} and path.startswith("/media-centre/"):
@@ -304,14 +305,18 @@ def merge_articles(existing, incoming):
             path = re.sub(r"^/media-centre/en(?:-us)?/", "/media-centre/", path)
         return host, path, parts.query
 
-    urls = {url_key(article) for article in existing}
+    urls = {
+        url_key(url)
+        for article in existing
+        for url in (article["url"], *article.get("alternate_urls", ()))
+    }
     title_publications = defaultdict(list)
     for article in existing:
         title_publications[title_key(article["title"])].append((date.fromisoformat(article["date"]), article["source"]))
     slugs = {article["slug"] for article in existing}
     combined = list(existing)
     for article in incoming:
-        url = url_key(article)
+        url = url_key(article["url"])
         title = title_key(article["title"])
         published = date.fromisoformat(article["date"])
         source = article["source"]
