@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-07T13:33:31.762617+00:00",
+  "checked_at": "2026-12-07T16:45:27.232339+00:00",
   "sources": {
     "ups-application": {
       "carrier": "ups",
@@ -9,11 +9,11 @@
       "definition": "2da978a60cef3d257a0a8517ff4026c6c900c6399bf844db27f7e0c410a03d19",
       "baseline": "715fba5680559cefcfe2285a337e78435736109f2f3583825a940219a436fd08",
       "fingerprint": "715fba5680559cefcfe2285a337e78435736109f2f3583825a940219a436fd08",
-      "last_good_at": "2026-12-07T13:33:04.927591+00:00",
+      "last_good_at": "2026-12-07T16:45:00.108003+00:00",
       "change_detected_at": null,
       "application_proof": {
         "status": "open",
-        "checked_at": "2026-12-07T13:33:04.927591+00:00"
+        "checked_at": "2026-12-07T16:45:00.108003+00:00"
       },
       "status": "ok",
       "message": "Rendered role and application form verified"
@@ -26,7 +26,7 @@
       "definition": "113375a8bfad111cf921d1955365e4643079e10c87f1ae090dbb3b822a7ea869",
       "baseline": "533737f8f85c8e908e6aaa62188f6c31b8ff2dadcdc72d8b64921e868525473d",
       "fingerprint": "533737f8f85c8e908e6aaa62188f6c31b8ff2dadcdc72d8b64921e868525473d",
-      "last_good_at": "2026-12-07T13:33:04.927822+00:00",
+      "last_good_at": "2026-12-07T16:45:00.108199+00:00",
       "change_detected_at": null,
       "status": "ok",
       "message": "Source matches expected wording"
@@ -39,7 +39,7 @@
       "definition": "8c60045840d720c8386566f9d1c684e15dc228236a30fa21a3ea376629cfa38e",
       "baseline": "96172adeb1f1014cf006a737b23168f334943cb640f90ada91f466e5d7b799cb",
       "fingerprint": "96172adeb1f1014cf006a737b23168f334943cb640f90ada91f466e5d7b799cb",
-      "last_good_at": "2026-12-07T13:33:04.928319+00:00",
+      "last_good_at": "2026-12-07T16:45:00.108718+00:00",
       "change_detected_at": null,
       "status": "ok",
       "message": "Source matches expected wording"
@@ -52,7 +52,7 @@
       "definition": "3edb003584bba6087cc5c406e93971454abeb13a16aa3f1d103f3a0a31f448a3",
       "baseline": "b070ea844554da3368b890e7d46ed5e022119333c42f2949ef9707e3a7edd6b2",
       "fingerprint": "b070ea844554da3368b890e7d46ed5e022119333c42f2949ef9707e3a7edd6b2",
-      "last_good_at": "2026-12-07T13:33:04.928738+00:00",
+      "last_good_at": "2026-12-07T16:45:00.109067+00:00",
       "change_detected_at": null,
       "status": "ok",
       "message": "Source matches expected wording"
@@ -77,11 +77,11 @@
       "reviewed": "2026-12-05",
       "definition": "78ab49aa1cd4f4b13a87f3c21371ddde5a628f3296fef2429921ebd70ffd7a50",
       "baseline": "6c805c9b926742e4aeae3ff83d8d24dbe7400992ac4295b1df845f590acef35c",
-      "fingerprint": "6c805c9b926742e4aeae3ff83d8d24dbe7400992ac4295b1df845f590acef35c",
+      "fingerprint": "c05a866fa5957710af215aa632c2bc97fccde7aaa31f8e01b72017ddc81977c7",
       "last_good_at": "2026-12-07T13:33:05.556475+00:00",
-      "change_detected_at": null,
-      "status": "ok",
-      "message": "Source matches expected wording"
+      "change_detected_at": "2026-12-07T16:45:00.574376+00:00",
+      "status": "changed",
+      "message": "Page text differs from the saved baseline"
     },
     "cathay-flight-crew": {
       "carrier": "cathay",
@@ -91,7 +91,7 @@
       "definition": "ed8c2a7f88918e23155ddf881b2676891d70302f7d895944f97833c580118ee4",
       "baseline": "53244507555db78cfcc45f820af49831898346a00f470760c654a6ff5a9d48b1",
       "fingerprint": "53244507555db78cfcc45f820af49831898346a00f470760c654a6ff5a9d48b1",
-      "last_good_at": "2026-12-07T13:33:13.933075+00:00",
+      "last_good_at": "2026-12-07T16:45:10.334115+00:00",
       "change_detected_at": null,
       "status": "ok",
       "message": "Source matches expected wording"
@@ -104,7 +104,7 @@
       "definition": "762a419308f84825793136df8e676142c6dd5916459a5e5328d278ff61f33f6f",
       "baseline": "2aab28c97cadecceae6c5f28abaf7b158957437696476d915c855dcba3e16a44",
       "fingerprint": "2aab28c97cadecceae6c5f28abaf7b158957437696476d915c855dcba3e16a44",
-      "last_good_at": "2026-12-07T13:33:15.072894+00:00",
+      "last_good_at": "2026-12-07T16:45:11.449448+00:00",
       "change_detected_at": null,
       "status": "ok",
       "message": "Source matches expected wording"
@@ -130,7 +130,7 @@
       "definition": "4941385f20787acf11e138e2087cf8960c8d954ca18043ef053cea155e2459c8",
       "baseline": "b38d9469333c07c02b4627ee031f0a602739b91f80f286a1248b0e3e4958f4f2",
       "fingerprint": "b38d9469333c07c02b4627ee031f0a602739b91f80f286a1248b0e3e4958f4f2",
-      "last_good_at": "2026-12-07T13:33:16.888971+00:00",
+      "last_good_at": "2026-12-07T16:45:13.281395+00:00",
       "change_detected_at": null,
       "status": "ok",
       "message": "Source matches expected wording"
@@ -143,7 +143,7 @@
       "definition": "cdf0f2d2aad20553d2b397660d3596bf4df78df35e6fcefb2b57a77979817d8c",
       "baseline": "463eb38b78c851edf7278d91a332ae0fef2766656af67e7e7d5577e53fe60b95",
       "fingerprint": "463eb38b78c851edf7278d91a332ae0fef2766656af67e7e7d5577e53fe60b95",
-      "last_good_at": "2026-12-07T13:33:17.928174+00:00",
+      "last_good_at": "2026-12-07T16:45:13.433279+00:00",
       "change_detected_at": null,
       "status": "ok",
       "message": "Source matches expected wording"
@@ -156,7 +156,7 @@
       "definition": "3b01327a50b426a47952bdb92c7d6d1ff052809dbf83f683a9dda07803245053",
       "baseline": "507756d808f68d464deff74190867fa7b05752cb2c16ef3b2a72bffadf93623a",
       "fingerprint": "507756d808f68d464deff74190867fa7b05752cb2c16ef3b2a72bffadf93623a",
-      "last_good_at": "2026-12-07T13:33:18.685864+00:00",
+      "last_good_at": "2026-12-07T16:45:14.186505+00:00",
       "change_detected_at": null,
       "status": "ok",
       "message": "Source matches expected wording"
@@ -169,7 +169,7 @@
       "definition": "415290af43a75c65ac3843a8c0cc1ce2b3afe7ee4e1330052f9eff4d1a806cac",
       "baseline": "6590b895e8700d94cfa5bc1eb1b99626814f5c53d8403251fc1d4b6252412ad1",
       "fingerprint": "6590b895e8700d94cfa5bc1eb1b99626814f5c53d8403251fc1d4b6252412ad1",
-      "last_good_at": "2026-12-07T13:33:19.260594+00:00",
+      "last_good_at": "2026-12-07T16:45:15.139404+00:00",
       "change_detected_at": null,
       "status": "ok",
       "message": "Source matches expected wording"
@@ -182,7 +182,7 @@
       "definition": "df7d994cd397e1836a1ad75787cf81a12f63d814bbbd092d25bea5024a1e9d2e",
       "baseline": "f336dd22dfb2a65b7e3bffd054a1abff4fb23cd5760651252c83ad871ac2c7b5",
       "fingerprint": "f336dd22dfb2a65b7e3bffd054a1abff4fb23cd5760651252c83ad871ac2c7b5",
-      "last_good_at": "2026-12-07T13:33:20.413665+00:00",
+      "last_good_at": "2026-12-07T16:45:15.380931+00:00",
       "change_detected_at": null,
       "status": "ok",
       "message": "Source matches expected wording"
@@ -195,7 +195,7 @@
       "definition": "6e4d0105ef3eef083296e6084d638c7c878f09c9daed20ae19343c2800bf65a9",
       "baseline": "a28f368be49209aa3128d06d61cd1ce2f5f2f99d85a7ac577409dadfd96ba483",
       "fingerprint": "a28f368be49209aa3128d06d61cd1ce2f5f2f99d85a7ac577409dadfd96ba483",
-      "last_good_at": "2026-12-07T13:33:22.449071+00:00",
+      "last_good_at": "2026-12-07T16:45:17.498146+00:00",
       "change_detected_at": null,
       "status": "ok",
       "message": "Source matches expected wording"
@@ -208,7 +208,7 @@
       "definition": "06985f850904c1b818bfd5fa9e98d7113f8b4294d323ef2942e6e550518efe18",
       "baseline": "044856173c58dbe297f4f837fcc4c9df0c2facca4797f7a8aebc18753166d977",
       "fingerprint": "044856173c58dbe297f4f837fcc4c9df0c2facca4797f7a8aebc18753166d977",
-      "last_good_at": "2026-12-07T13:33:22.565346+00:00",
+      "last_good_at": "2026-12-07T16:45:18.133393+00:00",
       "change_detected_at": null,
       "status": "ok",
       "message": "Source matches expected wording"

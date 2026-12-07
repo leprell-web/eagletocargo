@@ -1,5 +1,39 @@
 [
   {
+    "slug": "united-cargo-standing-on-shoulders-of-giants-fa3b3369",
+    "title": "United Cargo: Standing on shoulders of giants",
+    "desk": "us",
+    "carrier": "United Cargo",
+    "topic": "Operations",
+    "date": "2026-12-07",
+    "source": "Air Cargo News",
+    "url": "https://www.aircargonews.net/interviews/2026/12/united-cargo-standing-on-shoulders-of-giants/",
+    "summary": ""
+  },
+  {
+    "slug": "qatar-airways-cargo-support-transportation-of-cultural-treasures-ecb3c116",
+    "title": "Qatar Airways Cargo support transportation of cultural treasures",
+    "desk": "world",
+    "carrier": "Qatar Airways Cargo",
+    "topic": "Operations",
+    "date": "2026-12-07",
+    "source": "Air Cargo Week",
+    "url": "https://aircargoweek.com/qatar-airways-cargo-support-transportation-of-cultural-treasures/",
+    "summary": ""
+  },
+  {
+    "slug": "my-freighter-adds-cairo-liege-route-amid-reported-aircraft-deal-f8106e4d",
+    "title": "My Freighter adds Cairo-Liege route amid reported aircraft deal",
+    "desk": "world",
+    "carrier": "My Freighter",
+    "topic": "Routes",
+    "date": "2026-12-07",
+    "source": "Air Cargo News",
+    "url": "https://www.aircargonews.net/freighter-operator/2026/12/my-freighter-adds-cairo-liege-route-amid-reported-aircraft-deal/",
+    "summary": "",
+    "lead_through": "2026-12-07"
+  },
+  {
     "slug": "holiday-peak",
     "title": "After Christmas, the freight starts coming back",
     "desk": "industry",
@@ -108,40 +142,6 @@
     ]
   },
   {
-    "slug": "united-cargo-standing-on-shoulders-of-giants-fa3b3369",
-    "title": "United Cargo: Standing on shoulders of giants",
-    "desk": "us",
-    "carrier": "United Cargo",
-    "topic": "Operations",
-    "date": "2026-12-07",
-    "source": "Air Cargo News",
-    "url": "https://www.aircargonews.net/interviews/2026/12/united-cargo-standing-on-shoulders-of-giants/",
-    "summary": ""
-  },
-  {
-    "slug": "qatar-airways-cargo-support-transportation-of-cultural-treasures-ecb3c116",
-    "title": "Qatar Airways Cargo support transportation of cultural treasures",
-    "desk": "world",
-    "carrier": "Qatar Airways Cargo",
-    "topic": "Operations",
-    "date": "2026-12-07",
-    "source": "Air Cargo Week",
-    "url": "https://aircargoweek.com/qatar-airways-cargo-support-transportation-of-cultural-treasures/",
-    "summary": ""
-  },
-  {
-    "slug": "my-freighter-adds-cairo-liege-route-amid-reported-aircraft-deal-f8106e4d",
-    "title": "My Freighter adds Cairo-Liege route amid reported aircraft deal",
-    "desk": "world",
-    "carrier": "My Freighter",
-    "topic": "Routes",
-    "date": "2026-12-07",
-    "source": "Air Cargo News",
-    "url": "https://www.aircargonews.net/freighter-operator/2026/12/my-freighter-adds-cairo-liege-route-amid-reported-aircraft-deal/",
-    "summary": "",
-    "lead_through": "2026-12-07"
-  },
-  {
     "slug": "hi-tech-still-soaking-up-airfreight-capacity-ahead-of-supply-demand-im-f97ad6c9",
     "title": "Hi-tech still soaking up airfreight capacity ahead of supply-demand imbalance",
     "desk": "industry",
@@ -150,6 +150,17 @@
     "date": "2026-12-07",
     "source": "The Loadstar",
     "url": "https://theloadstar.com/hi-tech-still-soaking-up-airfreight-capacity-ahead-of-supply-demand-imbalance/",
+    "summary": ""
+  },
+  {
+    "slug": "cathay-pacific-taps-subsidiary-to-operate-a330-cargo-jet-across-se-asi-87e5129c",
+    "title": "Cathay Pacific taps subsidiary to operate A330 cargo jet across SE Asia",
+    "desk": "world",
+    "carrier": "Cathay Cargo",
+    "topic": "Operations",
+    "date": "2026-12-07",
+    "source": "FreightWaves",
+    "url": "https://www.freightwaves.com/news/cathay-pacific-taps-subsidiary-to-operate-a330-cargo-jet-across-se-asia",
     "summary": ""
   },
   {
