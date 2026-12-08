@@ -1,5 +1,38 @@
 [
   {
+    "slug": "moving-masterpieces-qatar-airways-cargo-launches-dedicated-solution-fo-0eb9e4e8",
+    "title": "Moving masterpieces: Qatar Airways Cargo launches dedicated solution for transporting cultural treasures",
+    "desk": "world",
+    "carrier": "Qatar Airways Cargo",
+    "topic": "Operations",
+    "date": "2026-12-08",
+    "source": "Payload Asia",
+    "url": "https://payloadasia.com/2026/12/qatar-airways-cargo-launches-dedicated-solution-transporting-cultural-treasures/",
+    "summary": ""
+  },
+  {
+    "slug": "iata-air-cargo-volume-and-rate-growth-to-ease-next-year-d3f134e4",
+    "title": "IATA: Air cargo volume and rate growth to ease next year",
+    "desk": "industry",
+    "carrier": "Industry",
+    "topic": "Traffic",
+    "date": "2026-12-08",
+    "source": "Air Cargo News",
+    "url": "https://www.aircargonews.net/data/2026/12/iata-air-cargo-volume-and-rate-growth-to-ease-next-year/",
+    "summary": "IATA forecasts worldwide air cargo traffic growth of 3.1% in 2027, down from an estimated 5.3% in 2026, as some of this year’s lift from trade disruptions and technology demand fades.",
+    "published_at": "2026-12-08",
+    "sources": [
+      {
+        "label": "IATA Global Media Day cargo forecast",
+        "url": "https://www.iata.org/en/iata-repository/pressroom/presentations/2027-outlook-gmd-2026/#page=14"
+      },
+      {
+        "label": "IATA December economic outlook",
+        "url": "https://www.iata.org/en/iata-repository/publications/economic-reports/global-outlook-for-air-transport-december-2026/#page=16"
+      }
+    ]
+  },
+  {
     "slug": "full-freighter",
     "title": "When a full freighter is bad business",
     "desk": "us",
@@ -123,39 +156,6 @@
       {
         "label": "Amazon’s logistics announcement",
         "url": "https://www.aboutamazon.com/news/retail/amazon-supply-chain-services-for-business"
-      }
-    ]
-  },
-  {
-    "slug": "moving-masterpieces-qatar-airways-cargo-launches-dedicated-solution-fo-0eb9e4e8",
-    "title": "Moving masterpieces: Qatar Airways Cargo launches dedicated solution for transporting cultural treasures",
-    "desk": "world",
-    "carrier": "Qatar Airways Cargo",
-    "topic": "Operations",
-    "date": "2026-12-08",
-    "source": "Payload Asia",
-    "url": "https://payloadasia.com/2026/12/qatar-airways-cargo-launches-dedicated-solution-transporting-cultural-treasures/",
-    "summary": ""
-  },
-  {
-    "slug": "iata-air-cargo-volume-and-rate-growth-to-ease-next-year-d3f134e4",
-    "title": "IATA: Air cargo volume and rate growth to ease next year",
-    "desk": "industry",
-    "carrier": "Industry",
-    "topic": "Traffic",
-    "date": "2026-12-08",
-    "source": "Air Cargo News",
-    "url": "https://www.aircargonews.net/data/2026/12/iata-air-cargo-volume-and-rate-growth-to-ease-next-year/",
-    "summary": "IATA forecasts worldwide air cargo traffic growth of 3.1% in 2027, down from an estimated 5.3% in 2026, as some of this year’s lift from trade disruptions and technology demand fades.",
-    "published_at": "2026-12-08",
-    "sources": [
-      {
-        "label": "IATA Global Media Day cargo forecast",
-        "url": "https://www.iata.org/en/iata-repository/pressroom/presentations/2027-outlook-gmd-2026/#page=14"
-      },
-      {
-        "label": "IATA December economic outlook",
-        "url": "https://www.iata.org/en/iata-repository/publications/economic-reports/global-outlook-for-air-transport-december-2026/#page=16"
       }
     ]
   },
