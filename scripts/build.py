@@ -141,6 +141,20 @@ def photo_block(key, pre="", href=None, placement="desk"):
     return f'<figure>{img}<figcaption>{e(caption)} <a href="{pre}about.html#{key}">{e(author)}</a></figcaption></figure>'
 
 
+def illustration_block(art, pre="", href=None):
+    img = (f'<img src="{pre}assets/{e(art["file"])}" width="{int(art["width"])}" '
+           f'height="{int(art["height"])}" alt="{e(art["alt"])}" fetchpriority="high">')
+    placement = "article-illustration"
+    if href:
+        img = f'<a class="photoframe" href="{e(href)}">{img}</a>'
+        placement = "lead-illustration"
+    return f'<figure class="{placement}">{img}<figcaption>{e(art["caption"])}</figcaption></figure>'
+
+
+def illustration_preview(art):
+    return (canonical_url(BASE, "assets/" + art["file"]), art["alt"]) if art and BASE else None
+
+
 def wire_item(row, pre="", excerpt=False, heading="h3"):
     summary = f'<p class="excerpt">{e(row["summary"])}</p>' if excerpt and row["summary"] else ""
     attribution = f'<a href="{e(row["url"])}">{e(row["source"])}</a>'
@@ -157,12 +171,19 @@ def home():
     ups_panel = wire_rows([row for row in ups_rows if row != feature][:2])
     lead = ""
     if feature:
-        lead_image = CARRIER_PHOTOS.get(feature["carrier"])
-        picture = photo_block(lead_image, href=story_url(feature), placement="lead") if lead_image else ""
+        art = feature.get("illustration")
+        lead_image = feature.get("photo") or CARRIER_PHOTOS.get(feature["carrier"])
+        feature_url = story_url(feature)
+        picture = ""
+        if art:
+            picture = illustration_block(art, href=feature_url)
+        elif lead_image:
+            picture = photo_block(lead_image, href=feature_url, placement="lead")
         summary = f'<p class="standfirst">{e(feature["summary"])}</p>' if feature["summary"] else ""
-        action = (f'<a class="textlink" href="{story_url(feature)}">Read the brief</a>' if summary else
+        read_label = "Read the article" if feature["source"] == "EagletoCargo" else "Read the brief"
+        action = (f'<a class="textlink" href="{feature_url}">{read_label}</a>' if summary else
                   f'<a class="textlink" href="{e(feature["url"])}">Read at {e(feature["source"])}</a>')
-        lead = f'''<section class="lead{' lead-copy' if not picture else ''}">{picture}<div class="leadtext"><div class="slugline">{e(feature["topic"])}</div><h1><a href="{story_url(feature)}">{e(feature["title"])}</a></h1>{summary}<p class="byline">{e(feature["source"])}<span>·</span>{story_date(feature)}</p>{action}</div></section>'''
+        lead = f'''<section class="lead{' lead-copy' if not picture else ''}">{picture}<div class="leadtext"><div class="slugline">{e(feature["topic"])}</div><h1><a href="{feature_url}">{e(feature["title"])}</a></h1>{summary}<p class="byline">{e(feature["source"])}<span>·</span>{story_date(feature)}</p>{action}</div></section>'''
     selected = [r for r in NEWS if r != feature]
     tabs = "".join(f'<button type="button" data-filter="{key}" aria-pressed="{str(key == "all").lower()}">{e(label)}</button>' for key,label in [("all","All desks"),*DESKS.items()])
     refresh_file = ROOT / "data" / "refresh.json"
@@ -233,16 +254,13 @@ def story(row, groups):
     peer_rows = related_stories(row, groups)
     # Only describe an article image when that image is also in the story.
     art = row.get("illustration")
-    carrier_photo = row.get("photo") if not art else None
-    lead_photo = photo_block(carrier_photo, "../", placement="story") if carrier_photo else ""
-    preview_image = None
+    carrier_photo = None
+    lead_photo = ""
     if art:
-        image_path = "assets/" + art["file"]
-        lead_photo = (f'<figure class="article-illustration"><img src="../{e(image_path)}" '
-                      f'width="{int(art["width"])}" height="{int(art["height"])}" alt="{e(art["alt"])}">'
-                      f'<figcaption>{e(art["caption"])}</figcaption></figure>')
-        if BASE:
-            preview_image = (canonical_url(BASE, image_path), art["alt"])
+        lead_photo = illustration_block(art, "../")
+    elif carrier_photo := row.get("photo"):
+        lead_photo = photo_block(carrier_photo, "../", placement="story")
+    preview_image = illustration_preview(art)
     original = row["source"] == "EagletoCargo"
     sources = row.get("sources", [])
     hiring_link = ""
@@ -352,9 +370,13 @@ def main():
     OUT.mkdir(exist_ok=True)
     shutil.copytree(ROOT / "assets", OUT / "assets", dirs_exist_ok=True)
     (OUT / ".nojekyll").touch()
+    home_art = LEAD.get("illustration") if LEAD else None
+    home_photo = None
+    if LEAD and not home_art:
+        home_photo = LEAD.get("photo") or CARRIER_PHOTOS.get(LEAD["carrier"])
     indexable = [
         page("index.html", "EagletoCargo", home(), "index", desc=HOME_DESC, page_type="CollectionPage",
-             photo=CARRIER_PHOTOS.get(LEAD["carrier"]) if LEAD else None),
+             photo=home_photo, preview_image=illustration_preview(home_art)),
         desk("us", "Fleet, network and operating news from U.S. cargo carriers, including FedEx, UPS Airlines and Atlas Air.", "fedex"),
         desk("world", "Freighter fleets, cargo routes and airline news from international operators including Emirates SkyCargo, Cathay Cargo and Lufthansa Cargo.", "cathay"),
         desk("industry", "Air freight demand, freighter technology, trade and regulation across the cargo airline industry."),

@@ -1,5 +1,132 @@
 [
   {
+    "slug": "full-freighter",
+    "title": "When a full freighter is bad business",
+    "desk": "us",
+    "carrier": "UPS Airlines",
+    "topic": "Cargo economics",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08",
+    "lead_through": "2026-12-08",
+    "source": "EagletoCargo",
+    "url": "https://eagletocargo.com/stories/full-freighter.html",
+    "summary": "UPS cut its Amazon volume by more than half. Temperature-sensitive medicines and the chips that power AI data centers help explain what the carrier wants to carry next.",
+    "body": [
+      "A low-priced pallet can help pay for a flight if it fits in space that would otherwise go empty. Accept enough of those pallets to need an extra departure, and you’re paying for another crew, more fuel, and another round of ground handling. Even on the flight you already planned, filling the last pallet position can mean turning away a shipment that pays more.",
+      "On December 2, UPS CEO Carol Tomé told Reuters that the carrier was handling about 70% more packages than it would in a normal week, following Black Friday and Cyber Monday. She also pointed to strong growth in shipments of GLP-1 drugs and deliveries tied to AI data center construction."
+    ],
+    "sections": [
+      {
+        "heading": "Where the Amazon cut showed up",
+        "paragraphs": [
+          "UPS says it completed its planned reduction in the second quarter of 2026, taking Amazon package volume down more than 50% from 2024 levels. In the third quarter, average daily volume in UPS’s U.S. domestic air package business fell 6.7% from a year earlier. UPS attributed the decline to the Amazon cuts and said healthcare and small-business shipments offset part of it. In October, CFO Brian Dykes told Reuters that lower holiday volume would let UPS spend less on labor and on leasing trucks and aircraft for peak.",
+          "Across the U.S. domestic package business, revenue per piece rose 6.1% in that quarter, and cost per piece rose 4.1%. UPS credited higher rates, fuel surcharges, and a more favorable mix of customers for the revenue increase. Those figures show how the domestic network performed across air and ground. The carrier’s public figures track package volume and segment costs, leaving the number of flights tied to the Amazon cut an open question."
+        ]
+      },
+      {
+        "heading": "What’s in the healthcare shipments",
+        "paragraphs": [
+          "UPS has been shipping temperature-controlled chemotherapy drugs and delivering GLP-1 weight-loss medicines directly to patients, Reuters reported in October. At Louisville, pharmacy partner Medvantx expanded its operation near Worldport. The location gives it access to refrigerated and frozen storage and to the UPS air network for medicines that need to reach patients quickly.",
+          "Other healthcare freight is headed to a lab. UPS’s published example is HealthTrackRx, which receives patient specimens at its Louisville lab as early as 1 a.m. UPS can pull the packages out of the overnight sort and hand them to a courier, giving the lab time to get results back to clinics the next morning. UPS has also extended its Premier service to priority air freight for shipments such as biologic drugs and medical devices. For a temperature-sensitive load, the price has to cover monitoring, storage, and the people who get it moving if it misses a connection."
+        ]
+      },
+      {
+        "heading": "What data center freight looks like",
+        "paragraphs": [
+          "A data center is a facility full of servers that run things like cloud services and AI. A build can need crates of advanced chips, servers that mount in racks, and network switches that let those servers exchange data. It also needs heavy equipment such as transformers to supply power and chillers to remove heat.",
+          "Tomé told Reuters in October that UPS flies critical components such as advanced microprocessors, arranges ocean freight for equipment, and handles warehousing and delivery to construction sites. Think of a crate of chips that needs to reach an installation crew this week. The same project can have much heavier power and cooling equipment that can be scheduled for delivery by ship and truck. After the facility opens, an urgent replacement part can be another reason to pay for speed."
+        ]
+      },
+      {
+        "heading": "What FedEx puts on a truck and what it flies",
+        "paragraphs": [
+          "In May 2025, FedEx Chief Customer Officer Brie Carere told investors that the company’s new Amazon deal was mainly for large packages moving through FedEx Ground. A bulky home delivery can pay if a truck has room and is already headed that way. Put a time-sensitive shipment of chips on the other side of an ocean and the customer may pay to avoid losing days in transit.",
+          "In November, FedEx said it had added five weekly 777F flights between Asia and the U.S., offering about 1.25 million pounds of additional weekly capacity for shipments including semiconductors and data center equipment. In an interview published November 25 by Harvard Business Review, FedEx CEO Raj Subramaniam named pharmaceuticals, servers, and chips among the major categories FedEx moves by plane and truck. IATA’s December outlook pointed to strong demand for chips and servers as one reason air cargo outperformed expectations this year."
+        ]
+      },
+      {
+        "heading": "Amazon has room to sell, too",
+        "paragraphs": [
+          "Amazon is taking on more of its own deliveries and selling shipping to other businesses. ShipMatrix estimated that Amazon’s U.S. parcel volume grew 9.7% in the first half of 2026 as Amazon relied less on UPS and expanded rural delivery. In May, Amazon opened its broader logistics network to other businesses, offering parcel delivery and freight, including by air.",
+          "A full airplane at pushback tells you the space sold. To know whether it was a good night, you need to know what the freight paid, which connections it had to make, and whether any of it forced you to find another airplane."
+        ]
+      }
+    ],
+    "illustration": {
+      "file": "full-freighter-cartoon.jpg",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Two ramp workers look at a huge box of packing peanuts beside a small insulated shipping case. One says, ‘It’s mostly air.’",
+      "caption": "EagletoCargo editorial cartoon. A freighter can run out of space before it reaches its weight limit."
+    },
+    "sources": [
+      {
+        "label": "Tomé’s December 2 Reuters interview",
+        "url": "https://www.lse.co.uk/news/reuters-next-ups-ceo-says-early-holiday-package-shipment-volume-at-or-above-retailer-forecasts-mf16b2hdh725cas.html"
+      },
+      {
+        "label": "UPS third-quarter filing",
+        "url": "https://investors.ups.com/sec-filings/all-sec-filings/content/0001628280-26-070246/ups-20260930.htm"
+      },
+      {
+        "label": "UPS executives on peak costs, via Reuters",
+        "url": "https://ajot.com/news/ups-ceo-says-delivery-company-will-make-more-money-on-slightly-fewer-holiday-deliveries"
+      },
+      {
+        "label": "Reuters on UPS’s healthcare and technology shipments",
+        "url": "https://www.investing.com/news/stock-market-news/ups-ceo-sees-15-billion-annual-revenue-opportunity-from-data-center-boom-4976723"
+      },
+      {
+        "label": "Medvantx’s Louisville pharmacy",
+        "url": "https://medvantx.com/new-pharmacy-in-ups-louisville/"
+      },
+      {
+        "label": "HealthTrackRx’s Louisville lab",
+        "url": "https://www.healthtrackrx.com/labport/"
+      },
+      {
+        "label": "How UPS gets the specimens to the lab",
+        "url": "https://www.ups.com/gb/en/healthcare/learning-center/case-studies/healthtrackrx"
+      },
+      {
+        "label": "UPS Premier’s priority freight service",
+        "url": "https://www.ups.com/gb/en/healthcare/learning-center/articles/ups-premier-healthcare-freight"
+      },
+      {
+        "label": "NVIDIA’s guide to chips, racks, and switches",
+        "url": "https://docs.nvidia.com/reference-architectures/nvl72-ai-factory/components"
+      },
+      {
+        "label": "NVIDIA’s guide to power and cooling equipment",
+        "url": "https://docs.nvidia.com/dsx/facilities-infra/reference-design-overview"
+      },
+      {
+        "label": "Carere on the Amazon ground agreement",
+        "url": "https://s21.q4cdn.com/665674268/files/doc_downloads/2025/05/Bofa_FedEx_13-May_2025_Finalized.pdf#page=14"
+      },
+      {
+        "label": "FedEx trans-Pacific capacity announcement",
+        "url": "https://newsroom.fedex.com/newsroom/asia-english/fedex-expands-asia-u-s-capacity-ahead-of-peak-season-to-support-semiconductors-ai-supply-chains-premium-e-commerce-and-advanced-industrial-manufacturing"
+      },
+      {
+        "label": "Subramaniam’s November interview",
+        "url": "https://hbr.org/podcast/2026/11/innovation-summit-2026-fedexs-raj-subramaniam-on-innovating-at-the-speed-of-global-commerce"
+      },
+      {
+        "label": "IATA’s December outlook",
+        "url": "https://www.iata.org/en/iata-repository/publications/economic-reports/global-outlook-for-air-transport-december-2026/#page=14"
+      },
+      {
+        "label": "ShipMatrix’s U.S. parcel estimates",
+        "url": "https://shipmatrix.com/wp-content/uploads/2026/10/SMx-press-release-on-2026-peak-forecast.pdf#page=1"
+      },
+      {
+        "label": "Amazon’s logistics announcement",
+        "url": "https://www.aboutamazon.com/news/retail/amazon-supply-chain-services-for-business"
+      }
+    ]
+  },
+  {
     "slug": "moving-masterpieces-qatar-airways-cargo-launches-dedicated-solution-fo-0eb9e4e8",
     "title": "Moving masterpieces: Qatar Airways Cargo launches dedicated solution for transporting cultural treasures",
     "desk": "world",
@@ -19,7 +146,18 @@
     "date": "2026-12-08",
     "source": "Air Cargo News",
     "url": "https://www.aircargonews.net/data/2026/12/iata-air-cargo-volume-and-rate-growth-to-ease-next-year/",
-    "summary": ""
+    "summary": "IATA forecasts worldwide air cargo traffic growth of 3.1% in 2027, down from an estimated 5.3% in 2026, as some of this year’s lift from trade disruptions and technology demand fades.",
+    "published_at": "2026-12-08",
+    "sources": [
+      {
+        "label": "IATA Global Media Day cargo forecast",
+        "url": "https://www.iata.org/en/iata-repository/pressroom/presentations/2027-outlook-gmd-2026/#page=14"
+      },
+      {
+        "label": "IATA December economic outlook",
+        "url": "https://www.iata.org/en/iata-repository/publications/economic-reports/global-outlook-for-air-transport-december-2026/#page=16"
+      }
+    ]
   },
   {
     "slug": "airport-congestion-forces-air-cargo-detours-from-brazil-to-asia-145c44a7",
