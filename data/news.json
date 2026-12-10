@@ -1,5 +1,130 @@
 [
   {
+    "slug": "miami-runway-overruns",
+    "title": "How much runway do you really have?",
+    "desk": "industry",
+    "carrier": "Industry",
+    "topic": "Safety Briefing",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09",
+    "source": "EagletoCargo",
+    "url": "https://eagletocargo.com/stories/miami-runway-overruns.html",
+    "summary": "Two Miami runway overruns raise a question for every approach briefing. Where’s the last acceptable touchdown point, and what will the monitoring pilot say if the landing is slipping away?",
+    "body": [
+      "Miami’s Runway 30 has 9,360 feet of pavement. With its displaced threshold, the FAA publishes 7,913 feet available for landing in that direction. Runway 26R offers 8,600 feet. That distinction matters when a runway changes late or when a crew is working out whether a gusty approach still fits the numbers they ran earlier."
+    ],
+    "sections": [
+      {
+        "heading": "What happened at Miami",
+        "paragraphs": [
+          "On September 6, 21 Air Flight 7598, a Boeing 767 freighter flying for Amazon from San Juan, crossed Runway 30’s displaced threshold about 105 feet above the ground at 177 knots groundspeed. The NTSB’s preliminary report puts touchdown about 3,750 feet beyond the threshold at 160 knots groundspeed. By then, nearly half the declared landing distance was already behind it.",
+          "The recorder showed that the speed brakes stayed stowed and the thrust reversers did not deploy. The crew applied wheel brakes, then selected go-around thrust with about 930 feet remaining. Seconds later they returned the thrust levers to idle and reapplied the brakes. The aircraft passed the runway end at about 113 knots and struck two vehicles beyond the runway. Five people on the ground died and three were seriously injured. The NTSB investigation remains open.",
+          "On Thanksgiving Eve, FedEx Flight 910, an MD-11 freighter from Memphis, overran 26R after dark and stopped near the airport perimeter fence. Neither pilot was injured. The NTSB confirmed it was investigating. As of December 9, a public preliminary report was unavailable. The approach speed, touchdown point, status of the braking systems and braking sequence remain unconfirmed."
+        ]
+      },
+      {
+        "heading": "What the crews could see at the time",
+        "paragraphs": [
+          "On September 6, Miami recorded a wind shift before the overrun. Around touchdown, the airport reported thunderstorms and wind from 190 degrees at 17 knots, gusting to 26. That direction carries a tailwind component for Runway 30. The NTSB says the tower cleared the 767 to land without passing the wind. The report leaves open what wind information the crew had from other sources. The return from San Juan was the pilots’ second leg together after flying together for the first time that morning. On final, the first officer repeatedly flagged excess speed, and the recorder summary describes inconsistent verbal responses.",
+          "On November 25, Miami’s airport observation showed light rain at 7:53 p.m. and light rain with a thunderstorm at 8:38 p.m. Those reports put changing weather near the airport that evening. Conditions at the 26R threshold at touchdown, including runway braking conditions, remain open questions, as do the crew’s duty time and prior experience flying together."
+        ]
+      },
+      {
+        "heading": "Is this a cargo-airplane problem?",
+        "paragraphs": [
+          "Both were widebodies. Emirates flies a passenger Boeing 777-300ER into Miami that is longer than either freighter. For a specific arrival, the landing weight, touchdown speed and point, runway condition and available braking matter more than the length of the fuselage. Comparing cargo and passenger risk would take landing counts by aircraft, runway and conditions. These cases also raise a question about what lies beyond the pavement. The NTSB says Runway 30 had no engineered materials arresting system, a crushable bed designed to slow an overrunning aircraft. The FedEx jet stopped inside the perimeter. The 767 crossed it and reached a public road."
+        ]
+      },
+      {
+        "heading": "Brief the touchdown limit",
+        "paragraphs": [
+          "In one 767 operating practice, crews aim to touch down within the first 1,500 feet from the landing threshold. The landing data for the runway gives the crew a calculated touchdown zone (CTZ). Its far end is the latest touchdown point that preserves the planned stopping margin under the conditions used in the calculation. In this practice, the limit is capped at 3,000 feet and can be shorter. A crew can be stable at the approach gate and still need to go around if touchdown within the limit is no longer assured.",
+          "A shorter CTZ is a reason to review the landing plan before final. For a 757 or 767 crew, options can include running the numbers with flaps 30, planning maximum reverse thrust where approved and available, or asking for a runway with more landing distance. Brief the configuration and braking assumptions together. If the runway assignment, wind or runway condition changes enough to affect those numbers, reassess the landing and brief the revised limit.",
+          "Consider a simulator scenario with an anti-skid fault. The crew would use the aircraft-specific checklist and approved performance data to find out what braking is available, what restrictions apply and how much runway they need. Then both pilots can say which runway works, what they expect after touchdown and what would trigger a go-around while still airborne."
+        ]
+      },
+      {
+        "heading": "Give the monitoring pilot the words",
+        "paragraphs": [
+          "In the simulator, teach the monitoring pilot to be descriptive, then directive, and to take control if required. “We’re fast and the speed is increasing” describes the deviation. “Correct speed” makes clear what needs to happen while there’s still time to correct. If the approach fails the operator’s stabilized-approach criteria or the crew can no longer touch down within the briefed limit, go straight to “Go around.” Either pilot can make that call, and the FAA recommends an immediate response. If the flying pilot fails to respond and safety requires intervention, the monitoring pilot uses the operator’s procedures to take control and clearly calls the transfer.",
+          "That can be a hard call for a first officer to make to a captain, especially on a first trip together. A captain can make it easier before descent by inviting the call and saying how they’ll respond. In training, give the first officer a chance to practice what happens when the first call gets silence. Practice the captain’s response, too."
+        ]
+      },
+      {
+        "heading": "What would you brief differently?",
+        "paragraphs": [
+          "Say the touchdown limit out loud. Then ask your other pilot, “If I’m still fast at the gate or you can see I won’t make our touchdown point, what will you call? What will you do if I don’t respond?”"
+        ]
+      }
+    ],
+    "illustration": {
+      "file": "miami-stable-ish-cartoon.jpg",
+      "width": 1536,
+      "height": 1024,
+      "alt": "In a fictional simulator, two pilots face runway lights in the rain. One asks, ‘1,000 feet. Stable…ish?’",
+      "caption": "EagletoCargo editorial cartoon. A fictional simulator crew discusses the stabilized-approach callout.",
+      "section": "Give the monitoring pilot the words"
+    },
+    "sources": [
+      {
+        "label": "FAA runway dimensions and declared distances",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part3_ad_2.0_florida.html"
+      },
+      {
+        "label": "NTSB investigation",
+        "url": "https://www.ntsb.gov/investigations/Pages/dca26ma352.aspx"
+      },
+      {
+        "label": "Preliminary report, flight history and recorder data",
+        "url": "https://www.ntsb.gov/investigations/documents/DCA26MA352%20Prelim.pdf#page=1"
+      },
+      {
+        "label": "FAA, Miami airport and FedEx statements via Local 10",
+        "url": "https://www.local10.com/news/local/2026/11/25/fedex-cargo-plane-runs-off-runway-at-miami-international-airport-deputies/"
+      },
+      {
+        "label": "NTSB announcement",
+        "url": "https://x.com/NTSB_Newsroom/status/2126016211641327702"
+      },
+      {
+        "label": "Miami airport observations, archived by Iowa State",
+        "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=MIA&data=metar&year1=2026&month1=11&day1=25&year2=2026&month2=11&day2=27&tz=Etc%2FUTC&format=onlycomma&report_type=3&report_type=4"
+      },
+      {
+        "label": "Emirates’ Miami aircraft",
+        "url": "https://www.emirates.com/media-centre/emirates-launches-new-passenger-service-to-miami/"
+      },
+      {
+        "label": "Boeing aircraft dimensions",
+        "url": "https://www.boeing.com/commercial/airports/plan-manuals"
+      },
+      {
+        "label": "FAA guidance on arresting beds",
+        "url": "https://www.faa.gov/airports/engineering/incursions_excursions/emas"
+      },
+      {
+        "label": "FAA landing-performance guidance, including touchdown assumptions",
+        "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-79B_FAA.pdf#page=19"
+      },
+      {
+        "label": "757 and 767 landing flap configurations",
+        "url": "https://www.faa.gov/media/31221#page=194"
+      },
+      {
+        "label": "Aircraft-specific anti-skid checklist example from an unrelated NTSB docket",
+        "url": "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=.PDF&FileName=Anti-Skid+Inoperative+Procedures+for+Continental+and+Boeing-Master.PDF&ID=40324424#page=2"
+      },
+      {
+        "label": "FAA pilot monitoring and intervention guidance",
+        "url": "https://www.faa.gov/documentlibrary/media/advisory_circular/ac_120-71b.pdf#page=26"
+      },
+      {
+        "label": "FAA guidance on go-around calls",
+        "url": "https://www.faa.gov/sites/faa.gov/files/other_visit/aviation_industry/airline_operators/airline_safety/SAFO10005.pdf"
+      }
+    ]
+  },
+  {
     "slug": "marco-willa-appointed-as-lufthansa-cargo-vp-asia-pacific-e37b4fb6",
     "title": "Marco Willa appointed as Lufthansa Cargo VP Asia Pacific",
     "desk": "world",

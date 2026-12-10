@@ -141,9 +141,10 @@ def photo_block(key, pre="", href=None, placement="desk"):
     return f'<figure>{img}<figcaption>{e(caption)} <a href="{pre}about.html#{key}">{e(author)}</a></figcaption></figure>'
 
 
-def illustration_block(art, pre="", href=None):
+def illustration_block(art, pre="", href=None, *, lazy=False):
+    loading = 'loading="lazy"' if lazy else 'fetchpriority="high"'
     img = (f'<img src="{pre}assets/{e(art["file"])}" width="{int(art["width"])}" '
-           f'height="{int(art["height"])}" alt="{e(art["alt"])}" fetchpriority="high">')
+           f'height="{int(art["height"])}" alt="{e(art["alt"])}" {loading}>')
     placement = "article-illustration"
     if href:
         img = f'<a class="photoframe" href="{e(href)}">{img}</a>'
@@ -254,10 +255,13 @@ def story(row, groups):
     peer_rows = related_stories(row, groups)
     # Only describe an article image when that image is also in the story.
     art = row.get("illustration")
+    sections = row.get("sections", [])
+    art_section = art.get("section") if art else None
     carrier_photo = None
     lead_photo = ""
     if art:
-        lead_photo = illustration_block(art, "../")
+        if not any(section["heading"] == art_section for section in sections):
+            lead_photo = illustration_block(art, "../")
     elif carrier_photo := row.get("photo"):
         lead_photo = photo_block(carrier_photo, "../", placement="story")
     preview_image = illustration_preview(art)
@@ -300,8 +304,10 @@ def story(row, groups):
         deck = f'<p class="standfirst article-deck">{e(summary)}</p>'
         paragraphs = row.get("body", [])
     copy = "".join(f'<p class="articlebody">{e(p)}</p>' for p in paragraphs)
-    for section in row.get("sections", []):
+    for section in sections:
         copy += f'<h2 class="article-subhead">{e(section["heading"])}</h2>'
+        if section["heading"] == art_section:
+            copy += illustration_block(art, "../", lazy=True)
         copy += "".join(f'<p class="articlebody">{e(p)}</p>' for p in section["paragraphs"])
     if sources:
         citations = "".join(f'<li><a href="{e(item["url"])}">{e(item["label"])}</a></li>' for item in sources)
