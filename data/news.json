@@ -1444,5 +1444,123 @@
     "url": "https://www.faa.gov/newsroom/faa-announces-key-demonstrations-first-remotely-piloted-hybrid-electric-flight-cargo",
     "summary": "Elroy Air and Louisiana’s transport department conducted the demonstration at Houma–Terrebonne Airport through the FAA’s eVTOL Integration Pilot Program.",
     "published_at": "2026-12-05T15:44:56-05:00"
+  },
+  {
+    "slug": "fairbanks-diversion",
+    "title": "Which airport can actually take us?",
+    "desk": "industry",
+    "carrier": "Industry",
+    "topic": "Safety Briefing",
+    "date": "2026-12-10",
+    "published_at": "2026-12-10",
+    "source": "EagletoCargo",
+    "url": "https://eagletocargo.com/stories/fairbanks-diversion.html",
+    "summary": "A Tokyo-bound 777 landed in Fairbanks after an engine problem. For a freight crew, the same map raises a question worth answering before anything goes wrong. How long can we keep two good landing options open?",
+    "body": [
+      "United Flight 875 left San Francisco for Tokyo Haneda on December 8 and landed safely in Fairbanks that afternoon. United said a mechanical issue affected an engine. Public tracking and contemporaneous reporting put Anchorage and King Salmon in the picture before the aircraft continued to Fairbanks. The track shows where the 777 went. Why the crew and dispatch settled on Fairbanks remains an open question.",
+      "Look at the FAA charts in effect that day. King Salmon’s Runway 12 offered 8,500 feet for landing. Fairbanks’ Runway 2L offered 11,050 feet, and Anchorage’s Runway 7R offered 12,400 feet. Each figure is for a specific runway direction. Which one could take a particular airplane at that moment also depends on wind, runway condition, approach availability, landing weight and the nature of the problem."
+    ],
+    "sections": [
+      {
+        "heading": "How much time can we buy in the hold?",
+        "paragraphs": [
+          "On an ordinary night, you want to get the freight where it was supposed to go. Airlines plan fuel carefully and add more when conditions warrant it. A flight can arrive with its planned reserves intact and have little fuel available for unplanned holding. Once ATC asks you to turn circles, the useful number is the fuel you can spend and still keep a safe way out.",
+          "Start from the fuel on board. To keep the option of trying the destination first, account for the fuel from the hold through the approach, a missed approach and the flight to the alternate, plus the reserve and any margins your operation requires. Divide what’s left by the expected holding burn. Crews often call an agreed fuel threshold for leaving the hold bingo fuel. Brief the number, the time it corresponds to, and what you’ll do when you reach either. Also run the fuel for going straight from the hold to the alternate. That’s a different route and may buy you a better arrival margin.",
+          "Here’s a made-up example. You enter the hold with 14,000 pounds of fuel. Your estimate is 3,000 to fly from the hold through the destination approach, 5,000 for a missed approach and the flight to the alternate, and 4,000 to protect the arrival reserve and planning margin. That leaves 2,000 pounds to hold. At 8,000 pounds per hour, you have 15 minutes before reaching 12,000 pounds, the decision point you briefed to preserve both options. Longer vectors or a change in wind can shorten the time you have. The aircraft’s current performance data and company procedures govern the real calculation."
+        ]
+      },
+      {
+        "heading": "Know when a choice becomes a commitment",
+        "paragraphs": [
+          "Turning toward the alternate can amount to committing to it if that leg uses up the fuel you’d need to reach another suitable field. Ask what you would do if your first approach there ends in a missed approach. The same question applies at the destination if you stay in the hold long enough to lose the alternate.",
+          "Sometimes the destination is the stronger choice. Say you’re holding while a runway is being inspected. The weather is stable, the airport confirms a usable runway, and the latest landing numbers and ATC sequencing support getting in with the required margins. Committing there may make more sense than heading to an alternate with one usable runway and worsening weather. If staying would take away the option of diverting after a miss, make that explicit in the conversation with dispatch and brief what happens if the approach fails. A tentative reopening time gives you something to check against your bingo. If the runway stays closed or reports deteriorate, act while the alternate is still within reach. Ask early about runway status, usable approaches and recent pilot reports."
+        ]
+      },
+      {
+        "heading": "The alternate on the release can change",
+        "paragraphs": [
+          "The weather forecast you used before takeoff can be hours old by the time you need it. A closer field could now offer better weather, more landing distance or a better approach than the filed alternate. Ask dispatch to run it early. To list it as an alternate on the release, the operator needs a forecast that meets its alternate planning minimums at the expected arrival time. The weather may be good enough for an approach even when it falls short of those planning minimums. For a mechanical diversion, a longer runway or a better approach may be what makes the closer field attractive. Dispatch can evaluate it under the applicable requirements for changing the destination.",
+          "For a routine diversion, coordinate with the company while you still have choices. The dispatcher can look at the weather trend, fuel and destination authorization while the crew is busy flying. Among suitable options, the company can also answer questions from the ground. Can the field park the aircraft, handle its freight and get the trip moving again? The company is responsible for getting the freight where it needs to go. The captain owns the safety decision."
+        ]
+      },
+      {
+        "heading": "When the situation needs an immediate decision",
+        "paragraphs": [
+          "In an emergency that requires immediate action, the captain has the authority to act and coordinate as soon as practicable. For a twin with an engine failure or an engine shut down to prevent possible damage, U.S. Part 121 calls for landing at the nearest suitable airport in time where a safe landing can be made. A reported engine problem alone leaves the United crew’s exact situation open.",
+          "Fuel has its own language with ATC. In the U.S., “minimum fuel” advises the controller that you can accept no undue delay on arrival. If you need traffic priority to ensure a safe landing, declare a fuel emergency and report fuel remaining in minutes."
+        ]
+      },
+      {
+        "heading": "What would you brief differently?",
+        "paragraphs": [
+          "If ATC gives you another turn in holding, who’s watching the clock and fuel, who’s talking to dispatch, and what exact number or condition will make either pilot say, “We need to go now”?"
+        ]
+      }
+    ],
+    "illustration": {
+      "file": "fairbanks-diversion-cartoon.jpg",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Two pilots wearing headsets exchange a shocked look when Fairbanks ATIS reports minus fifteen. Facing forward in the second panel, the Black captain radios, ‘Center, we’re diverting to Hawaii.’",
+      "caption": "EagletoCargo editorial cartoon. A fictional simulator crew hears the Fairbanks weather."
+    },
+    "sources": [
+      {
+        "label": "United’s statement and tracking, via the San Francisco Chronicle",
+        "url": "https://www.sfchronicle.com/travel/article/united-flight-875-alaska-22572679.php"
+      },
+      {
+        "label": "Flightradar24 flight history",
+        "url": "https://www.flightradar24.com/data/flights/UA875"
+      },
+      {
+        "label": "FAA King Salmon chart",
+        "url": "https://aeronav.faa.gov/d-tpp/2612/01237HVZTZ12.PDF#page=1"
+      },
+      {
+        "label": "FAA Fairbanks chart",
+        "url": "https://www.faa.gov/aero_docs/dtpp/2612/01234IL2L.PDF#page=1"
+      },
+      {
+        "label": "FAA Anchorage chart",
+        "url": "https://aeronav.faa.gov/d-tpp/2612/01500I7RC2_3.PDF#page=1"
+      },
+      {
+        "label": "U.S. domestic dispatch fuel requirements",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-121/subpart-U/section-121.639"
+      },
+      {
+        "label": "Flag and supplemental turbine fuel requirements",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-121/subpart-U/section-121.645"
+      },
+      {
+        "label": "Alternate weather planning minimums",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-121/subpart-U/section-121.625"
+      },
+      {
+        "label": "En route release amendments",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-121/subpart-U/section-121.631"
+      },
+      {
+        "label": "Domestic operational control",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-121/subpart-T/section-121.533"
+      },
+      {
+        "label": "Flag operational control",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-121/subpart-T/section-121.535"
+      },
+      {
+        "label": "Captain’s emergency authority",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-121/subpart-T/section-121.557"
+      },
+      {
+        "label": "Engine-inoperative landing rule",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-121/subpart-T/section-121.565"
+      },
+      {
+        "label": "FAA minimum fuel and emergency guidance, AIM 5-5-15",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+      }
+    ]
   }
 ]
