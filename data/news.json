@@ -1628,5 +1628,141 @@
     "url": "https://www.faa.gov/newsroom/faa-announces-key-demonstrations-first-remotely-piloted-hybrid-electric-flight-cargo",
     "summary": "Elroy Air and Louisiana’s transport department conducted the demonstration at Houma–Terrebonne Airport through the FAA’s eVTOL Integration Pilot Program.",
     "published_at": "2026-12-05T15:44:56-05:00"
+  },
+  {
+    "slug": "pilot-peer-support",
+    "title": "Who can a pilot talk to after a rough trip?",
+    "desk": "industry",
+    "carrier": "Korean Air Cargo",
+    "topic": "Safety Briefing",
+    "date": "2026-12-11",
+    "published_at": "2026-12-11",
+    "source": "EagletoCargo",
+    "url": "https://eagletocargo.com/stories/pilot-peer-support.html",
+    "summary": "Korean Air launched an independent peer-support program a day after announcing plans to let pilots review their own flight data. For crews working irregular hours, both changes raise a question about who gets to see what and what happens when a pilot asks for help.",
+    "body": [
+      "A flight-data trace can show where an approach started to get fast. To find out why a pilot has been sleeping badly or what’s weighing on them away from work, somebody has to ask. The pilot needs to know what happens if they answer honestly.",
+      "On December 9, Korean Air launched its KE Peer Support Program. On December 8, it announced that it would give pilots access to their own recorded flight data through GE Aerospace’s FlightPulse. The two efforts give pilots something they can use themselves. One lets them go back over a flight. The other gives them someone to call before a difficult stretch turns into a crisis."
+    ],
+    "sections": [
+      {
+        "heading": "Who takes the call?",
+        "paragraphs": [
+          "Korean Air says any of its pilots can voluntarily contact the program, which operates separately from both airline management and pilot representatives. The peers are active line pilots who volunteer after specialized training. Outside mental-health professionals advise them and can help arrange a referral with the pilot’s consent. The airline says it developed the program over about 18 months and tested it with its crews before launch.",
+          "That structure matters to someone weighing whether to call. The FAA’s mental-health advisory committee identified fear of grounding and uncertainty about certification as barriers to seeking care. A pilot should be able to find out before sharing anything who can see the information, what stays confidential, and when a peer has to escalate a safety concern. European aviation guidance treats a written agreement on data use and confidentiality as one way to build trust."
+        ]
+      },
+      {
+        "heading": "Give the crew a look at the same flight",
+        "paragraphs": [
+          "Korean Air plans to put FlightPulse into full operation in the first half of 2027 after training crews and getting the system ready. Pilots will be able to review their own flight metrics and replay portions of past flights on company tablets. Before a trip, they’ll also be able to look at historical information about airports and routes. The app will work with the flight-data monitoring system the airline adopted in 2024.",
+          "Here’s where that could help a freight crew. After a go-around, a pilot can replay the sequence to see where the descent fell behind or how much speed they carried onto final. If several crews encounter the same problem on the same arrival, the safety department has a reason to ask about the procedure, late runway changes or what controllers are asking crews to do. The flight trace gives everyone a place to start that conversation. The crew can explain what they saw at the time.",
+          "There’s already a cargo precedent. Air Transport Services Group selected FlightPulse and GE’s flight-data analytics for subsidiaries that include ABX Air and Air Transport International. Any carrier giving crews self-review tools still has a policy question to answer up front. Who can access identifiable flight data, and when can it be used in a formal review?"
+        ]
+      },
+      {
+        "heading": "When the schedule creates the rough trip",
+        "paragraphs": [
+          "Finish at sunrise, try to sleep in a hotel while the rest of the city starts its day, then get a different report time for the next trip. That’s a plausible week in cargo. In one NASA field study of overnight cargo crews, pilots got about 1.2 hours less sleep per 24 hours on duty days than before the trip. That was a specific group of 727 crews studied in the 1990s. The finding illustrates how much the timing of work and rest can matter even on trips that cross few time zones.",
+          "A crew optimizer can build legal trips that cover every flight and make efficient use of crews. The result depends on what the airline asks the software to prioritize. A pilot on a “pure line,” with the same trip or a similar schedule week after week, can plan when to sleep and get familiar with the airports and layovers. A line that switches between afternoon reports and pre-dawn starts can carry a similar number of hours on paper and give that pilot a very different week. A consistent night line can still be tiring. Its predictability gives the crew a better chance to plan rest.",
+          "FedEx’s pilots’ union said in July 2025 that fatigue calls had increased after daytime flying declined and the airline changed how it built trips. In an earlier update, the union also flagged last-minute revisions, duty extensions, and hotel problems. More calls can reflect a tougher schedule, greater willingness to speak up, or both. Compare calls per 1,000 scheduled pilot duty periods, then look at which trips draw repeat reports and how much the actual duty differed from the plan. That gives crew planners a place to start, whether it means protecting a layover, reducing changes in report time, or adding more consistent lines.",
+          "FedEx pilots also have around-the-clock access to trained volunteers through their union’s Pilot Assistance Team Hotline. A peer can help someone talk through a rough stretch. A pilot who’s too fatigued to fly needs a clear way to declare that and get relief. The fatigue reports that follow can show the airline where the same problem keeps coming up."
+        ]
+      },
+      {
+        "heading": "What would tell us it’s working?",
+        "paragraphs": [
+          "A November study reviewed 830 de-identified cases from one European peer-support program serving pilots at 25 airlines. Many people sought help for everyday work, relationship or health issues. That tells us what pilots bring to a peer. How much programs like these reduce safety events over time remains an open research question.",
+          "In the meantime, a carrier can check how quickly someone gets a response after hours and whether crews understand the privacy rules. Ask pilots anonymously whether they’d use peer support again and whether they could reach help when they needed it. When operational safety reports show the same scheduling problem across several crews, tell pilots what changed."
+        ]
+      },
+      {
+        "heading": "What would you brief differently?",
+        "paragraphs": [
+          "Imagine a first officer telling you after a rough stretch of trips, “I don’t think I should fly tonight.” Before the next report time, would you both know how to handle the duty, who to call after hours, and what happens to the information they share?"
+        ]
+      }
+    ],
+    "illustration": {
+      "file": "pilot-peer-support-cartoon.jpg",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Two pilots sit with coffee and a tablet in a crew room after dark. One says, ‘The app says the flight was fine.’ The other asks, ‘How about the pilot?’",
+      "caption": "EagletoCargo editorial cartoon. A fictional crew-room conversation after an overnight trip."
+    },
+    "sources": [
+      {
+        "label": "Korean Air’s peer-support announcement",
+        "url": "https://news.koreanair.com/%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5-%EC%9A%B4%ED%95%AD%EC%8A%B9%EB%AC%B4%EC%9B%90-%EB%8F%99%EB%A3%8C-%EC%A7%80%EC%9B%90-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-kpsp-%EB%8F%84%EC%9E%85/"
+      },
+      {
+        "label": "Korean Air’s FlightPulse announcement",
+        "url": "https://news.koreanair.com/%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5-ge%EC%97%90%EC%96%B4%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4-%ED%94%8C%EB%9D%BC%EC%9D%B4%ED%8A%B8%ED%8E%84%EC%8A%A4flightpulse-%EB%8F%84%EC%9E%85/"
+      },
+      {
+        "label": "Asian Aviation’s English coverage",
+        "url": "https://asianaviation.com/posts/korean-air-launches-ke-peer-support-programme-for-pilots"
+      },
+      {
+        "label": "FAA advisory committee report",
+        "url": "https://www.faa.gov/regulationspolicies/rulemaking/committees/documents/mental-health-and-aviation-medical-clearances-0"
+      },
+      {
+        "label": "EASA support-program guidance",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-12246"
+      },
+      {
+        "label": "English coverage of the FlightPulse announcement",
+        "url": "https://asianaviation.com/posts/korean-air-adopts-ge-aerospaces-flightpulse-to-advance-data-driven-safety-management"
+      },
+      {
+        "label": "GE’s description of FlightPulse",
+        "url": "https://www.geaerospace.com/systems/saas/flightpulse"
+      },
+      {
+        "label": "ATSG’s FlightPulse agreement",
+        "url": "https://www.geaerospace.com/news/press-releases/digital-solutions/air-transport-services-group-selects-ge-aviation-digital-agreement"
+      },
+      {
+        "label": "FAA guidance on voluntary flight-data safety programs",
+        "url": "https://www.faa.gov/airports/resources/advisory_circulars/index.cfm/go/document.information/documentNumber/120-82"
+      },
+      {
+        "label": "NASA’s overnight cargo field study",
+        "url": "https://ntrs.nasa.gov/citations/19960016648"
+      },
+      {
+        "label": "How scheduling software can factor in fatigue",
+        "url": "https://ww2.jeppesen.com/airline-crew-optimization-solutions/fatigue-risk-management/"
+      },
+      {
+        "label": "FedEx ALPA’s July 2025 fatigue update",
+        "url": "https://fdx.alpa.org/Portals/7/Documents/communications/public/2025/07/2025-07-16-podcast-fatigue.pdf?ver=VT6UPNluLmqGx9hP57W2Yg%3D%3D#page=1"
+      },
+      {
+        "label": "FedEx ALPA on trip revisions and fatigue reports",
+        "url": "https://fdx.alpa.org/Portals/7/Documents/communications/public/2024/08/2024-08-09-podcast-scheduling.pdf?ver=XF9LIswAhd7o0JM-GNjh-A%3D%3D#page=6"
+      },
+      {
+        "label": "ICAO guidance on reporting and roster design",
+        "url": "https://www.icao.int/safety/fatiguemanagement/FRMS%20Tools/FMG%20for%20Airline%20Operators%202nd%20Ed%20%28Final%29%20EN.pdf#page=59"
+      },
+      {
+        "label": "ICAO guidance on reporting culture",
+        "url": "https://www.icao.int/safety-management/SMI/SMM/Chapter%203"
+      },
+      {
+        "label": "FedEx pilots’ peer-support program",
+        "url": "https://fdx.alpa.org/Committees/PATH-Committee"
+      },
+      {
+        "label": "November peer-support case study, Occupational Medicine",
+        "url": "https://doi.org/10.1093/occmed/kqag120"
+      },
+      {
+        "label": "Review of the evidence on aviation peer-support outcomes",
+        "url": "https://doi.org/10.1027/2192-0923/a000305"
+      }
+    ]
   }
 ]
