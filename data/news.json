@@ -9,10 +9,10 @@
     "published_at": "2026-12-11",
     "source": "EagletoCargo",
     "url": "https://eagletocargo.com/stories/pilot-peer-support.html",
-    "summary": "Korean Air launched an independent peer-support program a day after announcing plans to let pilots review their own flight data. For crews working irregular hours, both changes raise a question about who gets to see what and what happens when a pilot asks for help.",
+    "summary": "Korean Air pilots can now call a trained colleague after a rough trip. The airline is also giving pilots a way to replay their flights. Who answers the call, and who gets to see the data?",
     "body": [
-      "A flight-data trace can show where an approach started to get fast. To find out why a pilot has been sleeping badly or what’s weighing on them away from work, somebody has to ask. The pilot needs to know what happens if they answer honestly.",
-      "On December 9, Korean Air launched its KE Peer Support Program. On December 8, it announced that it would give pilots access to their own recorded flight data through GE Aerospace’s FlightPulse. The two efforts give pilots something they can use themselves. One lets them go back over a flight. The other gives them someone to call before a difficult stretch turns into a crisis."
+      "A flight-data trace can show where an approach got fast. If a pilot barely slept on the last three layovers, that part of the story usually comes out in conversation. Before picking up the phone, the pilot may want to know who else will hear about it.",
+      "Korean Air launched its KE Peer Support Program on December 9. A day earlier, it announced plans to put GE Aerospace’s FlightPulse on pilots’ tablets so they can review their own flights."
     ],
     "sections": [
       {
@@ -23,7 +23,7 @@
         ]
       },
       {
-        "heading": "Give the crew a look at the same flight",
+        "heading": "What a pilot can see in FlightPulse",
         "paragraphs": [
           "Korean Air plans to put FlightPulse into full operation in the first half of 2027 after training crews and getting the system ready. Pilots will be able to review their own flight metrics and replay portions of past flights on company tablets. Before a trip, they’ll also be able to look at historical information about airports and routes. The app will work with the flight-data monitoring system the airline adopted in 2024.",
           "Here’s where that could help a freight crew. After a go-around, a pilot can replay the sequence to see where the descent fell behind or how much speed they carried onto final. If several crews encounter the same problem on the same arrival, the safety department has a reason to ask about the procedure, late runway changes or what controllers are asking crews to do. The flight trace gives everyone a place to start that conversation. The crew can explain what they saw at the time.",
@@ -33,7 +33,7 @@
       {
         "heading": "When the schedule creates the rough trip",
         "paragraphs": [
-          "Finish at sunrise, try to sleep in a hotel while the rest of the city starts its day, then get a different report time for the next trip. That’s a plausible week in cargo. In one NASA field study of overnight cargo crews, pilots got about 1.2 hours less sleep per 24 hours on duty days than before the trip. That was a specific group of 727 crews studied in the 1990s. The finding illustrates how much the timing of work and rest can matter even on trips that cross few time zones.",
+          "Finish at sunrise, try to sleep in a hotel while the rest of the city starts its day, then get a different report time for the next trip. In the 1990s, NASA researchers followed 41 Boeing 727 crewmembers on overnight cargo trips. Their sleep on the road often came in pieces, and it added up to about 72 minutes less per 24 hours than they had slept before the trip.",
           "A crew optimizer can build legal trips that cover every flight and make efficient use of crews. The result depends on what the airline asks the software to prioritize. A pilot on a “pure line,” with the same trip or a similar schedule week after week, can plan when to sleep and get familiar with the airports and layovers. A line that switches between afternoon reports and pre-dawn starts can carry a similar number of hours on paper and give that pilot a very different week. A consistent night line can still be tiring. Its predictability gives the crew a better chance to plan rest.",
           "FedEx’s pilots’ union said in July 2025 that fatigue calls had increased after daytime flying declined and the airline changed how it built trips. In an earlier update, the union also flagged last-minute revisions, duty extensions, and hotel problems. More calls can reflect a tougher schedule, greater willingness to speak up, or both. Compare calls per 1,000 scheduled pilot duty periods, then look at which trips draw repeat reports and how much the actual duty differed from the plan. That gives crew planners a place to start, whether it means protecting a layover, reducing changes in report time, or adding more consistent lines.",
           "FedEx pilots also have around-the-clock access to trained volunteers through their union’s Pilot Assistance Team Hotline. A peer can help someone talk through a rough stretch. A pilot who’s too fatigued to fly needs a clear way to declare that and get relief. The fatigue reports that follow can show the airline where the same problem keeps coming up."
@@ -47,7 +47,7 @@
         ]
       },
       {
-        "heading": "What would you brief differently?",
+        "heading": "Before the next report time",
         "paragraphs": [
           "Imagine a first officer telling you after a rough stretch of trips, “I don’t think I should fly tonight.” Before the next report time, would you both know how to handle the duty, who to call after hours, and what happens to the information they share?"
         ]
@@ -133,7 +133,8 @@
         "label": "Review of the evidence on aviation peer-support outcomes",
         "url": "https://doi.org/10.1027/2192-0923/a000305"
       }
-    ]
+    ],
+    "browser_title": "Korean Air pilot peer support and fatigue in cargo flying"
   },
   {
     "slug": "hyderabad-increases-domestic-cargo-capacity-by-150-percent-137aaa19",
@@ -233,9 +234,9 @@
     "published_at": "2026-12-10",
     "source": "EagletoCargo",
     "url": "https://eagletocargo.com/stories/fairbanks-diversion.html",
-    "summary": "A Tokyo-bound 777 landed in Fairbanks after an engine problem. For a freight crew, the same map raises a question worth answering before anything goes wrong. How long can we keep two good landing options open?",
+    "summary": "United’s Tokyo-bound 777 diverted to Fairbanks after an engine problem. For a freight crew waiting on a runway to reopen, how long can you keep two landing options within reach?",
     "body": [
-      "United Flight 875 left San Francisco for Tokyo Haneda on December 8 and landed safely in Fairbanks that afternoon. United said a mechanical issue affected an engine. Public tracking and contemporaneous reporting put Anchorage and King Salmon in the picture before the aircraft continued to Fairbanks. The track shows where the 777 went. Why the crew and dispatch settled on Fairbanks remains an open question.",
+      "United Flight 875 left San Francisco for Tokyo Haneda on December 8 and landed safely in Fairbanks that afternoon. United said an engine had a mechanical issue. Tracking and news reports also drew attention to Anchorage and King Salmon. The flight path alone can’t tell us how the crew and dispatch weighed those airports.",
       "Look at the FAA charts in effect that day. King Salmon’s Runway 12 offered 8,500 feet for landing. Fairbanks’ Runway 2L offered 11,050 feet, and Anchorage’s Runway 7R offered 12,400 feet. Each figure is for a specific runway direction. Which one could take a particular airplane at that moment also depends on wind, runway condition, approach availability, landing weight and the nature of the problem."
     ],
     "sections": [
@@ -339,7 +340,9 @@
         "label": "FAA minimum fuel and emergency guidance, AIM 5-5-15",
         "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
       }
-    ]
+    ],
+    "browser_title": "The Fairbanks 777 diversion and the decision to leave a hold",
+    "updated_at": "2026-12-11"
   },
   {
     "slug": "ex-united-cargo-head-jan-krems-joins-clearjet-board-of-directors-14df8477",
@@ -486,7 +489,8 @@
         "label": "FAA guidance on go-around calls",
         "url": "https://www.faa.gov/sites/faa.gov/files/other_visit/aviation_industry/airline_operators/airline_safety/SAFO10005.pdf"
       }
-    ]
+    ],
+    "browser_title": "Miami cargo runway overruns and the go-around decision"
   },
   {
     "slug": "marco-willa-appointed-as-lufthansa-cargo-vp-asia-pacific-e37b4fb6",
@@ -664,7 +668,7 @@
     "lead_through": "2026-12-08",
     "source": "EagletoCargo",
     "url": "https://eagletocargo.com/stories/full-freighter.html",
-    "summary": "UPS cut its Amazon volume by more than half. Temperature-sensitive medicines and the chips that power AI data centers help explain what the carrier wants to carry next.",
+    "summary": "UPS cut its Amazon package volume by more than half from 2024 levels. Look at what still earns a place on the airplane, from lab specimens headed for Louisville to chips a data center needs to open.",
     "body": [
       "A low-priced pallet can help pay for a flight if it fits in space that would otherwise go empty. Accept enough of those pallets to need an extra departure, and you’re paying for another crew, more fuel, and another round of ground handling. Even on the flight you already planned, filling the last pallet position can mean turning away a shipment that pays more.",
       "On December 2, UPS CEO Carol Tomé told Reuters that the carrier was handling about 70% more packages than it would in a normal week, following Black Friday and Cyber Monday. She also pointed to strong growth in shipments of GLP-1 drugs and deliveries tied to AI data center construction."
@@ -687,7 +691,7 @@
       {
         "heading": "What data center freight looks like",
         "paragraphs": [
-          "A data center is a facility full of servers that run things like cloud services and AI. A build can need crates of advanced chips, servers that mount in racks, and network switches that let those servers exchange data. It also needs heavy equipment such as transformers to supply power and chillers to remove heat.",
+          "A data center is a building full of computers. For a freight carrier, one construction project can mean crates of chips, racks of servers and the switches that connect them. The same building also needs transformers to supply power and chillers to carry off the heat.",
           "Tomé told Reuters in October that UPS flies critical components such as advanced microprocessors, arranges ocean freight for equipment, and handles warehousing and delivery to construction sites. Think of a crate of chips that needs to reach an installation crew this week. The same project can have much heavier power and cooling equipment that can be scheduled for delivery by ship and truck. After the facility opens, an urgent replacement part can be another reason to pay for speed."
         ]
       },
@@ -702,7 +706,7 @@
         "heading": "Amazon has room to sell, too",
         "paragraphs": [
           "Amazon is taking on more of its own deliveries and selling shipping to other businesses. ShipMatrix estimated that Amazon’s U.S. parcel volume grew 9.7% in the first half of 2026 as Amazon relied less on UPS and expanded rural delivery. In May, Amazon opened its broader logistics network to other businesses, offering parcel delivery and freight, including by air.",
-          "A full airplane at pushback tells you the space sold. To know whether it was a good night, you need to know what the freight paid, which connections it had to make, and whether any of it forced you to find another airplane."
+          "A load sheet can tell the crew that every pallet position is taken. The question for the airline is what those pallets paid, which connections they have to make, and whether moving one more load means paying for another airplane."
         ]
       }
     ],
@@ -778,7 +782,9 @@
         "label": "Amazon’s logistics announcement",
         "url": "https://www.aboutamazon.com/news/retail/amazon-supply-chain-services-for-business"
       }
-    ]
+    ],
+    "browser_title": "Why UPS and FedEx are turning down some freight",
+    "updated_at": "2026-12-11"
   },
   {
     "slug": "china-southern-prepares-for-converted-777-freighters-in-long-haul-carg-ce654f0b",
@@ -956,9 +962,9 @@
     "published_at": "2026-12-07",
     "source": "EagletoCargo",
     "url": "https://eagletocargo.com/stories/holiday-peak.html",
-    "summary": "On the domestic side, peak can mean more nights flying around the sort. On long-haul trips, it can mean spending Christmas several time zones from home.",
+    "summary": "Peak season looks different from either side of the ocean. A domestic crew may spend the night on airport standby. A long-haul crew can have Christmas Day off and still spend it in a hotel.",
     "body": [
-      "A pilot can help get Christmas presents to a city overnight and spend the next morning asleep in a hotel there. Another crew might leave on an overseas trip days before Christmas and get home after it. By the time those packages reach a doorstep, the people who flew them may already have moved their own holiday plans.",
+      "By the time a driver leaves a Christmas present on the doorstep, the pilot who brought it into town may be asleep in a hotel a few miles away. That pilot’s family may have opened presents early, on the last morning everyone was home.",
       "Summer is a busy season for many U.S. passenger airlines. At parcel carriers, the year-end rush builds toward a shipping deadline. To get a gift to the door by Christmas, the airline works backward from the delivery route to the local sort, the overnight flight and the truck that brings the order in from the retailer."
     ],
     "sections": [
@@ -979,7 +985,7 @@
       {
         "heading": "On hot standby",
         "paragraphs": [
-          "Peak can mean more airport hot standby. A pilot reports to the airport with a flight bag and no trip assigned. If an inbound crew is delayed or a late flight gets added, scheduling already has qualified pilots at the airport. A standby shift can end without a takeoff. On a night when a delay could cost an entire load its connection, having a crew on hand gives the airline a chance to keep that freight moving."
+          "Peak can mean more airport hot standby. A pilot reports with a flight bag and no trip assigned. Some nights the phone stays quiet until the shift ends. On a busy night, an inbound crew delay or a late load can put that pilot to work. Scheduling has qualified crew at the airport with a chance to get the flight out before the freight misses its next connection."
         ]
       },
       {
@@ -992,7 +998,7 @@
       {
         "heading": "January sends the freight back",
         "paragraphs": [
-          "As the Christmas shipping rush eases, the work changes direction. In its 2025 survey with Happy Returns, the National Retail Federation estimated that 17% of holiday sales would be returned. Most returns occur in January, according to the federation. Some retailers ship individual returns, while programs like Happy Returns collect them at drop-off points and send them on in bulk. Some of that freight can move by truck."
+          "January is when most holiday returns come back, according to the National Retail Federation. In its 2025 survey with Happy Returns, retailers expected shoppers to return 17% of holiday sales. The trip back can look quite different from the trip out. A gift that flew overnight to reach someone by Christmas may go back by truck in a bulk load collected from return counters."
         ]
       }
     ],
@@ -1052,7 +1058,9 @@
         "label": "How UPS’s Happy Returns consolidates freight",
         "url": "https://happyreturns.com/box-free-return-bar-network"
       }
-    ]
+    ],
+    "browser_title": "What holiday peak season looks like for cargo pilots",
+    "updated_at": "2026-12-11"
   },
   {
     "slug": "hi-tech-still-soaking-up-airfreight-capacity-ahead-of-supply-demand-im-f97ad6c9",

@@ -73,11 +73,11 @@ REGIONS = (
 )
 
 
-def _carrier_row(carrier, latest, story_url):
+def _carrier_row(carrier, latest, reading_url):
     name = carrier.name or carrier.key
     links = []
     if latest:
-        links.append(f'<a href="{e(story_url(latest))}" aria-label="Latest dispatch for {e(name)}: '
+        links.append(f'<a href="{e(reading_url(latest))}" aria-label="Latest dispatch for {e(name)}: '
                      f'{e(latest["title"])}">Latest dispatch</a>')
     if carrier.hiring:
         links.append(f'<a href="hiring.html#{e(carrier.hiring)}" '
@@ -87,8 +87,8 @@ def _carrier_row(carrier, latest, story_url):
             f'<p class="directory-detail">{e(carrier.detail)}</p>{shortcuts}</li>')
 
 
-def directory_page(news, story_url):
-    """Return the directory body, with local links to each carrier’s newest story."""
+def directory_page(news, reading_url):
+    """Link each carrier's newest dispatch to its article or original publisher."""
     latest = {}
     for row in sorted(news, key=lambda item: item["date"], reverse=True):
         latest.setdefault(row["carrier"], row)
@@ -97,7 +97,7 @@ def directory_page(news, story_url):
     groups = []
     for region_id, region_name, carriers in REGIONS:
         jumps.append(f'<a href="#{region_id}">{e(region_name)}</a>')
-        rows = "".join(_carrier_row(carrier, latest.get(carrier.key), story_url) for carrier in carriers)
+        rows = "".join(_carrier_row(carrier, latest.get(carrier.key), reading_url) for carrier in carriers)
         groups.append(f'<section class="directory-group" id="{region_id}" aria-labelledby="{region_id}-title">'
                       f'<h2 id="{region_id}-title">{e(region_name)}</h2><ul class="directory-list">{rows}</ul></section>')
 

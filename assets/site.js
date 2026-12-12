@@ -1,9 +1,16 @@
 const menu = document.querySelector(".mobilemenu");
 if (menu) {
+  const sections = document.getElementById(menu.getAttribute("aria-controls"));
   menu.addEventListener("click", () => {
-    const open = document.querySelector(".navlinks").classList.toggle("opened");
+    const open = sections.classList.toggle("opened");
     menu.setAttribute("aria-expanded", String(open));
     menu.textContent = open ? "Close menu" : "Sections";
+  });
+  menu.closest("nav").addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && sections.classList.contains("opened")) {
+      menu.click();
+      menu.focus();
+    }
   });
 }
 const wire = document.querySelector("#latest-dispatches");
@@ -22,3 +29,4 @@ if (wire) {
     });
   }
 }
+document.documentElement.classList.add("js");

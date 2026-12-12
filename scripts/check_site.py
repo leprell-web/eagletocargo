@@ -437,7 +437,10 @@ class SiteCheck:
             unseen = self.page_links[destination] - reachable
             reachable.update(unseen)
             pending.extend(unseen)
-        for file in sorted(self.pages.keys() - reachable - SHORT_LINKS.keys()):
+        # Headline-only permalinks survive for shared links and RSS subscribers.
+        # The on-site listings now point those readers straight to the publisher.
+        source_only = {file for file, has_copy in stories.items() if not has_copy}
+        for file in sorted(self.pages.keys() - reachable - SHORT_LINKS.keys() - source_only):
             self.error(file, "page cannot be reached through internal links from the front page")
 
 
