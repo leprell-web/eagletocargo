@@ -1,6 +1,7 @@
 """Build the EagletoCargo publication as a portable static site."""
 from collections import defaultdict
 from datetime import date, datetime
+from hashlib import sha256
 from html import escape as e
 import json
 import os
@@ -21,6 +22,8 @@ from short_links import write_short_links
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dist"
+SHELL_ASSETS = {name: f"assets/{name}?v={sha256((ROOT / 'assets' / name).read_bytes()).hexdigest()[:12]}"
+               for name in ("site.css", "site.js")}
 BASE = os.environ.get("SITE_URL", "").rstrip("/")
 CONTACT_EMAIL = "admin@eagletocargo.com"
 NOW = datetime.now(ZoneInfo("America/Kentucky/Louisville"))
@@ -126,7 +129,7 @@ def page(file, title, body, active=None, *, desc, photo=None, preview_image=None
     html = f'''<!doctype html>
 <html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(heading)}</title>{metadata}
-<link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="{pre}assets/site.css">{careers_css}{section_css}{analytics_head}<script src="{pre}assets/site.js" defer></script></head>
+<link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="{pre}{SHELL_ASSETS['site.css']}">{careers_css}{section_css}{analytics_head}<script src="{pre}{SHELL_ASSETS['site.js']}" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap mastrow"><a class="wordmark" href="{home_link}" aria-label="EagletoCargo front page"><span class="wing" aria-hidden="true"><i></i><i></i><i></i></span><span class="logotype">Eagle<em>to</em>Cargo</span></a>
 <div class="mastdate"><time datetime="{NOW.date().isoformat()}">{NOW:%A, %B} {NOW.day}, {NOW.year}</time><span>Air freight news &amp; pilot careers</span></div></div></header>
 <nav class="navshell" aria-label="Sections"><div class="wrap navrow"><button class="mobilemenu" type="button" aria-controls="section-links" aria-expanded="false">Sections</button><div class="mobile-quick"><a href="{pre}originals.html">Originals</a><a href="{pre}hiring.html">Pilot hiring</a></div><ul id="section-links" class="navlinks">{"".join(links)}</ul><a class="follow" href="https://x.com/EagletoCargo"><b aria-hidden="true">𝕏</b> @EagletoCargo</a></div></nav>
