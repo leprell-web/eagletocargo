@@ -250,8 +250,16 @@ def originals_page(features):
         cards = []
         for row in rows:
             art = row.get("illustration")
-            image = (f'<img src="assets/{e(art["file"])}" alt="" width="{int(art["width"])}" '
-                     f'height="{int(art["height"])}" loading="lazy">' if art else "")
+            image = ""
+            if art:
+                asset = Path(art["file"])
+                width, height = int(art["width"]), int(art["height"])
+                thumbnail = asset.with_name(f"{asset.stem}-480.jpg")
+                if (ROOT / "assets" / thumbnail).is_file():
+                    asset = thumbnail
+                    width, height = 480, round(480 * height / width)
+                image = (f'<img src="assets/{e(asset.as_posix())}" alt="" width="{width}" '
+                         f'height="{height}" loading="lazy">')
             cards.append(f'<article class="original-card"><a href="{e(url_for(row))}">{image}'
                          f'<h3>{e(row["title"])}</h3></a><p>{e(row["summary"])}</p>{story_date(row)}</article>')
         sections.append(f'<section id="{anchor}" class="original-series"><h2>{label}</h2>'
