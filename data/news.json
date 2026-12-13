@@ -1,53 +1,5 @@
 [
   {
-    "slug": "navi-mumbai-freighter-restart",
-    "title": "A runway is open. Is the cargo operation ready?",
-    "desk": "world",
-    "carrier": "Lufthansa Cargo",
-    "topic": "Airports",
-    "date": "2026-12-11",
-    "published_at": "2026-12-12T20:29:15-05:00",
-    "source": "EagletoCargo",
-    "url": "https://eagletocargo.com/stories/navi-mumbai-freighter-restart.html",
-    "summary": "Lufthansa Cargo is bringing freighters back to Navi Mumbai in stages. The restart shows why a landing slot tells you only part of what a cargo station can handle.",
-    "body": [
-      "Lufthansa Cargo moved its Mumbai freighter operation to Navi Mumbai International Airport (NMI) in October while the older airport was being upgraded. After a pause tied to ground-handling problems, the carrier told The Indian Express it would resume service gradually in December. Cargo Facts reported on December 11 that the restart was underway. That does not establish that all carriers have returned or that shipments are moving at normal speeds.",
-      "Air Cargo Week reported that shippers and customs brokers had encountered shortages of trained staff, handling equipment and warehouse capacity. A freighter can land on schedule while its pallets are still waiting to reach the warehouse. Until the freight is located, processed and released, the truck on the other side of the airport has nothing to pick up."
-    ],
-    "sections": [
-      {
-        "heading": "Where a cargo turn can come apart",
-        "paragraphs": [
-          "The airport publishes its cargo facilities, including temperature-controlled storage. A facilities list tells you what the terminal was built to do; a schedule tells you when the airplane is due. Neither tells you whether a loader and crew are available at that hour, whether the terminal can take the load, or when the freight will clear customs.",
-          "For crews and dispatchers, the useful question is what happens after parking. Who is handling this flight, and what happens if the unload slips past the planned turn? For a shipper, two other clues matter: how long the freight spends in the terminal and whether it makes the truck connection. Those are better signs of recovery than the first flight back."
-        ]
-      }
-    ],
-    "sources": [
-      {
-        "label": "Lufthansa Cargo’s October network announcement",
-        "url": "https://www.mynewsdesk.com/lufthansa-cargo-ag/pressreleases/lufthansa-cargo-releases-2026-strich-2027-winter-flight-schedule-and-enhances-connectivity-in-mumbai-3471968"
-      },
-      {
-        "label": "Lufthansa’s restart statement, reported by The Indian Express",
-        "url": "https://indianexpress.com/article/cities/mumbai/emirates-lufthansa-suspend-navi-mumbai-airport-cargo-flights-delays-infra-10986633/"
-      },
-      {
-        "label": "December 11 restart coverage from Cargo Facts",
-        "url": "https://cargofacts.com/allposts/airports/lufthansa-cargo-gradually-resumes-service-at-nmi-following-disruptions/"
-      },
-      {
-        "label": "December 11 ground-handling reporting from Air Cargo Week",
-        "url": "https://aircargoweek.com/whats-happening-at-navi-mumbai-airport/"
-      },
-      {
-        "label": "Navi Mumbai International Airport’s cargo facilities",
-        "url": "https://navimumbai.adaniairports.com/en/business/cargo"
-      }
-    ],
-    "browser_title": "Navi Mumbai’s phased freighter restart | EagletoCargo"
-  },
-  {
     "slug": "who-received-the-air-cargo-claim-notice-37487887",
     "title": "Who received the air cargo claim notice?",
     "desk": "industry",
@@ -194,6 +146,54 @@
       }
     ],
     "browser_title": "Korean Air pilot peer support and fatigue in cargo flying"
+  },
+  {
+    "slug": "navi-mumbai-freighter-restart",
+    "title": "A runway is open. Is the cargo operation ready?",
+    "desk": "world",
+    "carrier": "Lufthansa Cargo",
+    "topic": "Airports",
+    "date": "2026-12-11",
+    "published_at": "2026-12-12T20:29:15-05:00",
+    "source": "EagletoCargo",
+    "url": "https://eagletocargo.com/stories/navi-mumbai-freighter-restart.html",
+    "summary": "Lufthansa Cargo is bringing freighters back to Navi Mumbai in stages. The restart shows why a landing slot tells you only part of what a cargo station can handle.",
+    "body": [
+      "Lufthansa Cargo moved its Mumbai freighter operation to Navi Mumbai International Airport (NMI) in October while the older airport was being upgraded. After a pause tied to ground-handling problems, the carrier told The Indian Express it would resume service gradually in December. Cargo Facts reported on December 11 that the restart was underway. That does not establish that all carriers have returned or that shipments are moving at normal speeds.",
+      "Air Cargo Week reported that shippers and customs brokers had encountered shortages of trained staff, handling equipment and warehouse capacity. A freighter can land on schedule while its pallets are still waiting to reach the warehouse. Until the freight is located, processed and released, the truck on the other side of the airport has nothing to pick up."
+    ],
+    "sections": [
+      {
+        "heading": "Where a cargo turn can come apart",
+        "paragraphs": [
+          "The airport publishes its cargo facilities, including temperature-controlled storage. A facilities list tells you what the terminal was built to do; a schedule tells you when the airplane is due. Neither tells you whether a loader and crew are available at that hour, whether the terminal can take the load, or when the freight will clear customs.",
+          "For crews and dispatchers, the useful question is what happens after parking. Who is handling this flight, and what happens if the unload slips past the planned turn? For a shipper, two other clues matter: how long the freight spends in the terminal and whether it makes the truck connection. Those are better signs of recovery than the first flight back."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Lufthansa Cargo’s October network announcement",
+        "url": "https://www.mynewsdesk.com/lufthansa-cargo-ag/pressreleases/lufthansa-cargo-releases-2026-strich-2027-winter-flight-schedule-and-enhances-connectivity-in-mumbai-3471968"
+      },
+      {
+        "label": "Lufthansa’s restart statement, reported by The Indian Express",
+        "url": "https://indianexpress.com/article/cities/mumbai/emirates-lufthansa-suspend-navi-mumbai-airport-cargo-flights-delays-infra-10986633/"
+      },
+      {
+        "label": "December 11 restart coverage from Cargo Facts",
+        "url": "https://cargofacts.com/allposts/airports/lufthansa-cargo-gradually-resumes-service-at-nmi-following-disruptions/"
+      },
+      {
+        "label": "December 11 ground-handling reporting from Air Cargo Week",
+        "url": "https://aircargoweek.com/whats-happening-at-navi-mumbai-airport/"
+      },
+      {
+        "label": "Navi Mumbai International Airport’s cargo facilities",
+        "url": "https://navimumbai.adaniairports.com/en/business/cargo"
+      }
+    ],
+    "browser_title": "Navi Mumbai’s phased freighter restart | EagletoCargo"
   },
   {
     "slug": "hyderabad-increases-domestic-cargo-capacity-by-150-percent-137aaa19",
