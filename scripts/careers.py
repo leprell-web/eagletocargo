@@ -16,8 +16,8 @@ CORRECTION_AIRLINE_FIELD = "entry.35902474"
 MAX_STATUS_AGE = 7
 LOUISVILLE = ZoneInfo("America/Kentucky/Louisville")
 ROLE_CHECKS = {
+    "fedex": ("fedex-pilot-careers",),
     "atlas": ("atlas-first-officer", "atlas-talent-community"),
-    "kalitta": ("kalitta-first-officer", "kalitta-adp-first-officer"),
     "cathay": ("cathay-flight-crew",),
     "cma-cgm": ("cma-a330f",),
     "cargolux": ("cargolux-first-officer",),
@@ -114,19 +114,39 @@ def _apply_source_status(carrier, report, checks, today):
     if last_good_dates and all(last_good_dates):
         carrier["checked"] = max(reviewed, min(last_good_dates)).isoformat()
 
+    # Kalitta lists the same role through independent application providers.
+    # One verified requisition establishes availability even if the other portal is unreadable.
+    alternate_verified = False
+    if carrier["id"] == "kalitta":
+        verified = [
+            _observed_date(entry.get("last_good_at"), today) or report_date
+            for entry in sources.values() if entry.get("status") == "ok"
+        ]
+        verification_date = max((day for day in verified if day), default=None)
+        if verification_date:
+            alternate_verified = True
+            carrier.update(checked=max(reviewed, verification_date).isoformat(), status="open",
+                           label="First Officer hiring", access="Apply directly")
+
     changes = [
         _observed_date(entry.get("change_detected_at"), today) or report_date
         for entry in sources.values()
         if entry.get("status") == "changed" or entry.get("change_detected_at")
     ]
     verified_closure = application_check and carrier["status"] == "closed"
-    if changes and not verified_closure:
+    if changes and not (verified_closure or alternate_verified):
         flagged_date = max((day for day in changes if day), default=None)
         note = f"Source change flagged {_source_date(flagged_date)}." if flagged_date else "Source change flagged."
         carrier.update(status="unknown", label="Source needs review", status_note=note)
-    elif any(entry.get("status", "failed") == "failed" for entry in sources.values()):
-        note = f"Automated recheck unavailable {_source_date(report_date)}." if report_date else "Automated recheck unavailable."
-        carrier["status_note"] = " ".join(filter(None, (carrier.get("status_note"), note)))
+    else:
+        failed_sources = [
+            check["name"] for check in checks
+            if check["carrier"] == carrier["id"] and sources[check["id"]].get("status") == "failed"
+        ]
+        if failed_sources:
+            when = f" on {_source_date(report_date)}" if report_date else ""
+            note = f"Could not recheck {', '.join(failed_sources)}{when}."
+            carrier["status_note"] = " ".join(filter(None, (carrier.get("status_note"), note)))
 
 
 def _apply_application_check(carrier, result, reviewed, today):
@@ -216,7 +236,7 @@ def _carrier_detail(carrier):
           <p>{escape(carrier['requirements'])}</p>
           <h4>How to apply</h4>
           <p>{escape(carrier['apply'])}</p>
-          <ul class="careers-source-links" aria-label="Official sources">{sources}</ul>
+          <ul class="careers-source-links" aria-label="Hiring sources">{sources}</ul>
           <p class="careers-note"><a href="{escape(correction_url)}">Report a hiring correction for {escape(carrier['name'])}</a></p>
         </div>
       </article>"""

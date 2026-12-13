@@ -4,8 +4,10 @@
 }
 
 .analytics-consent {
-  position: fixed;
-  inset-inline: max(0.75rem, calc((100% - 44rem) / 2));
+  /* Keep the footer reachable while a first-time reader is deciding. */
+  position: sticky;
+  width: min(44rem, calc(100% - 1.5rem));
+  margin: 0 auto calc(0.75rem + env(safe-area-inset-bottom, 0px));
   bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
   z-index: 35;
   display: flex;
@@ -25,6 +27,11 @@
 .analytics-consent h2 {
   margin: 0 0 0.22rem;
   font-size: 1.45rem;
+}
+
+/* Leave keyboard-focused content unobscured as readers tab down the page. */
+body:has(:focus-visible) .analytics-consent:not(:focus-within) {
+  position: static;
 }
 
 .analytics-consent h2:focus {

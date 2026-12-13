@@ -10,6 +10,8 @@ from urllib.parse import quote, unquote, urlsplit, urlunsplit
 import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape as escape_xml
 
+from edition import listing_day
+
 
 RSS_FILE = "feed.xml"
 SITEMAP_FILE = "sitemap.xml"
@@ -67,7 +69,7 @@ def dispatch_guid(site_url, page_path):
     return canonical_url(RSS_GUID_BASES.get(base, base), page_path)
 
 
-def _xml_documents(root_tag, entry_tag, locations, count_limit):
+def _xml_documents(root_tag, entry_tag, locations, count_limit, modified=None):
     header = XML_HEADER + f'<{root_tag} xmlns="{SITEMAP_NS}">\n'.encode()
     footer = f"</{root_tag}>\n".encode()
     fixed_size = len(header) + len(footer)
@@ -76,7 +78,9 @@ def _xml_documents(root_tag, entry_tag, locations, count_limit):
     for location in locations:
         if len(location) >= 2048:
             raise ValueError("A sitemap location exceeds the 2,048-character protocol limit")
-        entry = f"  <{entry_tag}><loc>{escape_xml(location)}</loc></{entry_tag}>\n".encode("utf-8")
+        stamp = modified.get(location) if modified else None
+        lastmod = f"<lastmod>{stamp}</lastmod>" if stamp else ""
+        entry = f"  <{entry_tag}><loc>{escape_xml(location)}</loc>{lastmod}</{entry_tag}>\n".encode("utf-8")
         if fixed_size + len(entry) > SITEMAP_BYTE_LIMIT:
             raise ValueError("A sitemap location cannot fit in a single sitemap document")
         if count == count_limit or len(contents) + len(entry) + len(footer) > SITEMAP_BYTE_LIMIT:
@@ -88,13 +92,16 @@ def _xml_documents(root_tag, entry_tag, locations, count_limit):
     yield contents + footer
 
 
-def _write_sitemap(output, base, pages):
+def _write_sitemap(output, base, pages, article_dates):
     locations = dict.fromkeys(canonical_url(base, path) for path in pages)
     if not locations:
         (output / SITEMAP_FILE).unlink(missing_ok=True)
         _remove_stale_shards(output)
         return False
-    documents = _xml_documents("urlset", "url", locations, SITEMAP_URL_LIMIT)
+    # Date precision is sufficient for crawlers. Section pages have no independently tracked change date.
+    modified = {canonical_url(base, path): datetime.fromisoformat(stamp.replace("Z", "+00:00")).date().isoformat()
+                for path, stamp in article_dates.items()}
+    documents = _xml_documents("urlset", "url", locations, SITEMAP_URL_LIMIT, modified)
     first = next(documents)
     second = next(documents, None)
     names = set()
@@ -155,11 +162,12 @@ def _feed_items(base, dispatches, today):
             continue
         try:
             source_date = date.fromisoformat(dispatch.get("date", ""))
+            day = date.fromisoformat(listing_day(dispatch))
         except (TypeError, ValueError):
             continue
-        if source_date <= today:
+        if source_date <= today and day <= today:
             link = canonical_url(base, path)
-            eligible.append((source_date, link, path, title, source, original, dispatch))
+            eligible.append((day, link, path, title, source, original, dispatch))
     seen = set()
     for item in sorted(eligible, key=lambda item: item[0], reverse=True):
         link = item[1]
@@ -183,20 +191,23 @@ def _write_feed(output, base, dispatches, today):
     ET.SubElement(channel, f"{{{ATOM_NS}}}link", {
         "href": canonical_url(base, RSS_FILE), "rel": "self", "type": "application/rss+xml",
     })
-    for source_date, link, path, title, source, original, dispatch in _feed_items(base, dispatches, today):
+    for day, link, path, title, source, original, dispatch in _feed_items(base, dispatches, today):
         item = ET.SubElement(channel, "item")
         ET.SubElement(item, "title").text = title
         ET.SubElement(item, "link").text = link
         ET.SubElement(item, "guid", {"isPermaLink": "true"}).text = dispatch_guid(base, path)
         summary = _xml_text(dispatch.get("summary"))
-        publication_date, pub_date = _publication_dates(dispatch.get("published_at")) if summary else (source_date, None)
+        publication_date, pub_date = _publication_dates(dispatch.get("published_at")) if summary else (day, None)
         if pub_date:
             ET.SubElement(item, "pubDate").text = pub_date
         if publication_date:
             ET.SubElement(item, f"{{{DC_NS}}}date").text = publication_date.isoformat()
-        source_label = _xml_text(dispatch.get("source_date_label")) or "Source dated"
-        attribution = f'<a href="{escape(original, quote=True)}">{escape(source)}</a> · {escape(source_label)} {source_date.isoformat()}'
-        description = f"{escape(summary)}<br>{attribution}" if summary else f"Read the original at {attribution}"
+        if source == "EagletoCargo" and summary:
+            description = escape(summary)
+        else:
+            source_label = _xml_text(dispatch.get("source_date_label")) or "Source dated"
+            attribution = f'<a href="{escape(original, quote=True)}">{escape(source)}</a> · {escape(source_label)} {dispatch["date"]}'
+            description = f"{escape(summary)}<br>{attribution}" if summary else f"Read the original at {attribution}"
         ET.SubElement(item, "description").text = description
     ET.ElementTree(root).write(output / RSS_FILE, encoding="utf-8", xml_declaration=True)
 
@@ -215,7 +226,7 @@ def _update_robots(output, sitemap=None):
             robots.write_text(f"{prefix}{directive}\n", encoding="utf-8")
 
 
-def write_discovery(output, site_url, indexable_files, dispatches, *, today=None):
+def write_discovery(output, site_url, indexable_files, dispatches, *, today=None, article_dates=None):
     """Write discovery files for explicitly indexed paths and dated, attributed dispatches."""
     output = Path(output)
     base = canonical_url(site_url)
@@ -227,7 +238,7 @@ def write_discovery(output, site_url, indexable_files, dispatches, *, today=None
         return
 
     output.mkdir(parents=True, exist_ok=True)
-    has_sitemap = _write_sitemap(output, base, indexable_files)
+    has_sitemap = _write_sitemap(output, base, indexable_files, article_dates or {})
     _write_feed(output, base, dispatches, today or date.today())
     root_sitemap = canonical_url(base, SITEMAP_FILE) if has_sitemap and urlsplit(base).path == "/" else None
     _update_robots(output, root_sitemap)

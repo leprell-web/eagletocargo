@@ -8,14 +8,14 @@ import os
 from pathlib import Path
 import re
 import shutil
-from urllib.parse import quote, urlencode
+from urllib.parse import quote, urlencode, urlsplit
 
 from analytics import analytics_controls, privacy_note
 from careers import guides_page, hiring_page, hiring_teaser
 from carriers import directory_page
 from discovery import RSS_FILE, SITEMAP_FILE, canonical_url, write_discovery
 from markets import markets_page
-from edition import edition_time, published_news
+from edition import edition_time, listing_day, published_news
 from metadata import page_metadata
 from rumor_desk import rumor_article_page, rumor_desk_page, rumor_features, rumor_url
 from short_links import write_short_links
@@ -32,14 +32,16 @@ DESK_TITLES = {"us": "U.S. cargo airline news", "world": "International cargo ai
                "industry": "Air freight industry and technology", "ups": "UPS Watch and UPS Airlines news"}
 NAV = [("index", "Front page"), ("originals", "Originals"), *DESKS.items(), ("hiring", "Pilot hiring"), ("guides", "Career guides"), ("markets", "Markets & posts"), ("rumors", "Rumor Desk")]
 PHOTOS = {
+    "ana": ("An ANA Cargo Boeing 767 at Narita International Airport, June 2026.", "Liam Thompson", "JA605F.jpg", "4.0"),
     "atlas": ("An Atlas Air 747-8F taxis at Huntsville, May 2017.", "formulanone", "Atlas_Air_N854GT_Boeing_747-8F_(34448998950).jpg", "2.0"),
     "ups": ("A UPS 747-8F on approach to Sydney, March 2025.", "Windmemories", "20250307_Boeing_747-8F_of_UPS_(N617UP)_on_final_approach_at_SYD.jpg", "4.0"),
     "fedex": ("A FedEx 777F taxis at Sydney, April 2025.", "Windmemories", "20250402_Boeing_777-F_of_FedEx_Express_(N875FD)_taxiing_at_SYD.jpg", "4.0"),
     "cathay": ("A Cathay Pacific freighter departs Hong Kong, May 2014.", "Windmemories", "A_Cathay_Pacific_Boeing_747F_(B-LJI)_taking_off_from_HKG.jpg", "4.0"),
 }
 HOME_DESC = "Cargo airline news from U.S. and international carriers, with fleet orders, freighter routes, pilot hiring requirements and interview guides."
-NEWS = sorted(published_news(json.loads((ROOT / "data/news.json").read_text()), NOW), key=lambda row: row["date"], reverse=True)
-CARRIER_PHOTOS = {"UPS Airlines": "ups", "Atlas Air": "atlas", "FedEx": "fedex", "Cathay Cargo": "cathay"}
+NEWS = sorted(published_news(json.loads((ROOT / "data/news.json").read_text()), NOW), key=listing_day, reverse=True)
+CARRIER_PHOTOS = {"UPS Airlines": "ups", "Atlas Air": "atlas", "FedEx": "fedex", "Cathay Cargo": "cathay",
+                  "ANA Cargo": "ana"}
 
 
 RECRUITING = re.compile(
@@ -49,16 +51,17 @@ RECRUITING = re.compile(
 
 
 def front_page_lead(rows, today):
-    eligible = [row for row in rows if row["date"] <= today.isoformat()
+    eligible = [row for row in rows if listing_day(row) <= today.isoformat()
                 and row["topic"] not in {"Hiring", "Pilot hiring"}
                 and not RECRUITING.search(row["title"])]
     for row in eligible:
-        if row.get("lead_through", "") >= today.isoformat() and (today - date.fromisoformat(row["date"])).days <= 7:
+        if row.get("lead_through", "") >= today.isoformat() and (today - date.fromisoformat(listing_day(row))).days <= 7:
             return row
-    return next(iter(eligible), None)
+    return max(eligible, key=lambda row: (listing_day(row), row["source"] == "EagletoCargo"),
+               default=None)
 
 
-def front_page_rows(rows):
+def group_coverage(rows):
     # Each group lists reports on one verified event, preferred coverage first.
     available = {row["slug"] for row in rows}
     duplicates = set()
@@ -68,7 +71,7 @@ def front_page_rows(rows):
     return [row for row in rows if row["slug"] not in duplicates]
 
 
-FRONT_NEWS = front_page_rows(NEWS)
+FRONT_NEWS = group_coverage(NEWS)
 LEAD = front_page_lead(FRONT_NEWS, NOW.date())
 
 
@@ -104,7 +107,8 @@ def share_on_x(title, article_url, label="Share on X"):
 
 
 def story_date(row, short=False):
-    return f'<time datetime="{e(row["date"])}">{format_date(row["date"], short)}</time>'
+    day = listing_day(row)
+    return f'<time datetime="{e(day)}">{format_date(day, short)}</time>'
 
 
 def page(file, title, body, active=None, *, desc, photo=None, preview_image=None, page_type="WebPage",
@@ -140,7 +144,7 @@ def page(file, title, body, active=None, *, desc, photo=None, preview_image=None
     return file if indexable else None
 
 
-PHOTO_HEIGHTS = {"atlas": 966, "cathay": 966, "fedex": 966, "ups": 968}
+PHOTO_HEIGHTS = {"ana": 967, "atlas": 966, "cathay": 966, "fedex": 966, "ups": 968}
 PHOTO_SIZES = {
     "lead": "(max-width: 730px) 92vw, (max-width: 1390px) 50vw, 690px",
     "story": "(max-width: 920px) 92vw, 840px",
@@ -222,10 +226,10 @@ def home():
 def desk(key, intro, photo=None):
     is_ups = key == "ups"
     title = "UPS Watch" if is_ups else DESKS[key]
-    rows = [r for r in NEWS if (r["carrier"].startswith("UPS") if is_ups else r["desk"] == key)]
+    rows = group_coverage([r for r in NEWS if (r["carrier"].startswith("UPS") if is_ups else r["desk"] == key)])
     aside = f'<aside>{photo_block(photo)}</aside>' if photo else ""
     if key == "us":
-        industry = [row for row in NEWS if row["desk"] == "industry"]
+        industry = group_coverage([row for row in NEWS if row["desk"] == "industry"])
         latest_tech = next((row for row in industry if row["topic"] == "Technology"), None)
         picks = industry[:3]
         if latest_tech and latest_tech not in picks:
@@ -263,6 +267,9 @@ def originals_page(features):
                     width, height = 480, round(480 * height / width)
                 image = (f'<img src="assets/{e(asset.as_posix())}" alt="" width="{width}" '
                          f'height="{height}" loading="lazy">')
+            elif photo := row.get("photo"):
+                image = (f'<img src="assets/{e(photo)}-480.webp" alt="" width="480" '
+                         f'height="{round(480 * PHOTO_HEIGHTS[photo] / 1450)}" loading="lazy">')
             cards.append(f'<article class="original-card"><a href="{e(url_for(row))}">{image}'
                          f'<h3>{e(row["title"])}</h3></a><p>{e(row["summary"])}</p>{story_date(row)}</article>')
         sections.append(f'<section id="{anchor}" class="original-series"><h2>{label}</h2>'
@@ -446,10 +453,25 @@ def analysis_page(feature):
                 preview_image=preview_image, article=article, trail=trail)
 
 
+def write_not_found():
+    # GitHub Pages serves this file at the missing URL, including nested paths.
+    root = e(urlsplit(BASE).path.rstrip("/") + "/")
+    html = f'''<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow"><title>Page not found | EagletoCargo</title>
+<link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{root}{SHELL_ASSETS['site.css']}"></head>
+<body><header class="mast"><div class="wrap mastrow"><a class="wordmark" href="{root}" aria-label="EagletoCargo front page"><span class="logotype">Eagle<em>to</em>Cargo</span></a></div></header>
+<main class="wrap sitecontent"><div class="sectionpage brief"><h1>Page not found</h1>
+<p>Looking for a story? Browse <a href="{root}originals.html">EagletoCargo originals</a> or check the <a href="{root}">latest cargo news</a>.</p>
+<p>For openings and application links, visit the <a href="{root}hiring.html">pilot hiring tracker</a>.</p></div></main></body></html>'''
+    (OUT / "404.html").write_text(html, encoding="utf-8")
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     shutil.copytree(ROOT / "assets", OUT / "assets", dirs_exist_ok=True)
     (OUT / ".nojekyll").touch()
+    write_not_found()
     home_art = LEAD.get("illustration") if LEAD else None
     home_photo = None
     if LEAD and not home_art:
@@ -483,7 +505,15 @@ def main():
         if path:
             indexable.append(path)
     write_short_links(OUT, NEWS)
-    write_discovery(OUT, BASE, indexable, ((story_url(row), row) for row in NEWS), today=NOW.date())
+    dispatches = [(story_url(row), row) for row in NEWS]
+    for feature in features:
+        path = rumor_url(feature)
+        dispatches.append((path, {**feature, "source": "EagletoCargo", "url": canonical_url(BASE, path),
+                                  "published_at": feature.get("published_at", feature["date"]),
+                                  "updated_at": feature.get("updated")}))
+    changed = {path: row.get("updated_at") or row["published_at"] for path, row in dispatches
+               if row.get("summary") and (row.get("updated_at") or row.get("published_at"))}
+    write_discovery(OUT, BASE, indexable, dispatches, today=NOW.date(), article_dates=changed)
     print(f"Built {len(NEWS)} dispatches, {len(features)} rumor features and 12 section pages in {OUT}")
 
 

@@ -384,7 +384,8 @@ class SiteCheck:
         if channel is None or channel.findtext("link") != self.public_url("index.html"):
             self.error("feed.xml", "expected an RSS channel linked to the canonical front page")
             return
-        expected = {self.public_url(file): dispatch_guid(self.base, file) for file in stories}
+        rss_paths = set(stories) | {file for file in self.pages if file.startswith("rumors/")}
+        expected = {self.public_url(file): dispatch_guid(self.base, file) for file in rss_paths}
         seen = set()
         for item in channel.findall("item"):
             link = item.findtext("link") or ""
@@ -410,6 +411,8 @@ class SiteCheck:
             self.pages[path.relative_to(self.dist).as_posix()] = Document(path.read_text(encoding="utf-8"))
         if "index.html" not in self.pages:
             self.error(self.dist, "missing built front page index.html")
+        if "404.html" not in self.pages:
+            self.error(self.dist, "missing not-found page")
         for file in sorted(stories.keys() - self.pages.keys()):
             self.error(file, "dispatch present in news data is missing from the edition")
         for file in sorted(short_links.keys() - self.pages.keys()):
@@ -419,6 +422,11 @@ class SiteCheck:
                 self.error(file, "dispatch is absent from current news data; check for stale build files")
             if file in short_links:
                 self.check_short_link(file, page, short_links[file])
+            elif file == "404.html":
+                if "noindex" not in page.robot_tokens() or page.refreshes or page.canonicals:
+                    self.error(file, "the not-found page must stay out of search and must not redirect")
+                if any(not value.startswith("/") for _, _, value, _ in page.references):
+                    self.error(file, "not-found page links must work from any depth")
             else:
                 self.check_document(file, page, stories.get(file) is False)
             for reference in page.references:
@@ -427,7 +435,8 @@ class SiteCheck:
             for value in css_urls(file.read_text(encoding="utf-8")):
                 self.check_reference(file.relative_to(self.dist).as_posix(), 1, "CSS URL", value, "css")
         if self.base:
-            indexable = {self.public_url(file) for file in self.pages if file not in short_links and stories.get(file) is not False}
+            indexable = {self.public_url(file) for file in self.pages
+                         if file != "404.html" and file not in short_links and stories.get(file) is not False}
             self.check_discovery(indexable, stories)
         elif any((self.dist / file).is_file() for file in ("sitemap.xml", "feed.xml")):
             self.error(self.dist, "discovery files are present in a build without SITE_URL")
@@ -442,7 +451,7 @@ class SiteCheck:
         # Headline-only permalinks survive for shared links and RSS subscribers.
         # The on-site listings now point those readers straight to the publisher.
         source_only = {file for file, has_copy in stories.items() if not has_copy}
-        for file in sorted(self.pages.keys() - reachable - short_links.keys() - source_only):
+        for file in sorted(self.pages.keys() - reachable - short_links.keys() - source_only - {"404.html"}):
             self.error(file, "page cannot be reached through internal links from the front page")
 
 

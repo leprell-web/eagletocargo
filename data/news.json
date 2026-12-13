@@ -163,13 +163,14 @@
   {
     "slug": "ana-domestic-cargo-suspension",
     "title": "ANA Cargo pauses domestic freight acceptance across Japan",
-    "desk": "industry",
+    "desk": "world",
     "carrier": "ANA Cargo",
     "topic": "Cargo Operations",
     "date": "2026-12-13",
     "published_at": "2026-12-13T07:27:19-05:00",
     "source": "EagletoCargo",
     "url": "https://eagletocargo.com/stories/ana-domestic-cargo-suspension.html",
+    "photo": "ana",
     "summary": "ANA Cargo halted domestic bookings and freight acceptance at all airports after detecting attempted unauthorized access. Some freight the carrier had already accepted missed its scheduled flights.",
     "body": [
       "ANA Cargo suspended domestic cargo bookings and acceptance across Japan after an investigation into a system problem detected attempts at unauthorized access. The carrier said it took the affected domestic cargo systems offline as a precaution to protect customer information. Its December 13 notice did not confirm a data leak or give a restart time.",

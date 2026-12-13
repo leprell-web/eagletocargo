@@ -168,7 +168,10 @@ function createPostTimeline(option, height) {
   const panel = document.createElement('section');
   panel.className = 'market-x-panel';
   const heading = document.createElement('h3');
-  heading.textContent = label;
+  const profile = document.createElement('a');
+  profile.href = option.value;
+  profile.textContent = `${label} on X`;
+  heading.append(profile);
 
   const feed = document.createElement('div');
   const link = document.createElement('a');
@@ -179,7 +182,7 @@ function createPostTimeline(option, height) {
   link.textContent = `Open ${label} on X`;
   feed.append(link);
   panel.append(heading, feed);
-  return { panel, feed, link, label };
+  return { panel, feed, label };
 }
 
 function loadTimelines(widgets, group, timelines) {
@@ -187,17 +190,24 @@ function loadTimelines(widgets, group, timelines) {
     const observer = new MutationObserver(checkFrames);
     const timer = window.setTimeout(finish, 9000);
 
+    function visibleFrame({ feed }) {
+      const frame = feed.querySelector('iframe');
+      // X can leave a collapsed iframe after throttling a public timeline.
+      return frame?.clientWidth && frame.clientHeight && getComputedStyle(frame).visibility === 'visible'
+        ? frame : null;
+    }
+
     function checkFrames() {
-      if (timelines.every(({ feed }) => feed.querySelector('iframe'))) finish();
+      if (timelines.every(visibleFrame)) finish();
     }
 
     function finish() {
       observer.disconnect();
       window.clearTimeout(timer);
-      resolve(timelines.map(({ feed }) => feed.querySelector('iframe')));
+      resolve(timelines.map(visibleFrame));
     }
 
-    observer.observe(group, { childList: true, subtree: true });
+    observer.observe(group, { childList: true, subtree: true, attributes: true });
     try {
       widgets.load(group);
       checkFrames();
@@ -234,17 +244,16 @@ postsForm.addEventListener('submit', async (event) => {
   }
   if (!postsSlot.contains(group)) return;
 
-  timelines.forEach(({ feed, link, label }, index) => {
+  timelines.forEach(({ feed, label }, index) => {
     const iframe = frames[index];
     if (iframe) {
       iframe.title = `${label} posts on X`;
     } else {
-      link.removeAttribute('class');
-      feed.replaceChildren(link);
+      feed.replaceChildren();
     }
   });
   const loadedCount = frames.filter(Boolean).length;
   const allLoaded = loadedCount === timelines.length;
   postsStatus.hidden = allLoaded;
-  postsStatus.textContent = allLoaded ? '' : 'Use the account links to open any unavailable timelines on X.';
+  postsStatus.textContent = allLoaded ? '' : 'X could not display every timeline here. Open the selected feeds using the links above.';
 });

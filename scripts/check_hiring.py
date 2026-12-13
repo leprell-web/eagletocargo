@@ -108,7 +108,7 @@ def fetch_rendered_text(source):
                 expect(listing).not_to_contain_text(placeholder, timeout=12_000)
             if detail_control := options.get("detail_control"):
                 try:
-                    content.locator(detail_control).first.wait_for(state="attached", timeout=15_000)
+                    content.locator(detail_control).first.wait_for(state="visible", timeout=15_000)
                 except Error:
                     visible = listing.inner_text()
                     if any(normalize(phrase) in normalize(visible) for phrase in source.get("forbidden", ())):
