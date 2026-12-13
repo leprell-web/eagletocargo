@@ -1,5 +1,40 @@
 [
   {
+    "slug": "ana-domestic-cargo-suspension",
+    "title": "ANA Cargo pauses domestic freight acceptance across Japan",
+    "desk": "industry",
+    "carrier": "ANA Cargo",
+    "topic": "Cargo Operations",
+    "date": "2026-12-13",
+    "published_at": "2026-12-13T07:27:19-05:00",
+    "source": "EagletoCargo",
+    "url": "https://eagletocargo.com/stories/ana-domestic-cargo-suspension.html",
+    "summary": "ANA Cargo halted domestic bookings and freight acceptance at all airports after detecting attempted unauthorized access. Some freight the carrier had already accepted missed its scheduled flights.",
+    "body": [
+      "ANA Cargo suspended domestic cargo bookings and acceptance across Japan after an investigation into a system problem detected attempts at unauthorized access. The carrier said it took the affected domestic cargo systems offline as a precaution to protect customer information. Its December 13 notice did not confirm a data leak or give a restart time.",
+      "The disruption went beyond new bookings. ANA Cargo said some shipments it had already accepted could not be loaded onto their scheduled flights and remained at airports. The notice covers domestic cargo handling; it did not announce a halt to international cargo or to flight operations."
+    ],
+    "sections": [
+      {
+        "heading": "What to watch when bookings reopen",
+        "paragraphs": [
+          "Reopening the booking system and clearing freight already sitting at airports are two different milestones. The next useful update is whether ANA gives those shipments priority and confirms which flights they will actually move on."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "ANA Cargo domestic service notice (Japanese)",
+        "url": "https://www.anacargo.jp/ja/news/ana_fly_cargo_227235.html"
+      },
+      {
+        "label": "ANA advisory on related member services",
+        "url": "https://cad.www.ana.co.jp/en/jp/special-notice/001663.html?p1=top&p2=en&p3=global"
+      }
+    ],
+    "browser_title": "ANA Cargo pauses domestic freight acceptance across Japan"
+  },
+  {
     "slug": "who-received-the-air-cargo-claim-notice-37487887",
     "title": "Who received the air cargo claim notice?",
     "desk": "industry",
