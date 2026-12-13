@@ -1,7 +1,8 @@
 """Generate short links for specific posts shared off-site."""
 
 from html import escape
-from urllib.parse import urlencode
+import re
+from urllib.parse import quote, urlencode
 
 
 SHORT_LINKS = {
@@ -26,8 +27,25 @@ SHORT_LINKS = {
 }
 
 
-def write_short_links(out):
-    for path, target in SHORT_LINKS.items():
+def short_links_for(news):
+    links = SHORT_LINKS.copy()
+    for story in news:
+        alias = story.get("x_short_link")
+        if alias is None:
+            continue
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", alias):
+            raise ValueError(f"Invalid X short link: {alias}")
+        path = f"{alias}/index.html"
+        if path in links:
+            raise ValueError(f"Duplicate short link: {alias}")
+        tracking = urlencode({"utm_source": "x", "utm_medium": "social",
+                              "utm_campaign": "eagletocargo", "utm_content": story["slug"]})
+        links[path] = f"../stories/{quote(story['slug'], safe='')}.html?{tracking}"
+    return links
+
+
+def write_short_links(out, news):
+    for path, target in short_links_for(news).items():
         href = escape(target, quote=True)
         file = out / path
         file.parent.mkdir(parents=True, exist_ok=True)

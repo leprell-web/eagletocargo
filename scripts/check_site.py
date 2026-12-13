@@ -13,7 +13,8 @@ import xml.etree.ElementTree as ET
 
 from analytics import STREAMS, loader_path
 from discovery import dispatch_guid
-from short_links import SHORT_LINKS
+from edition import edition_time, published_news
+from short_links import short_links_for
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -400,7 +401,8 @@ class SiteCheck:
 
     def run(self, news_file):
         with news_file.open(encoding="utf-8") as file:
-            news = json.load(file)
+            news = published_news(json.load(file), edition_time())
+        short_links = short_links_for(news)
         stories = {f"stories/{quote(row['slug'], safe='')}.html": bool((row.get("summary") or "").strip()) for row in news}
         if len(stories) != len(news):
             self.error(news_file, "more than one dispatch uses the same permalink")
@@ -410,13 +412,13 @@ class SiteCheck:
             self.error(self.dist, "missing built front page index.html")
         for file in sorted(stories.keys() - self.pages.keys()):
             self.error(file, "dispatch present in news data is missing from the edition")
-        for file in sorted(SHORT_LINKS.keys() - self.pages.keys()):
+        for file in sorted(short_links.keys() - self.pages.keys()):
             self.error(file, "configured short link is missing from the edition")
         for file, page in self.pages.items():
             if file.startswith("stories/") and file not in stories:
                 self.error(file, "dispatch is absent from current news data; check for stale build files")
-            if file in SHORT_LINKS:
-                self.check_short_link(file, page, SHORT_LINKS[file])
+            if file in short_links:
+                self.check_short_link(file, page, short_links[file])
             else:
                 self.check_document(file, page, stories.get(file) is False)
             for reference in page.references:
@@ -425,7 +427,7 @@ class SiteCheck:
             for value in css_urls(file.read_text(encoding="utf-8")):
                 self.check_reference(file.relative_to(self.dist).as_posix(), 1, "CSS URL", value, "css")
         if self.base:
-            indexable = {self.public_url(file) for file in self.pages if file not in SHORT_LINKS and stories.get(file) is not False}
+            indexable = {self.public_url(file) for file in self.pages if file not in short_links and stories.get(file) is not False}
             self.check_discovery(indexable, stories)
         elif any((self.dist / file).is_file() for file in ("sitemap.xml", "feed.xml")):
             self.error(self.dist, "discovery files are present in a build without SITE_URL")
@@ -440,7 +442,7 @@ class SiteCheck:
         # Headline-only permalinks survive for shared links and RSS subscribers.
         # The on-site listings now point those readers straight to the publisher.
         source_only = {file for file, has_copy in stories.items() if not has_copy}
-        for file in sorted(self.pages.keys() - reachable - SHORT_LINKS.keys() - source_only):
+        for file in sorted(self.pages.keys() - reachable - short_links.keys() - source_only):
             self.error(file, "page cannot be reached through internal links from the front page")
 
 

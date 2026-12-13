@@ -9,13 +9,13 @@ from pathlib import Path
 import re
 import shutil
 from urllib.parse import quote, urlencode
-from zoneinfo import ZoneInfo
 
 from analytics import analytics_controls, privacy_note
 from careers import guides_page, hiring_page, hiring_teaser
 from carriers import directory_page
 from discovery import RSS_FILE, SITEMAP_FILE, canonical_url, write_discovery
 from markets import markets_page
+from edition import edition_time, published_news
 from metadata import page_metadata
 from rumor_desk import rumor_article_page, rumor_desk_page, rumor_features, rumor_url
 from short_links import write_short_links
@@ -26,7 +26,7 @@ SHELL_ASSETS = {name: f"assets/{name}?v={sha256((ROOT / 'assets' / name).read_by
                for name in ("site.css", "site.js")}
 BASE = os.environ.get("SITE_URL", "").rstrip("/")
 CONTACT_EMAIL = "admin@eagletocargo.com"
-NOW = datetime.now(ZoneInfo("America/Kentucky/Louisville"))
+NOW = edition_time()
 DESKS = {"us": "U.S. carriers", "world": "International", "industry": "Industry & tech"}
 DESK_TITLES = {"us": "U.S. cargo airline news", "world": "International cargo airline news",
                "industry": "Air freight industry and technology", "ups": "UPS Watch and UPS Airlines news"}
@@ -38,7 +38,7 @@ PHOTOS = {
     "cathay": ("A Cathay Pacific freighter departs Hong Kong, May 2014.", "Windmemories", "A_Cathay_Pacific_Boeing_747F_(B-LJI)_taking_off_from_HKG.jpg", "4.0"),
 }
 HOME_DESC = "Cargo airline news from U.S. and international carriers, with fleet orders, freighter routes, pilot hiring requirements and interview guides."
-NEWS = sorted(json.loads((ROOT / "data/news.json").read_text()), key=lambda row: row["date"], reverse=True)
+NEWS = sorted(published_news(json.loads((ROOT / "data/news.json").read_text()), NOW), key=lambda row: row["date"], reverse=True)
 CARRIER_PHOTOS = {"UPS Airlines": "ups", "Atlas Air": "atlas", "FedEx": "fedex", "Cathay Cargo": "cathay"}
 
 
@@ -482,7 +482,7 @@ def main():
         path = story(row, groups)
         if path:
             indexable.append(path)
-    write_short_links(OUT)
+    write_short_links(OUT, NEWS)
     write_discovery(OUT, BASE, indexable, ((story_url(row), row) for row in NEWS), today=NOW.date())
     print(f"Built {len(NEWS)} dispatches, {len(features)} rumor features and 12 section pages in {OUT}")
 

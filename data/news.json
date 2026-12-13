@@ -1,5 +1,144 @@
 [
   {
+    "slug": "rotor-act",
+    "title": "What the ROTOR Act could mean for older freighters",
+    "browser_title": "ROTOR Act and ADS-B In retrofits for older freighters",
+    "desk": "industry",
+    "carrier": "Industry",
+    "topic": "Aviation safety",
+    "date": "2026-12-14",
+    "published_at": "2026-12-14T06:53:00-05:00",
+    "lead_through": "2026-12-14",
+    "x_short_link": "rotor",
+    "source": "EagletoCargo",
+    "url": "https://eagletocargo.com/stories/rotor-act.html",
+    "summary": "Congress is weighing a 2031 deadline to put integrated traffic alerts in freighter cockpits. For a UPS 757 or an A300, the first question is what’s already behind the panel.",
+    "body": [
+      "At UPS, a 757 and an A300 can work the same overnight sort. They can both broadcast their position, yet getting a better view of nearby traffic into each cockpit could take very different work. Start with the displays, wiring, and collision-avoidance equipment already in each airplane. Then find a hangar slot, a way to cover the flying, and a simulator that can teach crews what the new alerts sound like.",
+      "On December 10, the Senate passed the ROTOR Act by unanimous consent as an amendment to H.R. 7613. The House had passed a different version of that bill. Its members still have to agree to the Senate text before H.R. 7613 can go to the president. The legislation follows the January 2025 collision near Reagan National Airport between American Airlines Flight 5342 and an Army Black Hawk. All 67 people aboard the two aircraft died.",
+      "There’s now a second route for the cockpit requirement. The House listed the fiscal 2027 defense authorization bill, H.R. 11244, for possible consideration the week of December 14. Section 1812 of that bill also calls for integrated ADS-B In on large civilian turbine airplanes by December 31, 2031. The House calendar lists the defense bill and gives no date for a separate ROTOR Act vote. As of December 13, the deadline was still a proposal."
+    ],
+    "sections": [
+      {
+        "heading": "What would change on the flight deck?",
+        "paragraphs": [
+          "ADS-B Out is the broadcast. It sends an aircraft’s position, altitude and other information. ADS-B In receives traffic data and can show the crew a target’s position, direction and relative altitude. The Senate bill proposes December 31, 2031, as the deadline for covered aircraft that already have to use ADS-B Out. For the group that includes civilian turbine airplanes over 12,500 pounds maximum certificated takeoff weight and aircraft subject to specified collision-avoidance equipment rules, the bill calls for an integrated installation. The required traffic information and alerts would be part of the flight deck. A portable receiver and tablet would fall short for a transport freighter.",
+          "The bill calls for traffic awareness in the air and on airport surfaces, with visual and audible alerts. That could help a crew pick out conflicting traffic on a busy night arrival or make sense of a crowded airport surface. TCAS II has a different job. It can issue a resolution advisory directing a climb or descent when its logic detects a conflict. The bill separately calls for an FAA plan for ACAS X, the next generation of collision-avoidance technology. The plan would cover how ACAS X could satisfy future ADS-B In requirements."
+        ]
+      },
+      {
+        "heading": "What an older airplane actually needs",
+        "paragraphs": [
+          "The airplane’s age tells you less than its equipment list. UPS’s June 2026 fleet sheet listed 75 Boeing 757s and 52 Airbus A300s. Airbus and UPS completed a cockpit modernization on 52 A300 freighters and two simulators in 2023. The project took six years from contract to final delivery and included aircraft-specific wiring, flight testing and certification. That project illustrates how much the starting point can change even on a mature airplane type. Whether any of those aircraft can meet the eventual rule with their current hardware remains an open question.",
+          "If an existing display, antenna and collision-avoidance computer can support the new functions, an approved upgrade might reuse much of what’s already installed. Another configuration could need a new receiver or processor, wiring to the flight displays and audio system, and additional testing before the installation can be approved. The bill directs the FAA to consider reusing existing equipment, along with parts availability, certification, and training. For an airline, the budget also includes hangar time, spare parts, and the flying it has to cover while a tail is out of service. Scheduling installs alongside heavy checks could help keep airplanes available for peak."
+        ]
+      },
+      {
+        "heading": "A real price from one retrofit",
+        "paragraphs": [
+          "American Airlines has equipped more than 300 A321s with ADS-B In. In February, NTSB Chair Jennifer Homendy told senators that American retrofitted the jets for under $50,000 apiece and took them out of service for one or two days each. That’s a public benchmark for one aircraft family and one program. A price for the UPS fleet would depend on which airplanes need new hardware and what the FAA ultimately requires.",
+          "Under the Senate text, the FAA would have one year from enactment to propose a rule and 28 months to publish a final one. Operators with eligible aircraft could apply for up to two additional years. An applicant would have to show progress and a plan to finish, and the FAA would have to determine that more time is needed to avoid a significant disruption to air transportation. A few remaining years of useful service could make the upgrade worthwhile. A tail already close to retirement might come out of the schedule sooner if the kit, approval or shop slot proves hard to get."
+        ]
+      },
+      {
+        "heading": "Teach the crew what the alerts mean",
+        "paragraphs": [
+          "A useful simulator session would give the crew a busy night arrival, then an unfamiliar traffic alert while one pilot is flying and the other is on the radio. Which system generated it? Which pilot calls the traffic? What does the crew see when surveillance data drops out or they switch to an airplane with a different display? Those are questions an airline can put in front of crews before the first retrofitted aircraft enters service.",
+          "American’s FAA-approved use of ADS-B In to help maintain visual separation on certain approaches already has its own training guidance. That is a specific authorized procedure. If Congress sends the measure to the president and it becomes law, FAA rulemaking comes next. The question for a cargo crew is concrete. When the new alert sounds on the ramp or in the air, will both pilots recognize it and know what to do?"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.commerce.senate.gov/press/rep/release/senate-unanimously-approves-bipartisan-bicameral-rotor-act/",
+        "label": "Senate passage announcement"
+      },
+      {
+        "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr7613eas/html/BILLS-119hr7613eas.htm",
+        "label": "Senate-passed text of H.R. 7613, Section 101"
+      },
+      {
+        "url": "https://docs.house.gov/floor/Default.aspx?date=2026-12-14",
+        "label": "House floor list for the week of December 14"
+      },
+      {
+        "url": "https://docs.house.gov/billsthisweek/20261207/NDAA27_HR_xml.pdf#page=1661",
+        "label": "House defense bill, Section 1812"
+      },
+      {
+        "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AIR2602.pdf",
+        "label": "NTSB investigation report"
+      },
+      {
+        "url": "https://www.commerce.senate.gov/wp-content/uploads/2026/12/MUR26657.pdf#page=10",
+        "label": "Senate bill text, ADS-B In requirements"
+      },
+      {
+        "url": "https://www.commerce.senate.gov/wp-content/uploads/2026/12/MUR26657.pdf#page=22",
+        "label": "Aircraft definitions and ACAS X plan"
+      },
+      {
+        "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_90-114C.pdf",
+        "label": "FAA guidance on ADS-B operations"
+      },
+      {
+        "url": "https://www.faa.gov/airports/resources/advisory_circulars/index.cfm/go/document.information/documentID/1043337",
+        "label": "FAA guidance on airborne collision avoidance systems"
+      },
+      {
+        "url": "https://about.ups.com/content/dam/upsstories/images/our-company/global-presence/corporate-facts/aircraft-fleet-facts.pdf",
+        "label": "UPS’s June 2026 fleet sheet"
+      },
+      {
+        "url": "https://www.aircraft.airbus.com/en/newsroom/news/2023-04-ups-a300-600f-cockpits-looking-fresh-after-retrofit",
+        "label": "Airbus on the completed UPS A300 upgrade"
+      },
+      {
+        "url": "https://www.airbus.com/en/newsroom/news/2021-02-first-ups-a300-facelift-completed",
+        "label": "Airbus on design, testing and certification"
+      },
+      {
+        "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC20-172B.pdf",
+        "label": "FAA airworthiness approval guidance"
+      },
+      {
+        "url": "https://www.commerce.senate.gov/wp-content/uploads/2026/12/MUR26657.pdf#page=16",
+        "label": "Equipment and training considerations in the Senate text"
+      },
+      {
+        "url": "https://news.aa.com/news/news-details/2025/American-Airlines-leads-industry-with-safety-enhancing-ADS-B-In-installations-OPS-OTH-09/default.aspx",
+        "label": "American Airlines’ A321 installation"
+      },
+      {
+        "url": "https://www.govinfo.gov/content/pkg/CHRG-119shrg64071/html/CHRG-119shrg64071.htm",
+        "label": "Homendy’s February Senate testimony"
+      },
+      {
+        "url": "https://www.commerce.senate.gov/wp-content/uploads/2026/12/MUR26657.pdf#page=13",
+        "label": "Proposed and final rule deadlines"
+      },
+      {
+        "url": "https://www.commerce.senate.gov/wp-content/uploads/2026/12/MUR26657.pdf#page=18",
+        "label": "Retrofit extension criteria"
+      },
+      {
+        "url": "https://www.faa.gov/air_traffic/technology/adsb/pilot/cavs",
+        "label": "FAA on ADS-B-assisted visual separation"
+      },
+      {
+        "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_90-114C.pdf#page=49",
+        "label": "FAA training guidance for that procedure"
+      }
+    ],
+    "illustration": {
+      "file": "rotor-act-cartoon.jpg",
+      "alt": "In a freighter hangar, an avionics technician stands beside a small black module while a captain eyes a pallet stacked high with binders. The technician says, ‘The box fits. The paperwork needs its own pallet.’",
+      "caption": "EagletoCargo editorial cartoon. An imaginary freighter retrofit.",
+      "width": 1536,
+      "height": 1024
+    }
+  },
+  {
     "slug": "tajikistan-s-air-cargo-volumes-fall-as-road-and-rail-freight-surge-15c5d541",
     "title": "Tajikistan’s air cargo volumes fall as road and rail freight surge",
     "desk": "industry",

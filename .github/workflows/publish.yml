@@ -94,7 +94,10 @@ jobs:
       - name: Build the publication
         env:
           HIRING_CHECK_REPORT: data/hiring-monitor.json
-        run: python3 scripts/build.py
+        run: |
+          export EDITION_TIME="$(date -u +%FT%TZ)"
+          echo "EDITION_TIME=$EDITION_TIME" >> "$GITHUB_ENV"
+          python3 scripts/build.py
       - name: Validate the publication
         run: |
           if test -z "$SITE_URL"; then
