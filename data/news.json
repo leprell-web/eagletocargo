@@ -519,7 +519,8 @@
     "summary": "ANA Cargo halted domestic bookings and freight acceptance at all airports after detecting attempted unauthorized access. Some freight the carrier had already accepted missed its scheduled flights.",
     "body": [
       "ANA Cargo suspended domestic cargo bookings and acceptance across Japan after an investigation into a system problem detected attempts at unauthorized access. The carrier said it took the affected domestic cargo systems offline as a precaution to protect customer information. Its December 13 notice did not confirm a data leak or give a restart time.",
-      "The disruption went beyond new bookings. ANA Cargo said some shipments it had already accepted could not be loaded onto their scheduled flights and remained at airports. The notice covers domestic cargo handling; it did not announce a halt to international cargo or to flight operations."
+      "The disruption went beyond new bookings. ANA Cargo said some shipments it had already accepted could not be loaded onto their scheduled flights and remained at airports. The notice covers domestic cargo handling; it did not announce a halt to international cargo or to flight operations.",
+      "December 14 update: Japan Post reported delays to international mail moving into and out of Japan after a December 12 airline cargo system failure. The postal notice did not name the airline; Japanese broadcaster FNN linked the delays to the ANA disruption. The delays do not establish that ANA suspended international cargo bookings."
     ],
     "sections": [
       {
@@ -537,6 +538,14 @@
       {
         "label": "Jiji Press on ANA’s member and cargo suspensions (English, via Nippon.com)",
         "url": "https://www.nippon.com/en/articles/-/58852"
+      },
+      {
+        "label": "Japan Post notice on international mail delays",
+        "url": "https://www.post.japanpost.jp/service/send/oversea/information/2026/1214_01_en.html"
+      },
+      {
+        "label": "FNN reporting on ANA Cargo and postal delays (Japanese)",
+        "url": "https://www.fnn.jp/articles/-/1171161"
       }
     ],
     "browser_title": "ANA Cargo pauses domestic freight acceptance across Japan"
