@@ -1,0 +1,58 @@
+name: EagletoCargo refresh clock
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/refresh-clock.yml']
+  schedule:
+    - cron: '17 */4 * * *'
+
+permissions: {}
+
+concurrency:
+  group: eagletocargo-refresh-clock
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    if: github.repository == 'leprell-web/eagletocargo' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: news-refresh-timer
+      deployment: false
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Verify the wait and queue the next refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY"
+
+          # GitHub waits before assigning a runner. An absent or bypassed rule
+          # must never turn this workflow into an immediate dispatch loop.
+          environment=$(gh api "$api/environments/news-refresh-timer")
+          if ! jq -e 'any(.protection_rules[]?; .type == "wait_timer" and .wait_timer == 30)' <<<"$environment" >/dev/null; then
+            echo "::error::Set the news-refresh-timer environment wait rule to 30 minutes."
+            exit 1
+          fi
+          run=$(gh api "$api/actions/runs/$GITHUB_RUN_ID")
+          if ! jq -e 'now - (.created_at | fromdateiso8601) >= 27 * 60' <<<"$run" >/dev/null; then
+            echo "::error::The clock started too early. No workflow was dispatched."
+            exit 1
+          fi
+
+          # Establish the next tick even if the independent news build fails.
+          gh workflow run refresh-clock.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+          runs=$(gh api "$api/actions/workflows/publish.yml/runs?branch=main&per_page=100")
+          busy=$(jq -r 'any(.workflow_runs[]; .status != "completed" or now - (.created_at | fromdateiso8601) < 120)' <<<"$runs")
+          if [[ "$busy" == true ]]; then
+            echo "A publication run is active or just started."
+            exit 0
+          fi
+          gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" --ref main --raw-field refresh_only=true

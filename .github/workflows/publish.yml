@@ -5,6 +5,11 @@ on:
   schedule:
     - cron: '23,53 * * * *'
   workflow_dispatch:
+    inputs:
+      refresh_only:
+        description: Refresh the site and check hiring sources only when due
+        type: boolean
+        default: false
 
 concurrency:
   group: eagletocargo-publication
@@ -46,12 +51,14 @@ jobs:
           fi
       - name: Decide whether to check hiring sources
         id: hiring
+        env:
+          ROUTINE_REFRESH: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_only) }}
         run: |
           python3 - <<'PYTHON'
           import datetime, json, os, pathlib
           report = pathlib.Path("data/hiring-monitor.json")
           due = True
-          if report.exists() and os.environ["GITHUB_EVENT_NAME"] == "schedule":
+          if report.exists() and os.environ["ROUTINE_REFRESH"] == "true":
               try:
                   last_run = datetime.datetime.fromisoformat(json.loads(report.read_text())["checked_at"])
                   due = datetime.datetime.now(datetime.timezone.utc) - last_run >= datetime.timedelta(hours=23)

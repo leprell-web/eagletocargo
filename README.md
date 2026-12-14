@@ -17,7 +17,11 @@ Open [the preview](http://localhost:8000). Set `SITE_URL` to the public base add
 
 ## Publishing
 
-The Update EagletoCargo workflow builds the site on main, by manual dispatch and at 23 and 53 minutes past each hour. Choose GitHub Actions in Settings → Pages → Build and deployment. The workflow publishes dist and saves newly discovered news items so shared story links remain available. GitHub may delay or drop scheduled runs.
+The EagletoCargo refresh clock requests a feed check about every 30 minutes. GitHub holds each tick using the 30-minute wait rule on the `news-refresh-timer` environment. At the end of the wait, the clock queues its next tick and starts Update EagletoCargo unless a publication is already underway or just started. A separate schedule restarts a stopped clock. To restart it immediately, open Actions → EagletoCargo refresh clock → Run workflow on main. To pause it, disable that workflow in Actions.
+
+Update EagletoCargo also runs on pushes to main, manual requests, and GitHub's regular schedule at 23 and 53 minutes past the hour. A feed check builds a new edition from available sources. New headlines depend on the publishers. The homepage records the last successful feed check. Routine refreshes check hiring sources when due. Editor pushes and default manual runs also recheck hiring.
+
+Choose GitHub Actions in Settings → Pages → Build and deployment. The workflow publishes dist and saves newly discovered news items so shared story links remain available.
 
 Set `eagletocargo.com` as the repository’s Pages custom domain and manage its DNS at IONOS. A `www` CNAME points to `leprell-web.github.io`. The apex uses the GitHub Pages records. The workflow reads the public base from `actions/configure-pages`, so canonical URLs and new share links use `https://eagletocargo.com/` when Pages serves the custom domain. GitHub Pages handles redirects from the former address at `https://leprell-web.github.io/eagletocargo/`. Keep story and rumor paths stable. [GitHub Pages custom domain setup](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
 
@@ -56,7 +60,7 @@ To add a tip, edit `data/rumor-features.json` using the UPS widebody feature as 
 
 For a short link to a public conversation, add its date, source, topic, URL and a neutral headline to `data/rumor-links.json`. The desk labels these editor selections. Editorial features and forum links stay on the Rumor Desk. The homepage lead comes from the news archive.
 
-The hourly workflow checks public board feeds. The Source checks panel shows the reachability of those feeds. Reddit communities with unavailable automatic checks appear as links readers can browse directly, and editor-selected threads appear under Public discussions. Potential bankruptcy and financial-distress discussions require an editorial check against filings or a company statement.
+The publication workflow checks public board feeds. The Source checks panel shows the reachability of those feeds. Reddit communities with unavailable automatic checks appear as links readers can browse directly, and editor-selected threads appear under Public discussions. Potential bankruptcy and financial-distress discussions require an editorial check against filings or a company statement.
 
 ### Maintainer configuration
 
