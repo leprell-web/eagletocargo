@@ -382,6 +382,8 @@ def story(row, groups):
         if section["heading"] == art_section:
             copy += illustration_block(art, "../", lazy=True)
         copy += "".join(f'<p class="articlebody">{e(p)}</p>' for p in section["paragraphs"])
+        if link := section.get("reader_link"):
+            copy += f'<p class="articlebody"><a class="textlink" href="{e(link["url"])}">{e(link["label"])}</a></p>'
     if sources:
         citations = "".join(f'<li><a href="{e(item["url"])}">{e(item["label"])}</a></li>' for item in sources)
         copy += f'<section class="article-sources"><h2>Sources</h2><ul>{citations}</ul></section>'
