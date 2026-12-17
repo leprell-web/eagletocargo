@@ -1,5 +1,33 @@
 [
   {
+    "slug": "a321-freighter-extra-fuel-range",
+    "title": "What extra fuel buys an A321 freighter",
+    "browser_title": "A321P2F extra fuel tanks: when the extra range pays",
+    "desk": "industry",
+    "carrier": "Industry",
+    "topic": "Fleet",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T21:26:00-05:00",
+    "source": "EagletoCargo",
+    "url": "https://eagletocargo.com/stories/a321-freighter-extra-fuel-range.html",
+    "summary": "Europe cleared extra tanks for EFW’s A321 conversion. The upgrade may let a parcel route skip a fuel stop, but it does not make the jet a 757 replacement on every lane.",
+    "body": [
+      "A freighter can run out of room before it runs out of allowable takeoff weight. That’s the kind of route where extra fuel may earn its keep. If low-density parcels already fill the airplane and the additional fuel still fits within the flight’s weight limits, an operator might reach the destination nonstop without leaving freight behind.",
+      "Elbe Flugzeugwerke said December 16 that EASA approved up to two additional center tanks for its A321 passenger-to-freighter conversion under supplemental type certificate 10071994. EFW says the range gain can exceed 25 percent, depending on the mission. It also notes that carrying the extra fuel reduces the weight available for freight. The announcement does not name the customer or the route, and it establishes European approval for this modification, not a separate FAA approval.",
+      "That makes this a route-by-route comparison, not a blanket case for replacing a 757. On a lane filled with lightweight packages, skipping a fuel stop could shorten the trip or help make a sort cutoff. On a lane carrying dense freight, the weight given up to fuel may be worth more than the stop it saves. The useful comparison is how much of the booked freight each airplane can actually deliver within the schedule, with the fuel it needs that night."
+    ],
+    "sources": [
+      {
+        "url": "https://www.elbeflugzeugwerke.com/en/news/news-detail/efw-receives-easa-approval-for-additional-fuel-tanks-on-a321-freighters/",
+        "label": "EFW’s December 16 announcement and EASA approval details"
+      },
+      {
+        "url": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf#page=40",
+        "label": "Boeing 757-200 package freighter payload–range planning chart"
+      }
+    ]
+  },
+  {
     "slug": "vietnam-airlines-continues-to-expand-us-cargo-partnerships-with-atlas-e69cd617",
     "title": "Vietnam Airlines continues to expand US cargo partnerships with Atlas Air",
     "desk": "us",
