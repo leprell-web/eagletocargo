@@ -1,37 +1,5 @@
 [
   {
-    "slug": "fedex-910-miami-ntsb-preliminary-report",
-    "title": "NTSB issues preliminary report on FedEx’s Miami runway overrun",
-    "browser_title": "FedEx Flight 910 Miami runway overrun: NTSB preliminary report",
-    "desk": "us",
-    "carrier": "FedEx Express",
-    "topic": "Safety Briefing",
-    "date": "2026-12-17",
-    "published_at": "2026-12-17T19:27:00-05:00",
-    "source": "EagletoCargo",
-    "url": "https://eagletocargo.com/stories/fedex-910-miami-ntsb-preliminary-report.html",
-    "summary": "Investigators documented a touchdown more than a third of the way down a recently repaved runway. The crew reported poor deceleration; the NTSB has not determined why.",
-    "body": [
-      "The National Transportation Safety Board released its preliminary report Thursday on FedEx Flight 910, an MD-11 freighter that overran Runway 26R at Miami International Airport on November 25. The report documents the landing and rollout. It does not determine probable cause.",
-      "Flight data cited by CBS Miami put main-gear touchdown about 3,280 feet down the 8,600-foot runway. Both pilots told investigators the airplane did not seem to slow as expected under braking. The aircraft stopped roughly 600 feet past the runway end. The Associated Press reported that the recently repaved runway had not yet been grooved and that light rain was falling during the landing.",
-      "The crew’s account describes how the rollout felt, not whether the brakes failed. The follow-up question for cargo crews is how touchdown location and runway surface conditions affected the stopping margin. The preliminary report has not established what caused the overrun."
-    ],
-    "sources": [
-      {
-        "url": "https://web.ntsb.gov/investigations/?mkey=204238&ntsbnumber=DCA27LA054",
-        "label": "NTSB investigation DCA27LA054"
-      },
-      {
-        "url": "https://www.cbsnews.com/miami/news/ntsb-preliminary-report-fedex-md-11-miami-runway-overrun-sliding-brakes-pilots/",
-        "label": "CBS Miami: recorded touchdown and crew accounts"
-      },
-      {
-        "url": "https://apnews.com/article/fedex-miami-runway-amazon-ntsb-overrun-21f2118c4f3af84cd394eef005987fdf",
-        "label": "Associated Press: runway surface and preliminary findings"
-      }
-    ]
-  },
-  {
     "slug": "ups-orders-boeing-777-freighter-aircraft-for-first-time-ff6aff7a",
     "title": "UPS orders Boeing 777 freighter aircraft for first time",
     "desk": "us",
@@ -107,6 +75,38 @@
     "source": "Air Cargo Week",
     "url": "https://aircargoweek.com/global-air-cargo-demand-fuel-costs/",
     "summary": ""
+  },
+  {
+    "slug": "fedex-910-miami-ntsb-preliminary-report",
+    "title": "NTSB issues preliminary report on FedEx’s Miami runway overrun",
+    "browser_title": "FedEx Flight 910 Miami runway overrun: NTSB preliminary report",
+    "desk": "us",
+    "carrier": "FedEx Express",
+    "topic": "Safety Briefing",
+    "date": "2026-12-17",
+    "published_at": "2026-12-17T19:27:00-05:00",
+    "source": "EagletoCargo",
+    "url": "https://eagletocargo.com/stories/fedex-910-miami-ntsb-preliminary-report.html",
+    "summary": "Investigators documented a touchdown more than a third of the way down a recently repaved runway. The crew reported poor deceleration; the NTSB has not determined why.",
+    "body": [
+      "The National Transportation Safety Board released its preliminary report Thursday on FedEx Flight 910, an MD-11 freighter that overran Runway 26R at Miami International Airport on November 25. The report documents the landing and rollout. It does not determine probable cause.",
+      "Flight data cited by CBS Miami put main-gear touchdown about 3,280 feet down the 8,600-foot runway. Both pilots told investigators the airplane did not seem to slow as expected under braking. The aircraft stopped roughly 600 feet past the runway end. The Associated Press reported that the recently repaved runway had not yet been grooved and that light rain was falling during the landing.",
+      "The crew’s account describes how the rollout felt, not whether the brakes failed. The follow-up question for cargo crews is how touchdown location and runway surface conditions affected the stopping margin. The preliminary report has not established what caused the overrun."
+    ],
+    "sources": [
+      {
+        "url": "https://web.ntsb.gov/investigations/?mkey=204238&ntsbnumber=DCA27LA054",
+        "label": "NTSB investigation DCA27LA054"
+      },
+      {
+        "url": "https://www.cbsnews.com/miami/news/ntsb-preliminary-report-fedex-md-11-miami-runway-overrun-sliding-brakes-pilots/",
+        "label": "CBS Miami: recorded touchdown and crew accounts"
+      },
+      {
+        "url": "https://apnews.com/article/fedex-miami-runway-amazon-ntsb-overrun-21f2118c4f3af84cd394eef005987fdf",
+        "label": "Associated Press: runway surface and preliminary findings"
+      }
+    ]
   },
   {
     "slug": "emirates-skycargo-scales-global-freighter-network-backed-by-expanding-40012bec",
