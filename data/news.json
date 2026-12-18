@@ -1068,22 +1068,23 @@
     "topic": "Cargo Operations",
     "date": "2026-12-13",
     "published_at": "2026-12-13T07:27:19-05:00",
-    "updated_at": "2026-12-15",
+    "updated_at": "2026-12-18",
     "source": "EagletoCargo",
     "url": "https://eagletocargo.com/stories/ana-domestic-cargo-suspension.html",
     "photo": "ana",
-    "summary": "ANA Cargo halted domestic bookings and freight acceptance at all airports after detecting attempted unauthorized access. Some freight the carrier had already accepted missed its scheduled flights.",
+    "summary": "ANA Cargo says it will resume accepting new domestic shipments through contracted agents on December 19, using manual processing while its online booking systems remain suspended.",
     "body": [
       "ANA Cargo suspended domestic cargo bookings and acceptance across Japan after an investigation into a system problem detected attempts at unauthorized access. The carrier said it took the affected domestic cargo systems offline as a precaution to protect customer information. Its December 13 notice did not confirm a data leak or give a restart time.",
       "The disruption went beyond new bookings. ANA Cargo said some shipments it had already accepted could not be loaded onto their scheduled flights and remained at airports. The notice covers domestic cargo handling; it did not announce a halt to international cargo or to flight operations.",
       "December 14 update: Japan Post reported delays to international mail moving into and out of Japan after a December 12 airline cargo system failure. The postal notice did not name the airline; Japanese broadcaster FNN linked the delays to the ANA disruption. The delays do not establish that ANA suspended international cargo bookings.",
-      "December 15 update: ANA Cargo says it has resumed loading freight that was already accepted and stranded at airports, giving those shipments priority. It plans to resume accepting some previously booked freight in stages and will contact affected customers directly. New domestic bookings through ANA FLY CARGO! and ANA My Cargo remain suspended. The airline did not give a date for reopening those systems."
+      "December 15 update: ANA Cargo says it has resumed loading freight that was already accepted and stranded at airports, giving those shipments priority. It plans to resume accepting some previously booked freight in stages and will contact affected customers directly. New domestic bookings through ANA FLY CARGO! and ANA My Cargo remain suspended. The airline did not give a date for reopening those systems.",
+      "December 18 update: ANA Cargo says it has loaded and handed over all previously accepted freight that had been stranded at airports. Starting December 19, it plans to accept new domestic shipments from its contracted air cargo agents, with staff processing them manually while ANA FLY CARGO! and ANA My Cargo remain suspended. The carrier did not announce when full service or online booking would return."
     ],
     "sections": [
       {
         "heading": "What to watch when bookings reopen",
         "paragraphs": [
-          "ANA has started moving stranded freight. The next tests are how quickly it clears those shipments and when customers can make new bookings again."
+          "The restart gives contracted agents a way to submit new freight. It does not reopen online booking or restore general access. ANA says it will announce full service restoration in its domestic service notice."
         ]
       }
     ],
