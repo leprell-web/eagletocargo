@@ -1,38 +1,5 @@
 [
   {
-    "slug": "wet-runway-landing-distance-miami-fedex-910",
-    "title": "Wet and grooved isn’t the same as wet and smooth",
-    "browser_title": "Wet runway landing distance: grooved vs. smooth pavement after FedEx 910",
-    "desk": "us",
-    "carrier": "FedEx Express",
-    "topic": "Safety Briefing",
-    "date": "2026-12-17",
-    "published_at": "2026-12-19T20:28:00-05:00",
-    "source": "EagletoCargo",
-    "url": "https://eagletocargo.com/stories/wet-runway-landing-distance-miami-fedex-910.html",
-    "summary": "Two wet runways can carry the same condition code and still call for different landing-distance assumptions. The FedEx 910 preliminary report shows why that distinction belongs in the approach briefing.",
-    "body": [
-      "Miami’s Runway 26R was open after resurfacing, but the grooves had not yet been cut when FedEx Flight 910 overran it on November 25. The NTSB’s preliminary report says the notice about the ungrooved pavement went out two days later. Both pilots recalled poor deceleration. The report does not establish hydroplaning, brake failure, or a cause.",
-      "The distinction matters even when the runway condition code doesn’t change. FAA advisory guidance gives separate landing-distance factors for grooved or porous-friction-course pavement and smooth pavement at condition code 5. One code does not necessarily mean one performance assumption. That table illustrates the distinction; crews should use their operator’s approved performance data and procedures, not substitute a generic factor for the airplane’s numbers.",
-      "There’s a second distinction between what’s available and what’s required. Investigators put main-gear touchdown about 3,280 feet down the 8,600-foot runway, leaving roughly 5,320 feet of runway. That is distance remaining, not distance needed to stop. The FAA also distinguishes dispatch planning from a reassessment at arrival: its recommended arrival safety margin is added to the calculated operational landing distance, not to the charted runway length.",
-      "A useful simulator exercise is a late runway reassignment in light rain. Ask the crew to identify which surface assumption went into the original numbers, whether it still applies, and what they can verify if the condition report doesn’t settle it. The debrief is about catching a changed assumption before landing, not using a preliminary report to decide what the crew should have done."
-    ],
-    "sources": [
-      {
-        "url": "https://data.ntsb.gov/carol-repgen/api/Aviation/ReportMain/GenerateNewestReport/204238/pdf",
-        "label": "NTSB preliminary report: FedEx Flight 910"
-      },
-      {
-        "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-79B_FAA.pdf#page=14",
-        "label": "FAA AC 91-79B: arrival landing-distance assessment and Table 3-1"
-      },
-      {
-        "url": "https://eagletocargo.com/stories/fedex-910-miami-ntsb-preliminary-report.html",
-        "label": "EagletoCargo: what the preliminary report says"
-      }
-    ]
-  },
-  {
     "slug": "the-cathay-group-releases-traffic-figures-for-november-2026-44b3f075",
     "title": "The Cathay Group releases traffic figures for November 2026",
     "desk": "world",
@@ -97,6 +64,39 @@
     "source": "Air Cargo News",
     "url": "https://www.aircargonews.net/supply-chains/2026/12/air-cargo-set-to-benefit-from-eu-india-trade-deal/",
     "summary": ""
+  },
+  {
+    "slug": "wet-runway-landing-distance-miami-fedex-910",
+    "title": "Wet and grooved isn’t the same as wet and smooth",
+    "browser_title": "Wet runway landing distance: grooved vs. smooth pavement after FedEx 910",
+    "desk": "us",
+    "carrier": "FedEx Express",
+    "topic": "Safety Briefing",
+    "date": "2026-12-17",
+    "published_at": "2026-12-19T20:28:00-05:00",
+    "source": "EagletoCargo",
+    "url": "https://eagletocargo.com/stories/wet-runway-landing-distance-miami-fedex-910.html",
+    "summary": "Two wet runways can carry the same condition code and still call for different landing-distance assumptions. The FedEx 910 preliminary report shows why that distinction belongs in the approach briefing.",
+    "body": [
+      "Miami’s Runway 26R was open after resurfacing, but the grooves had not yet been cut when FedEx Flight 910 overran it on November 25. The NTSB’s preliminary report says the notice about the ungrooved pavement went out two days later. Both pilots recalled poor deceleration. The report does not establish hydroplaning, brake failure, or a cause.",
+      "The distinction matters even when the runway condition code doesn’t change. FAA advisory guidance gives separate landing-distance factors for grooved or porous-friction-course pavement and smooth pavement at condition code 5. One code does not necessarily mean one performance assumption. That table illustrates the distinction; crews should use their operator’s approved performance data and procedures, not substitute a generic factor for the airplane’s numbers.",
+      "There’s a second distinction between what’s available and what’s required. Investigators put main-gear touchdown about 3,280 feet down the 8,600-foot runway, leaving roughly 5,320 feet of runway. That is distance remaining, not distance needed to stop. The FAA also distinguishes dispatch planning from a reassessment at arrival: its recommended arrival safety margin is added to the calculated operational landing distance, not to the charted runway length.",
+      "A useful simulator exercise is a late runway reassignment in light rain. Ask the crew to identify which surface assumption went into the original numbers, whether it still applies, and what they can verify if the condition report doesn’t settle it. The debrief is about catching a changed assumption before landing, not using a preliminary report to decide what the crew should have done."
+    ],
+    "sources": [
+      {
+        "url": "https://data.ntsb.gov/carol-repgen/api/Aviation/ReportMain/GenerateNewestReport/204238/pdf",
+        "label": "NTSB preliminary report: FedEx Flight 910"
+      },
+      {
+        "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-79B_FAA.pdf#page=14",
+        "label": "FAA AC 91-79B: arrival landing-distance assessment and Table 3-1"
+      },
+      {
+        "url": "https://eagletocargo.com/stories/fedex-910-miami-ntsb-preliminary-report.html",
+        "label": "EagletoCargo: what the preliminary report says"
+      }
+    ]
   },
   {
     "slug": "ups-orders-boeing-777-freighter-aircraft-for-first-time-ff6aff7a",
