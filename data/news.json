@@ -787,15 +787,16 @@
     "topic": "Aviation safety",
     "date": "2026-12-14",
     "published_at": "2026-12-14T06:53:00-05:00",
+    "updated_at": "2026-12-20T20:27:00-05:00",
     "lead_through": "2026-12-14",
     "x_short_link": "rotor",
     "source": "EagletoCargo",
     "url": "https://eagletocargo.com/stories/rotor-act.html",
-    "summary": "Congress is weighing a 2031 deadline to put integrated traffic alerts in freighter cockpits. For a UPS 757 or an A300, the first question is what’s already behind the panel.",
+    "summary": "Congress approved a bill that would put integrated traffic alerts in covered freighter cockpits by the end of 2031. For a UPS 757 or an A300, the first question is what’s already behind the panel.",
     "body": [
       "At UPS, a 757 and an A300 can work the same overnight sort. They can both broadcast their position, yet getting a better view of nearby traffic into each cockpit could take very different work. Start with the displays, wiring, and collision-avoidance equipment already in each airplane. Then find a hangar slot, a way to cover the flying, and a simulator that can teach crews what the new alerts sound like.",
-      "On December 10, the Senate passed the ROTOR Act by unanimous consent as an amendment to H.R. 7613. The House had passed a different version of that bill. Its members still have to agree to the Senate text before H.R. 7613 can go to the president. The legislation follows the January 2025 collision near Reagan National Airport between American Airlines Flight 5342 and an Army Black Hawk. All 67 people aboard the two aircraft died.",
-      "There’s now a second route for the cockpit requirement. The House listed the fiscal 2027 defense authorization bill, H.R. 11244, for possible consideration the week of December 14. Section 1812 of that bill also calls for integrated ADS-B In on large civilian turbine airplanes by December 31, 2031. The House calendar lists the defense bill and gives no date for a separate ROTOR Act vote. As of December 13, the deadline was still a proposal."
+      "The Senate passed the ROTOR Act by unanimous consent on December 10 as a substitute for H.R. 7613. The House agreed to that text 413–9 on December 16, clearing the standalone bill through Congress. The measure follows the January 2025 midair collision near Reagan National Airport.",
+      "The separate House defense bill, H.R. 11244, included a parallel ADS-B In provision but failed a House vote 205–216 the same night. As of December 20, enactment of the standalone ROTOR Act had not been confirmed. The bill’s 2031 equipage deadline is not yet a legal requirement."
     ],
     "sections": [
       {
@@ -823,7 +824,7 @@
         "heading": "Teach the crew what the alerts mean",
         "paragraphs": [
           "A useful simulator session would give the crew a busy night arrival, then an unfamiliar traffic alert while one pilot is flying and the other is on the radio. Which system generated it? Which pilot calls the traffic? What does the crew see when surveillance data drops out or they switch to an airplane with a different display? Those are questions an airline can put in front of crews before the first retrofitted aircraft enters service.",
-          "American’s FAA-approved use of ADS-B In to help maintain visual separation on certain approaches already has its own training guidance. That is a specific authorized procedure. If Congress sends the measure to the president and it becomes law, FAA rulemaking comes next. The question for a cargo crew is concrete. When the new alert sounds on the ramp or in the air, will both pilots recognize it and know what to do?"
+          "American’s FAA-approved use of ADS-B In to help maintain visual separation on certain approaches already has its own training guidance. That is a specific authorized procedure. If the bill becomes law, FAA rulemaking comes next. The question for a cargo crew is concrete. When the new alert sounds on the ramp or in the air, will both pilots recognize it and know what to do?"
         ]
       }
     ],
@@ -837,12 +838,12 @@
         "label": "Senate-passed text of H.R. 7613, Section 101"
       },
       {
-        "url": "https://docs.house.gov/floor/Default.aspx?date=2026-12-14",
-        "label": "House floor list for the week of December 14"
+        "url": "https://clerk.house.gov/Votes/2026367",
+        "label": "House vote on the Senate amendment (413–9)"
       },
       {
-        "url": "https://docs.house.gov/billsthisweek/20261207/NDAA27_HR_xml.pdf#page=1661",
-        "label": "House defense bill, Section 1812"
+        "url": "https://clerk.house.gov/votes/2026366",
+        "label": "House vote on the separate defense bill (205–216)"
       },
       {
         "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AIR2602.pdf",
