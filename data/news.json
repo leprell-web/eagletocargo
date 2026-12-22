@@ -1,5 +1,46 @@
 [
   {
+    "slug": "easa-a300-a310-engine-mount-inspection-ad-2026-0245",
+    "title": "EASA targets certain A300 and A310 engine mounts for inspection",
+    "browser_title": "EASA A300/A310 engine mount AD 2026-0245: what cargo operators should know",
+    "desk": "industry",
+    "carrier": "Industry",
+    "topic": "Safety Briefing",
+    "date": "2026-12-22",
+    "published_at": "2026-12-22T10:28:00-05:00",
+    "source": "EagletoCargo",
+    "url": "https://ad.easa.europa.eu/ad/2026-0245",
+    "summary": "A new European airworthiness directive takes effect January 5, 2027, following an investigation into the quality of earlier inspections at an engine maintenance facility. It covers specified GE-powered Airbus variants and affected components, not every A300 freighter.",
+    "body": [
+      "EASA issued AD 2026-0245 on December 22 for specified A300-600, A310 and A300-600ST (Beluga) variants equipped with certain GE CF6-80C2 engines. The agency says a quality review at GE Evergreen Engine Services found that fluorescent penetrant inspections performed between 2020 and 2024 omitted a required developer. That could have made small surface cracks harder to detect, with potential consequences for engine-mount integrity.",
+      "Applicability turns on the specific mount components and their inspection history. For an aircraft with an affected component, the directive requires swapping the engine for a serviceable one before the component reaches 6,900 flight cycles from its previous penetrant inspection. The service bulletin specifies shop inspection and corrective work where needed. January 5 is the effective date, not a blanket grounding deadline.",
+      "Why the distinction matters: the A300 remains an important cargo aircraft at both FedEx and UPS. But UPS’s 2021 fleet specification lists its A300 engines as Pratt & Whitney PW4158s, a different engine configuration from those identified in this directive. FedEx has operated GE-powered A300s, but the directive does not identify the number of individual aircraft affected at any carrier.",
+      "The practical story is component traceability: the same family of freighter can carry different engines, and maintenance history can determine whether an individual aircraft is affected. Operators need to establish applicability using their records and governing authority requirements. This is an EASA action; as of December 22, EagletoCargo has not verified a corresponding FAA directive or any carrier-specific service disruption."
+    ],
+    "sources": [
+      {
+        "label": "EASA directive 2026-0245 and supporting documents",
+        "url": "https://ad.easa.europa.eu/ad/2026-0245"
+      },
+      {
+        "label": "EASA directive PDF, scope and compliance",
+        "url": "https://ad.easa.europa.eu/blob/EASA_AD_2026_0245.pdf/AD_2026-0245_2"
+      },
+      {
+        "label": "UPS fleet specifications, May 2021",
+        "url": "https://about.ups.com/content/dam/upsstories/assets/fact-sheets/airlines-fact-sheets/UPS_Airlines_Fleet_Fact_Sheet_051421.pdf"
+      },
+      {
+        "label": "FedEx FY2026 annual report",
+        "url": "https://www.sec.gov/Archives/edgar/data/1048911/000104891126000105/fdx-20260531.htm"
+      },
+      {
+        "label": "FedEx historical A300 maintenance publication identifying GE configuration",
+        "url": "https://techpubs.fedex.com/atp/downloads/pdf/A300-600_AMMFX1_73_38_00_05_0_K.pdf"
+      }
+    ]
+  },
+  {
     "slug": "ups-orders-20-boeing-777-and-777-8-freighters-bf3b451f",
     "title": "UPS orders 20 Boeing 777 and 777-8 Freighters",
     "desk": "us",
