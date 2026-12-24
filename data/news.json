@@ -1,46 +1,5 @@
 [
   {
-    "slug": "blue-dart-757-50000-cycle-check",
-    "title": "What a 50,000-cycle check means for a cargo 757",
-    "browser_title": "Blue Dart’s 50,000-cycle Boeing 757 inspection: keeping aging freighters flying",
-    "desk": "industry",
-    "carrier": "Blue Dart Aviation",
-    "topic": "Fleet",
-    "date": "2026-12-23",
-    "published_at": "2026-12-23T20:28:00-05:00",
-    "source": "EagletoCargo",
-    "url": "https://www.bluedart.com/press351",
-    "summary": "Blue Dart has returned a 1992-built converted Boeing 757 to service after a major structural inspection. Its experience highlights the difference between an inspection milestone and an aircraft’s approved structural life.",
-    "body": [
-      "A cargo 757 can still be earning its keep more than three decades after leaving the factory. On December 22, India’s Blue Dart announced that its converted 757, VT-BDN, had finished what the company says Boeing confirmed was the type’s first inspection at the 50,000-cycle level. The aircraft entered the check with 49,420 cycles and roughly 69,000 flight hours.",
-      "This was far more than a routine shop visit. Blue Dart describes nearly two years of engineering effort, not necessarily two years out of service, with more than 1,250 tasks. These included a heavy C-check, age-related and post-conversion work, and repairs or other restorative work on about 100 major structural elements. With support from Boeing and oversight from India’s DGCA, the aircraft completed a test flight and returned to revenue operations.",
-      "Why cycles matter: repeated takeoffs, landings and pressurization put recurring loads on the airframe. Flight hours and cycles both matter, and completing a major inspection does not erase the aircraft’s accumulated history. For U.S. Part 121 operators, 14 CFR 121.1115 lists 50,000 cycles as the 757’s default limit of validity (LOV) when no approved LOV is available under the rule. The applicable LOV in the approved maintenance program governs continued operation; going beyond it requires an approved extension. The Indian aircraft’s inspection milestone should not be confused with the U.S. default limit or interpreted as a new life-extension approval. Blue Dart has not disclosed its applicable LOV or remaining structural life.",
-      "The lesson goes beyond one Indian freighter. UPS’s September 30 fleet fact sheet lists 75 Boeing 757s. Its recently announced 777 order adds long-range capability, with the first new aircraft expected in 2028, but UPS has not described the order as a one-for-one replacement for the 757. Keeping existing aircraft productive between fleet renewal decisions requires planning for maintenance capacity, inspection findings, parts and downtime. A 50,000-cycle check is a reminder that the availability of engineering and maintenance resources is itself part of the cargo fleet equation."
-    ],
-    "sources": [
-      {
-        "label": "Blue Dart announcement, December 22",
-        "url": "https://www.bluedart.com/press351"
-      },
-      {
-        "label": "Blue Dart stock exchange filing, December 22",
-        "url": "https://nsearchives.nseindia.com/corporate/pooja_sanghvi_22122026132333_SE_Letter-Press_Release.pdf#page=2"
-      },
-      {
-        "label": "14 CFR 121.1115, limit of validity",
-        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-121/subpart-AA/section-121.1115"
-      },
-      {
-        "label": "UPS fleet fact sheet, September 30, 2026",
-        "url": "https://about.ups.com/content/dam/upsstories/images/our-company/global-presence/corporate-facts/aircraft-fleet-facts.pdf#page=1"
-      },
-      {
-        "label": "UPS 777 order announcement, December 17",
-        "url": "https://about.ups.com/us/en/newsroom/press-releases/customer-first/ups-adds-reach-and-capacity-with-20-boeing-777-aircraft-to-accel.html"
-      }
-    ]
-  },
-  {
     "slug": "warsaw-cargo-takes-second-airbus-a321-converted-freighter-from-atsg-ab52c212",
     "title": "Warsaw Cargo takes second Airbus A321 converted freighter from ATSG",
     "desk": "us",
@@ -149,6 +108,47 @@
     "source": "Payload Asia",
     "url": "https://payloadasia.com/2026/12/cathay-cargo-carries-more-freight-first-11-months-2026/",
     "summary": ""
+  },
+  {
+    "slug": "blue-dart-757-50000-cycle-check",
+    "title": "What a 50,000-cycle check means for a cargo 757",
+    "browser_title": "Blue Dart’s 50,000-cycle Boeing 757 inspection: keeping aging freighters flying",
+    "desk": "industry",
+    "carrier": "Blue Dart Aviation",
+    "topic": "Fleet",
+    "date": "2026-12-23",
+    "published_at": "2026-12-23T20:28:00-05:00",
+    "source": "EagletoCargo",
+    "url": "https://www.bluedart.com/press351",
+    "summary": "Blue Dart has returned a 1992-built converted Boeing 757 to service after a major structural inspection. Its experience highlights the difference between an inspection milestone and an aircraft’s approved structural life.",
+    "body": [
+      "A cargo 757 can still be earning its keep more than three decades after leaving the factory. On December 22, India’s Blue Dart announced that its converted 757, VT-BDN, had finished what the company says Boeing confirmed was the type’s first inspection at the 50,000-cycle level. The aircraft entered the check with 49,420 cycles and roughly 69,000 flight hours.",
+      "This was far more than a routine shop visit. Blue Dart describes nearly two years of engineering effort, not necessarily two years out of service, with more than 1,250 tasks. These included a heavy C-check, age-related and post-conversion work, and repairs or other restorative work on about 100 major structural elements. With support from Boeing and oversight from India’s DGCA, the aircraft completed a test flight and returned to revenue operations.",
+      "Why cycles matter: repeated takeoffs, landings and pressurization put recurring loads on the airframe. Flight hours and cycles both matter, and completing a major inspection does not erase the aircraft’s accumulated history. For U.S. Part 121 operators, 14 CFR 121.1115 lists 50,000 cycles as the 757’s default limit of validity (LOV) when no approved LOV is available under the rule. The applicable LOV in the approved maintenance program governs continued operation; going beyond it requires an approved extension. The Indian aircraft’s inspection milestone should not be confused with the U.S. default limit or interpreted as a new life-extension approval. Blue Dart has not disclosed its applicable LOV or remaining structural life.",
+      "The lesson goes beyond one Indian freighter. UPS’s September 30 fleet fact sheet lists 75 Boeing 757s. Its recently announced 777 order adds long-range capability, with the first new aircraft expected in 2028, but UPS has not described the order as a one-for-one replacement for the 757. Keeping existing aircraft productive between fleet renewal decisions requires planning for maintenance capacity, inspection findings, parts and downtime. A 50,000-cycle check is a reminder that the availability of engineering and maintenance resources is itself part of the cargo fleet equation."
+    ],
+    "sources": [
+      {
+        "label": "Blue Dart announcement, December 22",
+        "url": "https://www.bluedart.com/press351"
+      },
+      {
+        "label": "Blue Dart stock exchange filing, December 22",
+        "url": "https://nsearchives.nseindia.com/corporate/pooja_sanghvi_22122026132333_SE_Letter-Press_Release.pdf#page=2"
+      },
+      {
+        "label": "14 CFR 121.1115, limit of validity",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-121/subpart-AA/section-121.1115"
+      },
+      {
+        "label": "UPS fleet fact sheet, September 30, 2026",
+        "url": "https://about.ups.com/content/dam/upsstories/images/our-company/global-presence/corporate-facts/aircraft-fleet-facts.pdf#page=1"
+      },
+      {
+        "label": "UPS 777 order announcement, December 17",
+        "url": "https://about.ups.com/us/en/newsroom/press-releases/customer-first/ups-adds-reach-and-capacity-with-20-boeing-777-aircraft-to-accel.html"
+      }
+    ]
   },
   {
     "slug": "arturo-merino-ben-tez-international-airport-sees-saasa-and-agunsa-take-ad2fad00",
