@@ -1,5 +1,59 @@
 [
   {
+    "slug": "korean-air-incheon-cargo-backlog",
+    "title": "Incheon cargo backlog: more lift doesn't guarantee faster delivery",
+    "browser_title": "Korean Air Incheon cargo backlog: why flight capacity and ground throughput differ",
+    "desk": "world",
+    "carrier": "Korean Air",
+    "topic": "Cargo Operations",
+    "date": "2026-12-24",
+    "published_at": "2026-12-24T21:28:00-05:00",
+    "source": "EagletoCargo",
+    "url": "https://www.mk.co.kr/en/business/12242279",
+    "summary": "A week after Korean Air integrated Asiana, import cargo at Incheon faces extended processing times. The carrier cites equipment problems and peak-season demand. The disruption illustrates why capacity on the aircraft is only part of the equation.",
+    "body": [
+      "Korean Air’s enlarged network is facing a ground-handling challenge at its home hub. The airline has acknowledged delays releasing imports at Incheon Cargo Terminal 1 following the December 17 integration of Asiana Airlines. A December 24 Maeil Business Newspaper analysis of Korean Air’s flight-level handling records found average processing times rose from 3 hours 57 minutes on December 14 to 12 hours 7 minutes on December 22. On that latter date, 48 of 93 flights with recorded times took at least 12 hours. These are terminal cargo-processing times, not flight delays or average truck waiting times.",
+      "The airline attributes the backlog to malfunctions in automated cargo handling and transfer equipment, compounded by seasonal volumes. It told Maeil that equipment had been restored and extra workers assigned to clear accumulated freight, but disputed claims that merger-related staffing or coordination problems were responsible. The newspaper reported conflicting accounts from the terminal workforce. There is no verified date for the backlog to be fully cleared, nor an established causal link between the merger and the equipment failures.",
+      "Korean Air had estimated that combining its network with Asiana’s passenger belly capacity could expand its cargo capacity by about 20%. That is a forecast of available lift, not a measured increase in throughput at Incheon. Asiana’s dedicated freighter business was sold to Air Incheon (now AirZeta) in 2025 as part of the competition approval process, so the capacity forecast should not be confused with an influx of Asiana freighters.",
+      "The timing is notable because Korean Air had already invested in ground capacity. Equipment supplier Lödige Industries announced in November that a modernization project completed in September increased the terminal’s rated unit load device (ULD) processing capacity from 18 to 30 per hour; it projected a more than 25% improvement in overall handling capacity. Those figures describe capacity, not the amount actually processed on a given day. The specific equipment involved in the current disruption has not been identified publicly.",
+      "For air cargo operators, the useful distinction is between flight capacity and end-to-end throughput. An aircraft can arrive on schedule while its freight waits for breakdown, sorting, release or collection. At another major hub this week, the Air Cargo Community Frankfurt released voluntary guidelines for truck appointments, availability and arrival coordination. That illustrates a separate effort to improve the handoff between air and road transport. During a surge, a recovery plan needs reliable equipment, sufficient backup handling capability, visibility into the age of the backlog and a realistic pickup schedule. A runway arrival is only one milestone in a shipment’s journey."
+    ],
+    "sources": [
+      {
+        "label": "Korean Air Cargo import-delay notice (Korean)",
+        "url": "https://cargosvc.koreanair.com/"
+      },
+      {
+        "label": "Maeil Business Newspaper’s December 24 reporting",
+        "url": "https://www.mk.co.kr/en/business/12242279"
+      },
+      {
+        "label": "Korean Air integration announcement, December 17",
+        "url": "https://news.koreanair.com/?p=34478"
+      },
+      {
+        "label": "Korean Air Cargo capacity outlook, November 30 (Korean)",
+        "url": "https://news.koreanair.com/%EC%9D%B8%ED%84%B0%EB%B7%B0-%EB%B0%98%EB%8F%84%EC%B2%B4-k-%EB%B7%B0%ED%8B%B0-%EA%B3%A0%EB%B6%80%EA%B0%80%EC%B9%98-%EA%B8%80%EB%A1%9C%EB%B2%8C-%EC%88%98%EC%B6%9C%EC%97%90-%EB%82%A0%EA%B0%9C/"
+      },
+      {
+        "label": "AirZeta company history",
+        "url": "https://www.airzetacargo.com/company.php"
+      },
+      {
+        "label": "European Commission merger remedies",
+        "url": "https://ec.europa.eu/commission/presscorner/detail/en/mex_24_6122"
+      },
+      {
+        "label": "Lödige Industries terminal modernization announcement",
+        "url": "https://www.lodige.com/en-global/company/about-us/news/newsdetail/loedige-industries-completes-cargo-terminal-modernization-for-korean-air-at-incheon-international-airport/"
+      },
+      {
+        "label": "Air Cargo Community Frankfurt truck-handling guidelines, December 21",
+        "url": "https://www.aircargocommunity.com/en/news/pressemitteilung/leitlinien-fuer-lkw-abfertigung-am-flughafen-frankfurt/"
+      }
+    ]
+  },
+  {
     "slug": "tide-cargo-becomes-gssa-for-latam-cargo-in-four-european-countries-4b9d0f7e",
     "title": "TIDE Cargo becomes GSSA for LATAM Cargo in four European countries",
     "desk": "world",
