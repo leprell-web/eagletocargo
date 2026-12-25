@@ -1,5 +1,45 @@
 [
   {
+    "slug": "atlas-air-747-moncton-diversion",
+    "title": "Atlas Air 747-8F diverts to Moncton on Christmas Day",
+    "browser_title": "Atlas Air Flight 5Y8694: Christmas Day Moncton diversion after reported pressurization problem",
+    "desk": "us",
+    "carrier": "Atlas Air",
+    "topic": "Safety",
+    "date": "2026-12-25",
+    "published_at": "2026-12-25T18:27:00-05:00",
+    "source": "EagletoCargo",
+    "url": "https://aerocorner.com/news/atlas-5y8694-n857gt-747-8f-chicago-liege-depressurization-moncton/",
+    "summary": "Public flight records confirm that an Atlas Air Boeing 747 freighter bound for Liège diverted to Moncton, Canada, on December 25. Aviation reporting describes a pressurization problem; the carrier has not publicly confirmed the reason.",
+    "body": [
+      "Atlas Air Flight 5Y8694, a Boeing 747-8F flying from Chicago O’Hare to Liège, Belgium, landed instead at Greater Moncton Roméo LeBlanc International Airport in New Brunswick on Christmas morning. FlightAware’s Moncton arrivals and AirNav Radar’s aircraft history both record the arrival; AirNav identifies the aircraft as N857GT. The FAA registry identifies that registration as a Boeing 747-87UF.",
+      "AeroCorner, citing The Aviation Herald and flight tracking, reports that the crew encountered a pressurization problem over eastern Canada and descended before diverting. The report also describes changes in diversion plans and a go-around at Moncton. Public tracking corroborates the ultimate diversion but cannot establish the underlying malfunction, the crew’s decision-making or the aircraft’s condition. EagletoCargo has not located a public statement from Atlas Air or a confirmed statement from Canadian safety authorities about the event.",
+      "For cargo pilots, the eventual choice of diversion airport is a useful subject for follow-up once more information is available. Weather, aircraft capability after a malfunction, fuel and suitable airport facilities can all matter to a diversion decision. The public record does not yet establish which of these factors determined the crew’s decisions on Flight 5Y8694. Any assessment of the event should wait for corroborated information from the operator or safety authorities."
+    ],
+    "sources": [
+      {
+        "label": "AirNav Radar aircraft history: N857GT, December 25",
+        "url": "https://www.airnavradar.com/data/registration/N857GT"
+      },
+      {
+        "label": "FlightAware: Greater Moncton arrivals",
+        "url": "https://www.flightaware.com/live/airport/CYQM"
+      },
+      {
+        "label": "Flightradar24: Flight 5Y8694 scheduled route",
+        "url": "https://www.flightradar24.com/data/flights/5y8694"
+      },
+      {
+        "label": "FAA aircraft registry: N857GT",
+        "url": "https://registry.faa.gov/AircraftInquiry/Search/NNumberResult?nNumberTxt=857GT"
+      },
+      {
+        "label": "AeroCorner reporting, December 25",
+        "url": "https://aerocorner.com/news/atlas-5y8694-n857gt-747-8f-chicago-liege-depressurization-moncton/"
+      }
+    ]
+  },
+  {
     "slug": "qatar-airways-cargo-adds-boeing-777-freighter-with-dedicated-aerospace-c750cab6",
     "title": "Qatar Airways Cargo adds Boeing 777 freighter with dedicated Aerospace livery",
     "desk": "world",
