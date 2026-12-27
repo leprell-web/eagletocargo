@@ -1,5 +1,46 @@
 [
   {
+    "slug": "boeing-757-structural-inspection-december-2026",
+    "title": "Three FAA structural directives put the aging 757 in focus",
+    "browser_title": "Boeing 757 airworthiness directives: December 28 frame inspection and January wing and skin rules",
+    "desk": "industry",
+    "carrier": "Industry",
+    "topic": "Safety Briefing",
+    "date": "2026-12-27",
+    "published_at": "2026-12-27T14:06:00-05:00",
+    "source": "EagletoCargo",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-20/html/2026-23688.htm",
+    "summary": "A fuselage-frame inspection directive covering all Boeing 757 variants takes effect December 28. Two narrower rules address other structural concerns, including a newly public FAA rule for certain scimitar-winglet aircraft. The distinction matters for cargo fleets.",
+    "body": [
+      "The FAA’s AD 2026-23-05 takes effect Monday, December 28. It applies to the 757-200, -200PF, -200CB and -300 in any certification category, including factory-built freighters and converted passenger aircraft. The agency acted after Boeing reported three instances of cracking at previously reinforced lower fuselage frames in section 46. The directive includes inspections of existing reinforcement repairs in sections 43 and 46, since older repairs may need their subsequent inspection requirements reevaluated.",
+      "The FAA estimates that 427 U.S.-registered aircraft are within the rule’s scope and that the initial inspection could require up to 263 labor hours per aircraft. That is an estimated workload, not a prediction of aircraft downtime or a count of aircraft with cracks. Airlines for America and FedEx Express asked for an extended compliance period for certain previously approved repairs, citing the potential operational burden. The FAA declined. Initial inspection timing follows the incorporated Boeing bulletin; applicable corrective actions where repairs are identified must meet the directive’s requirements before further flight. December 28 is the rule’s effective date, not a universal fleet grounding date.",
+      "Two other structural rules have different applicability. AD 2026-25-02, effective January 14, 2027, covers specified 757-200 and -200CB aircraft identified in its Boeing bulletin and addresses fatigue-related concerns around fuselage skin joints. Separately, the FAA’s public-inspection copy of AD 2026-26-02 is scheduled for publication December 28, with an effective date 15 days after publication. It concerns certain 757-200s modified under STC ST01518SE and provisioned for scimitar blended winglets, even if the winglets are not currently installed. The FAA reports 13 recent crack findings in the outer wing skin around access-panel fasteners and estimates 40 U.S.-registered aircraft are within that narrower rule’s scope. It does not replace the February wing inspection directive.",
+      "For cargo operators, the important distinction is between an aircraft type, its modification history and its individual maintenance records. UPS’s September 30 fleet fact sheet lists 75 757-200s, and FedEx participated in the frame-rule consultation. That does not establish how many freighters need additional repairs, how many fall within the scimitar-winglet rule or whether any flights will be affected. Airworthiness planning depends on the actual directive, referenced maintenance data and each aircraft’s compliance status."
+    ],
+    "sources": [
+      {
+        "label": "FAA AD 2026-23-05, final rule (November 20)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-20/html/2026-23688.htm"
+      },
+      {
+        "label": "FAA AD 2026-25-02, final rule (December 10)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-10/html/2026-25134.htm"
+      },
+      {
+        "label": "FAA AD 2026-26-02, public-inspection copy scheduled for December 28",
+        "url": "https://public-inspection.federalregister.gov/2026-26287.pdf"
+      },
+      {
+        "label": "FAA AD 2026-04-06, earlier wing inspection rule",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-02-26/html/2026-03856.htm"
+      },
+      {
+        "label": "UPS September 30, 2026 fleet fact sheet",
+        "url": "https://about.ups.com/content/dam/upsstories/images/our-company/global-presence/corporate-facts/aircraft-fleet-facts.pdf"
+      }
+    ]
+  },
+  {
     "slug": "qatar-airways-cargo-adds-boeing-777-freighter-with-dedicated-aerospace-c750cab6",
     "title": "Qatar Airways Cargo adds Boeing 777 freighter with dedicated Aerospace livery",
     "desk": "world",
