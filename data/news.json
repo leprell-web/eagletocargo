@@ -1,5 +1,46 @@
 [
   {
+    "slug": "cuba-airspace-restrictions-cargo-december-2026",
+    "title": "FAA extends Cuba airspace ban: what it means for cargo flights",
+    "browser_title": "Cuba airspace restriction: FAA extends Havana FIR ban and EASA warns cargo operators",
+    "desk": "industry",
+    "carrier": "Industry",
+    "topic": "Safety Briefing",
+    "date": "2026-12-28",
+    "published_at": "2026-12-28T13:28:00-05:00",
+    "source": "EagletoCargo",
+    "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs/czib-2026-10",
+    "summary": "An emergency FAA restriction covering the Havana flight information region has been extended into Tuesday. Cargo flights that normally cross the region face potential changes in fuel, flight time and connections, even if they never land in Cuba.",
+    "body": [
+      "The FAA has prohibited covered U.S. civil aviation operations throughout the Havana flight information region (MUFH) following U.S. military strikes in Cuba on December 28. The original emergency notice, A0059/26, was replaced by A0060/26, which extends the scheduled expiration to 1400 UTC (9 a.m. Eastern) on December 29, according to the updated notice reproduced by Flightradar24. The prohibition covers U.S. airlines and commercial operators, including cargo carriers, with specified foreign-carrier, FAA-authorization and emergency exceptions. The expiration is subject to further change; it is not a guarantee of reopening.",
+      "EASA separately issued conflict-zone bulletin CZIB-2026-10, recommending that operators within its stated scope avoid the Havana region at every flight level through January 4, unless revised earlier. The European bulletin also warns of risks in neighboring airspace. The U.S. restriction and European recommendation are distinct measures, not evidence of a universal closure imposed by Cuban authorities.",
+      "The implications extend beyond service to Havana. The FAA’s December 28 operations plan confirmed that an airspace flow program had been extended in response to the Havana FIR restrictions. Miami International Airport describes itself as the leading U.S. international freight gateway, serving more than 35 dedicated cargo airlines and over 100 destinations. Caribbean and Latin American freight flows using affected airspace may therefore face longer flight times, different fuel requirements and tighter onward connections. Passenger cancellations can also reduce belly-cargo capacity.",
+      "For cargo dispatchers and crews, the operational issue is the changing safety and airspace picture, not simply the distance around a region. Verify current official notices and company guidance before departure, review fuel and alternate planning for revised routes, and allow for potential disruption to downstream sort and crew schedules. EagletoCargo has not confirmed individual UPS, FedEx or other cargo flight cancellations, a freight backlog or a quantified capacity reduction caused by the restriction."
+    ],
+    "sources": [
+      {
+        "label": "FAA original emergency NOTAM A0059/26 (December 28)",
+        "url": "https://notams.aim.faa.gov/notamSearch/createNotamPdf?download=true&transactionid=83621315#page=1"
+      },
+      {
+        "label": "Updated FAA NOTAM A0060/26, reproduced by Flightradar24",
+        "url": "https://www.flightradar24.com/blog/aviation-news/airspace-restrictions-in-place-following-us-strikes-on-cuba/"
+      },
+      {
+        "label": "EASA conflict-zone bulletin CZIB-2026-10",
+        "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs/czib-2026-10"
+      },
+      {
+        "label": "FAA Air Traffic Control System Command Center operations plan, December 28",
+        "url": "https://www.fly.faa.gov/adv/adv_otherdis?adv_date=12282026&advn=79"
+      },
+      {
+        "label": "Miami International Airport cargo service development",
+        "url": "https://www.miami-airport.com/home-cargo.asp"
+      }
+    ]
+  },
+  {
     "slug": "flying-the-routes-widebodies-are-rarely-seen-the-role-of-the-regional-2d44567a",
     "title": "Flying the routes widebodies are rarely seen: the role of the regional freighter",
     "desk": "industry",
