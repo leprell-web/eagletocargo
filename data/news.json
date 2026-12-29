@@ -56,8 +56,8 @@
   },
   {
     "slug": "cuba-airspace-restrictions-cargo-december-2026",
-    "title": "FAA extends Cuba airspace ban: what it means for cargo flights",
-    "browser_title": "Cuba airspace restriction: FAA extends Havana FIR ban and EASA warns cargo operators",
+    "title": "FAA narrows Cuba airspace ban: what it means for cargo flights",
+    "browser_title": "Cuba airspace restriction: FAA narrows U.S. ban, EASA warning remains",
     "desk": "industry",
     "carrier": "Industry",
     "topic": "Safety Briefing",
@@ -65,12 +65,13 @@
     "published_at": "2026-12-28T13:28:00-05:00",
     "source": "EagletoCargo",
     "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs/czib-2026-10",
-    "summary": "The FAA has extended its emergency Havana FIR restriction again, until 2 p.m. Eastern on December 29. Cargo flights that normally cross the region face potential changes in fuel, flight time and connections, even if they never land in Cuba.",
+    "summary": "The FAA has narrowed its emergency prohibition to part of eastern Cuba until 2 p.m. Eastern on December 30. EASA still recommends avoiding the entire Havana FIR through January 4. Cargo operators face a changing safety and airspace picture.",
     "body": [
-      "December 29 update: The FAA has replaced the earlier emergency notice with NOTAM A0061/26, extending the scheduled expiration of the Havana FIR prohibition to 1900 UTC (2 p.m. Eastern) on December 29. The previous notice, A0060/26, had been due to expire at 9 a.m. Eastern. The restriction applies at all altitudes to covered U.S. civil aviation operations, including cargo carriers, with specified foreign-carrier, FAA-authorization and emergency exceptions. The scheduled expiration remains subject to further change; it is not a guarantee of reopening. The restriction originated on December 28 following U.S. military strikes in Cuba.",
+      "December 29 afternoon update: The FAA now lists NOTAM A0062/26, narrowing the U.S. emergency prohibition from the entire Havana flight information region (FIR) to a defined area in eastern Cuba, at all altitudes. The new notice is scheduled through 1900 UTC (2 p.m. Eastern) on December 30. This is a change in geographic scope, not a blanket reopening or a guarantee that airlines will resume service.",
+      "Earlier on December 29, NOTAM A0061/26 extended the whole-FIR prohibition to 1900 UTC (2 p.m. Eastern) that day, after A0060/26 had been due to expire at 9 a.m. Eastern. The emergency restrictions originated on December 28 following U.S. military strikes in Cuba. The new notice continues to cover U.S. civil aviation operations within its stated scope, including cargo carriers, with specified exceptions.",
       "EASA separately issued conflict-zone bulletin CZIB-2026-10, recommending that operators within its stated scope avoid the Havana region at every flight level through January 4, unless revised earlier. The European bulletin also warns of risks in neighboring airspace. The U.S. restriction and European recommendation are distinct measures, not evidence of a universal closure imposed by Cuban authorities.",
       "The implications extend beyond service to Havana. The FAA’s December 28 operations plan confirmed that an airspace flow program had been extended in response to the Havana FIR restrictions. Miami International Airport describes itself as the leading U.S. international freight gateway, serving more than 35 dedicated cargo airlines and over 100 destinations. Caribbean and Latin American freight flows using affected airspace may therefore face longer flight times, different fuel requirements and tighter onward connections. Passenger cancellations can also reduce belly-cargo capacity.",
-      "For cargo dispatchers and crews, the operational issue is the changing safety and airspace picture, not simply the distance around a region. Verify current official notices and company guidance before departure, review fuel and alternate planning for revised routes, and allow for potential disruption to downstream sort and crew schedules. EagletoCargo has not confirmed individual UPS, FedEx or other cargo flight cancellations, a freight backlog or a quantified capacity reduction caused by the restriction."
+      "For cargo dispatchers and crews, the important distinction is between a narrower U.S. prohibition, the separate European safety recommendation and individual airline decisions. Current official notices and company guidance remain essential. EagletoCargo has not confirmed specific UPS, FedEx or other cargo flight cancellations or resumptions, a freight backlog or a quantified capacity reduction attributable to the restrictions."
     ],
     "sources": [
       {
@@ -86,6 +87,10 @@
         "url": "https://www.faa.gov/air_traffic/publications/us_restrictions/KICZ_NOTAM_A0061_26_MUFH.pdf"
       },
       {
+        "label": "FAA NOTAM A0062/26 — December 29 narrowed restriction",
+        "url": "https://www.faa.gov/air_traffic/publications/us_restrictions/KICZ_NOTAM_A0062_26_CUBA.pdf"
+      },
+      {
         "label": "EASA conflict-zone bulletin CZIB-2026-10",
         "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs/czib-2026-10"
       },
@@ -97,7 +102,8 @@
         "label": "Miami International Airport cargo service development",
         "url": "https://www.miami-airport.com/home-cargo.asp"
       }
-    ]
+    ],
+    "updated_at": "2026-12-29T14:38:00-05:00"
   },
   {
     "slug": "boeing-757-structural-inspection-december-2026",
