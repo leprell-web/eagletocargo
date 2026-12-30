@@ -133,8 +133,8 @@
   },
   {
     "slug": "cuba-airspace-restrictions-cargo-december-2026",
-    "title": "FAA narrows Cuba airspace ban: what it means for cargo flights",
-    "browser_title": "Cuba airspace restriction: FAA narrows U.S. ban, EASA warning remains",
+    "title": "FAA extends narrowed Cuba airspace ban through New Year’s Day",
+    "browser_title": "Cuba airspace restriction: FAA extends narrower U.S. ban to January 1",
     "desk": "industry",
     "carrier": "Industry",
     "topic": "Safety Briefing",
@@ -142,9 +142,10 @@
     "published_at": "2026-12-28T13:28:00-05:00",
     "source": "EagletoCargo",
     "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs/czib-2026-10",
-    "summary": "The FAA has narrowed its emergency prohibition to part of eastern Cuba until 2 p.m. Eastern on December 30. EASA still recommends avoiding the entire Havana FIR through January 4. Cargo operators face a changing safety and airspace picture.",
+    "summary": "The FAA has extended its narrower emergency flight prohibition over part of eastern Cuba until 2 p.m. Eastern on January 1. EASA still recommends avoiding the entire Havana FIR through January 4.",
     "body": [
-      "December 29 afternoon update: The FAA now lists NOTAM A0062/26, narrowing the U.S. emergency prohibition from the entire Havana flight information region (FIR) to a defined area in eastern Cuba, at all altitudes. The new notice is scheduled through 1900 UTC (2 p.m. Eastern) on December 30. This is a change in geographic scope, not a blanket reopening or a guarantee that airlines will resume service.",
+      "December 30 update: The FAA has issued NOTAM A0064/26, extending the emergency flight prohibition over the same defined area of eastern Cuba through 1900 UTC (2 p.m. Eastern) on January 1, 2027. The new notice took effect at 1603 UTC on December 30. Its geographic scope and applicability remain unchanged from A0062/26. This extends the restriction by two days beyond its previous scheduled expiration; EASA’s separate whole-Havana-FIR recommendation remains in effect through January 4 unless revised.",
+      "December 29 afternoon update: The FAA issued NOTAM A0062/26, narrowing the U.S. emergency prohibition from the entire Havana flight information region (FIR) to a defined area in eastern Cuba, at all altitudes. That notice was scheduled through 1900 UTC (2 p.m. Eastern) on December 30. This is a change in geographic scope, not a blanket reopening or a guarantee that airlines will resume service.",
       "Earlier on December 29, NOTAM A0061/26 extended the whole-FIR prohibition to 1900 UTC (2 p.m. Eastern) that day, after A0060/26 had been due to expire at 9 a.m. Eastern. The emergency restrictions originated on December 28 following U.S. military strikes in Cuba. The new notice continues to cover U.S. civil aviation operations within its stated scope, including cargo carriers, with specified exceptions.",
       "EASA separately issued conflict-zone bulletin CZIB-2026-10, recommending that operators within its stated scope avoid the Havana region at every flight level through January 4, unless revised earlier. The European bulletin also warns of risks in neighboring airspace. The U.S. restriction and European recommendation are distinct measures, not evidence of a universal closure imposed by Cuban authorities.",
       "The implications extend beyond service to Havana. The FAA’s December 28 operations plan confirmed that an airspace flow program had been extended in response to the Havana FIR restrictions. Miami International Airport describes itself as the leading U.S. international freight gateway, serving more than 35 dedicated cargo airlines and over 100 destinations. Caribbean and Latin American freight flows using affected airspace may therefore face longer flight times, different fuel requirements and tighter onward connections. Passenger cancellations can also reduce belly-cargo capacity.",
@@ -168,6 +169,10 @@
         "url": "https://www.faa.gov/air_traffic/publications/us_restrictions/KICZ_NOTAM_A0062_26_CUBA.pdf"
       },
       {
+        "label": "FAA NOTAM A0064/26 — December 30 extension through January 1",
+        "url": "https://www.faa.gov/air_traffic/publications/us_restrictions/KICZ_NOTAM_A0064_26_CUBA.pdf"
+      },
+      {
         "label": "EASA conflict-zone bulletin CZIB-2026-10",
         "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs/czib-2026-10"
       },
@@ -180,7 +185,7 @@
         "url": "https://www.miami-airport.com/home-cargo.asp"
       }
     ],
-    "updated_at": "2026-12-29T14:38:00-05:00"
+    "updated_at": "2026-12-30T13:28:00-05:00"
   },
   {
     "slug": "boeing-757-structural-inspection-december-2026",
