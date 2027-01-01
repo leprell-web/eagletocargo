@@ -226,8 +226,8 @@
   },
   {
     "slug": "cuba-airspace-restrictions-cargo-december-2026",
-    "title": "FAA extends narrowed Cuba airspace ban through New Year’s Day",
-    "browser_title": "Cuba airspace restriction: FAA extends narrower U.S. ban to January 1",
+    "title": "FAA extends narrowed Cuba airspace ban through January 3",
+    "browser_title": "Cuba airspace restriction: FAA extends narrower U.S. ban to January 3",
     "desk": "industry",
     "carrier": "Industry",
     "topic": "Safety Briefing",
@@ -235,9 +235,10 @@
     "published_at": "2026-12-28T13:28:00-05:00",
     "source": "EagletoCargo",
     "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs/czib-2026-10",
-    "summary": "The FAA’s narrower emergency flight prohibition over part of eastern Cuba runs through January 1, while EASA still recommends avoiding the entire Havana FIR through January 4. Flight tracking shows limited freighter activity between Miami and Havana.",
+    "summary": "A new FAA emergency notice extends the flight prohibition over part of eastern Cuba through January 3, while EASA still recommends avoiding the entire Havana FIR through January 4. Limited freighter activity has been tracked between Miami and Havana.",
     "body": [
-      "December 31 update: Flightradar24 records show SKYhigh Cargo Express operated its converted Boeing 737-400 freighter (HI1062) from Miami to Havana as DO3915 and back as DO3916 on December 30. Reuters separately reported that a small number of cargo and charter flights had reached Havana that day. The tracked round trip is evidence of limited freighter activity following the narrowing of the FAA prohibition, not evidence of a full recovery or of the volume of freight carried. The FAA and EASA notices remain unchanged.",
+      "January 1 update: The FAA issued NOTAM A0001/27, effective at 1553 UTC on January 1, extending the emergency prohibition for specified U.S. civil operations through 1900 UTC (2 p.m. Eastern) on January 3. The geographic scope and applicability are unchanged from A0064/26; there has been no blanket reopening. The new notice was confirmed in the FAA’s live NOTAM Search at 1927 UTC on January 1. EASA’s separate whole-Havana-FIR recommendation continues through January 4 unless revised.",
+      "December 31 update: Flightradar24 records show SKYhigh Cargo Express operated its converted Boeing 737-400 freighter (HI1062) from Miami to Havana as DO3915 and back as DO3916 on December 30. Reuters separately reported that a small number of cargo and charter flights had reached Havana that day. The tracked round trip is evidence of limited freighter activity following the narrowing of the FAA prohibition, not evidence of a full recovery or of the volume of freight carried. At the time of that update, the FAA and EASA notices remained unchanged.",
       "December 30 update: The FAA has issued NOTAM A0064/26, extending the emergency flight prohibition over the same defined area of eastern Cuba through 1900 UTC (2 p.m. Eastern) on January 1, 2027. The new notice took effect at 1603 UTC on December 30. Its geographic scope and applicability remain unchanged from A0062/26. This extends the restriction by two days beyond its previous scheduled expiration; EASA’s separate whole-Havana-FIR recommendation remains in effect through January 4 unless revised.",
       "December 29 afternoon update: The FAA issued NOTAM A0062/26, narrowing the U.S. emergency prohibition from the entire Havana flight information region (FIR) to a defined area in eastern Cuba, at all altitudes. That notice was scheduled through 1900 UTC (2 p.m. Eastern) on December 30. This is a change in geographic scope, not a blanket reopening or a guarantee that airlines will resume service.",
       "Earlier on December 29, NOTAM A0061/26 extended the whole-FIR prohibition to 1900 UTC (2 p.m. Eastern) that day, after A0060/26 had been due to expire at 9 a.m. Eastern. The emergency restrictions originated on December 28 following U.S. military strikes in Cuba. The new notice continues to cover U.S. civil aviation operations within its stated scope, including cargo carriers, with specified exceptions.",
@@ -267,6 +268,14 @@
         "url": "https://www.faa.gov/air_traffic/publications/us_restrictions/KICZ_NOTAM_A0064_26_CUBA.pdf"
       },
       {
+        "label": "FAA NOTAM A0001/27 (January 1 extension through January 3)",
+        "url": "https://notams.aim.faa.gov/notamSearch/createNotamPdf?download=true&transactionid=83668243"
+      },
+      {
+        "label": "FAA live NOTAM Search (KICZ, checked January 1)",
+        "url": "https://notams.aim.faa.gov/notamSearch/"
+      },
+      {
         "label": "EASA conflict-zone bulletin CZIB-2026-10",
         "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs/czib-2026-10"
       },
@@ -291,7 +300,7 @@
         "url": "https://www.reuters.com/business/aerospace-defense/american-commercial-jets-fly-over-cuba-en-route-jamaica-first-since-military-2026-12-30/"
       }
     ],
-    "updated_at": "2026-12-31T07:39:00-05:00"
+    "updated_at": "2027-01-01T14:28:00-05:00"
   },
   {
     "slug": "boeing-757-structural-inspection-december-2026",
