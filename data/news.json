@@ -1,5 +1,43 @@
 [
   {
+    "slug": "ryan-air-bethel-cargo-crash-ntsb-preliminary",
+    "title": "NTSB preliminary report details deteriorating weather before Alaska cargo crash",
+    "browser_title": "Ryan Air Bethel cargo crash: NTSB preliminary report ANC27FA006",
+    "desk": "us",
+    "carrier": "Ryan Air",
+    "topic": "Safety Briefing",
+    "date": "2026-12-31",
+    "published_at": "2027-01-01T11:27:00-05:00",
+    "source": "EagletoCargo",
+    "url": "https://ryanalaska.com/7122-2/",
+    "summary": "A December 31 preliminary report describes a radio exchange about worsening weather before the November 28 crash of a Ryan Air cargo flight near Bethel, Alaska. Investigators have not determined the cause.",
+    "body": [
+      "Ryan Air confirmed on December 31 that the National Transportation Safety Board had released its preliminary report into the November 28 accident near Bethel. The Cessna T207A was operating a Part 135 cargo flight from Bethel to Akiak when it crashed shortly after departure. Pilot Jared Hawkins, the sole occupant, was killed.",
+      "According to the preliminary report, another pilot in the area decided to return to Bethel as snowfall reduced visibility. That pilot reported experiencing disorientation associated with light reflecting off the snow and advised the Ryan Air pilot by radio that conditions were worsening. Weather observations at Bethel and nearby Kwethluk recorded a deterioration in visibility around the time of departure.",
+      "Investigators are examining the flight path, recorded communications, weather and aircraft wreckage. The report describes a descending turn before tracking data ended and notes that the wreckage was retained for further examination. Detailed airframe and engine examinations remain pending. The NTSB has not established whether weather, spatial disorientation or any other factor caused the accident.",
+      "Even before a final report, the documented weather exchange offers a useful prompt for training discussions: how flight crews and operational-control personnel share rapidly changing conditions, reassess a departure or continuation decision, and respond when visual references become unreliable. This was a single-pilot Part 135 operation, not a Part 121 airline flight; the broader training questions are not findings about this pilot or Ryan Air.",
+      "Ryan Air said it continues to cooperate with the investigation and expressed sympathy for Hawkins’s family and colleagues. The NTSB investigation is ANC27FA006."
+    ],
+    "sources": [
+      {
+        "label": "Ryan Air statement on the NTSB preliminary report, December 31",
+        "url": "https://ryanalaska.com/7122-2/"
+      },
+      {
+        "label": "NTSB preliminary report ANC27FA006 (public report)",
+        "url": "https://data.ntsb.gov/carol-repgen/api/Aviation/ReportMain/GenerateNewestReport/204240/pdf"
+      },
+      {
+        "label": "NTSB preliminary report text reproduced by FlarePath",
+        "url": "https://flarepath.coralcomp.com/cases/ANC27FA006"
+      },
+      {
+        "label": "Alaska’s News Source, December 31 reporting",
+        "url": "https://www.alaskasnewssource.com/2026/12/31/new-report-separate-pilot-alerted-ryan-air-pilot-worsening-weather-conditions-just-before-fatal-crash/"
+      }
+    ]
+  },
+  {
     "slug": "allied-aviation-aims-to-capitalise-on-india-s-evolving-air-cargo-marke-90beffea",
     "title": "Allied Aviation aims to capitalise on India’s evolving air cargo market",
     "desk": "industry",
