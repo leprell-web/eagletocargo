@@ -1,8 +1,8 @@
 [
   {
     "slug": "dubai-airspace-disruption-january-2027",
-    "title": "Partial UAE airspace closure disrupts flights at Dubai’s two cargo gateways",
-    "browser_title": "Dubai airspace disruption: DXB and DWC flights affected January 2",
+    "title": "EASA broadens Middle East airspace warning as Dubai cargo bookings are restricted",
+    "browser_title": "Middle East aviation disruption: EASA warning and Dubai cargo booking restrictions",
     "desk": "world",
     "carrier": "Industry",
     "topic": "Safety Briefing",
@@ -10,16 +10,26 @@
     "published_at": "2027-01-01T23:28:00-05:00",
     "source": "EagletoCargo",
     "url": "https://www.dubaieye1038.com/news/local/dubai-airports-says-some-flights-impacted-due-to-partial-closure-of-uae-airspace/",
-    "summary": "Dubai Airports confirmed disruptions at DXB and DWC after a temporary partial UAE airspace closure. Emirates has resumed passenger check-in, but its latest list names 44 outbound-and-return flight pairs canceled for January 2. Limited inbound and outbound SkyCargo freighter operations have been verified; cargo acceptance and shipment volumes remain unconfirmed.",
+    "summary": "EASA has issued an all-altitude avoidance recommendation for 12 Middle East flight information regions through January 4. Air France KLM Martinair Cargo has stopped accepting bookings for several affected destinations, with Martinair Dubai World Central service suspended until further notice. Some SkyCargo freighter movements have been verified, but the overall freight impact remains unknown.",
     "body": [
+      "The European Union Aviation Safety Agency (EASA) issued a new conflict-zone bulletin, CZIB-2027-01, on January 2, recommending that covered operators avoid the airspace of 12 Middle East flight information regions, including the UAE, Qatar, Oman and Saudi Arabia. Valid through January 4 unless reviewed earlier, it supersedes seven earlier regional bulletins and an Israel information note. It applies to EASA-regulated operators and EASA-authorized foreign operators when flying under their third-country operator authorization to, from or within the EU. This is a safety recommendation, not a blanket worldwide legal closure.",
+      "Air France KLM Martinair Cargo has separately confirmed restrictions in its January 2 operational update. The group listed Air France flights to and from Dubai International and Tel Aviv as suspended through January 3, KLM Dubai International, Riyadh and Dammam services through March 26, and Martinair Dubai World Central services until further notice. It is not accepting bookings to the listed stations until it updates that restriction and has asked customers not to deliver shipments destined for them to its warehouses. The notice does not establish that every listed suspension began on January 2 or that other carriers have stopped accepting freight.",
       "Dubai Airports confirmed to local broadcaster ARN on January 2 that some flights at Dubai International (DXB) and Dubai World Central–Al Maktoum International (DWC) were delayed or canceled after a temporary partial closure of UAE airspace. The airport operator described the measure as a precaution in response to changing regional security conditions. The Wall Street Journal separately reported the airport operator’s statement. Neither statement establishes a complete or sustained shutdown of both airports.",
       "Emirates initially suspended passenger check-in for Dubai departures and listed 23 canceled outbound flights for January 2. Its 0950 Dubai time advisory expanded the list to 29 outbound-and-return pairs (58 passenger flight legs). Check-in subsequently resumed, but the 1225 Dubai time advisory expanded the list again to 44 pairs (88 legs) for January 2, including services to major European gateways, and one additional pair for January 3. These cancellations remove scheduled belly capacity, but the actual freight bookings on the affected flights are unknown. Sharjah Airport also reported delays and cancellations.",
       "The importance for air cargo is the relationship between the two airports. Emirates SkyCargo operates dedicated freighters through DWC and carries cargo in passenger aircraft through DXB, with a bonded road transfer connecting the facilities. It describes the combined SkyCentral operation as handling more than 2.5 million tonnes annually. Disruption at both gateways can therefore affect both main-deck and belly capacity, connecting shipments, aircraft rotations and delivery timing.",
       "Public flight-tracking records from Flightradar24 and Flightera show that a SkyCargo 777 freighter from Hong Kong landed at DWC after the initial disruptions. Flightradar24 also recorded a SkyCargo 777 freighter departing DWC for Amsterdam later that morning, more than an hour after its scheduled departure. These records establish that at least some inbound and outbound freighter flying continued, not that the hub has returned to normal. The cause of the departure delay is not confirmed.",
-      "The UAE General Civil Aviation Authority confirmed that it has activated its operational response plans, coordinating with airlines and airports as flights are delayed, postponed or rerouted. Reuters also reported wider regional flight restrictions. Existing EASA conflict-zone advisories call for monitoring developments and applicable national restrictions. The situation remains fluid; neither the resumption of check-in nor a scheduled flight establishes normal operations.",
-      "As of 0927 UTC on January 2, EagletoCargo had not verified a freighter cancellation specifically attributable to the UAE closure, an embargo on cargo acceptance, a freight backlog, or a quantified capacity loss. The widening passenger-flight cancellations are significant for belly capacity even while dedicated freighters continue operating on some services."
+      "The UAE General Civil Aviation Authority confirmed that it has activated its operational response plans, coordinating with airlines and airports as flights are delayed, postponed or rerouted. Reuters also reported wider regional flight restrictions. The situation remains fluid; neither the resumption of check-in nor a scheduled flight establishes normal operations.",
+      "The difference between a route-specific booking suspension and the continued operation of individual freighters is important. Air France KLM Martinair Cargo has confirmed the former, while the earlier SkyCargo flight records demonstrate limited dedicated lift. As of 1227 UTC on January 2, EagletoCargo had not verified a general embargo across UAE cargo carriers, a quantified capacity loss or a freight backlog. Further changes to airline acceptance and airspace advisories will determine the scale of the disruption."
     ],
     "sources": [
+      {
+        "label": "EASA — CZIB-2027-01, Middle East airspace (January 2)",
+        "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs/czib-2027-01"
+      },
+      {
+        "label": "Air France KLM Martinair Cargo — January 2 disruptions and booking restrictions",
+        "url": "https://www.afklcargo.com/wps/portal/about_us/disruptions"
+      },
       {
         "label": "Dubai Airports statement, reported by Dubai Eye / ARN, January 2",
         "url": "https://www.dubaieye1038.com/news/local/dubai-airports-says-some-flights-impacted-due-to-partial-closure-of-uae-airspace/"
@@ -86,7 +96,7 @@
       }
     ],
     "lead_through": "2027-01-02",
-    "updated_at": "2027-01-02T04:27:00-05:00"
+    "updated_at": "2027-01-02T07:27:00-05:00"
   },
   {
     "slug": "allied-aviation-aims-to-capitalise-on-india-s-evolving-air-cargo-marke-90beffea",
