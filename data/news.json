@@ -1,5 +1,52 @@
 [
   {
+    "slug": "dubai-airspace-disruption-january-2027",
+    "title": "Partial UAE airspace closure disrupts flights at Dubai’s two cargo gateways",
+    "browser_title": "Dubai airspace disruption: DXB and DWC flights affected January 2",
+    "desk": "world",
+    "carrier": "Industry",
+    "topic": "Safety Briefing",
+    "date": "2027-01-02",
+    "published_at": "2027-01-01T23:28:00-05:00",
+    "source": "EagletoCargo",
+    "url": "https://www.dubaieye1038.com/news/local/dubai-airports-says-some-flights-impacted-due-to-partial-closure-of-uae-airspace/",
+    "summary": "Dubai Airports confirmed early January 2 that a temporary partial UAE airspace closure had delayed or canceled some flights at both DXB and DWC. The disruption puts a major combined freighter and belly-cargo hub under pressure; dedicated cargo cancellations and shipment volumes remain unconfirmed.",
+    "body": [
+      "Dubai Airports confirmed to local broadcaster ARN on January 2 that some flights at Dubai International (DXB) and Dubai World Central–Al Maktoum International (DWC) were delayed or canceled after a temporary partial closure of UAE airspace. The airport operator described the measure as a precaution in response to changing regional security conditions. The Wall Street Journal separately reported the airport operator’s statement. Neither statement establishes a complete or sustained shutdown of both airports.",
+      "Emirates separately posted a notice temporarily suspending passenger check-in for departures from Dubai and advising customers to stay away from the airport until further notice. This is a passenger-service measure; it is not confirmation that Emirates SkyCargo has suspended freighter flying or stopped accepting freight.",
+      "The importance for air cargo is the relationship between the two airports. Emirates SkyCargo operates dedicated freighters through DWC and carries cargo in passenger aircraft through DXB, with a bonded road transfer connecting the facilities. It describes the combined SkyCentral operation as handling more than 2.5 million tonnes annually. Disruption at both gateways can therefore affect both main-deck and belly capacity, connecting shipments, aircraft rotations and delivery timing.",
+      "The initial Gulf disruption comes amid renewed regional hostilities. Existing EASA conflict-zone advisories already call for close monitoring of developments and applicable national restrictions. The situation is evolving; airline and airport notices should be checked for changes rather than assuming that an initial closure remains in effect.",
+      "As of 0427 UTC on January 2, EagletoCargo had not verified a specific freighter cancellation attributable to this closure, an embargo on cargo acceptance, a freight backlog, or a quantified capacity loss. The next question is whether the disruption spreads from individual flight delays to sustained network changes at the region’s major cargo operators."
+    ],
+    "sources": [
+      {
+        "label": "Dubai Airports statement, reported by Dubai Eye / ARN, January 2",
+        "url": "https://www.dubaieye1038.com/news/local/dubai-airports-says-some-flights-impacted-due-to-partial-closure-of-uae-airspace/"
+      },
+      {
+        "label": "Wall Street Journal — airport operator confirms partial airspace closure",
+        "url": "https://www.wsj.com/livecoverage/us-iran-war-latest-news/card/dubai-flights-impacted-due-to-partial-closure-of-u-a-e-airspace-UruelqoXZ0rggV6HUw0v"
+      },
+      {
+        "label": "Emirates passenger advisory (checked January 2)",
+        "url": "https://www.emirates.com/us/english/"
+      },
+      {
+        "label": "Emirates SkyCargo — dual-airport SkyCentral hub",
+        "url": "https://www.skycargo.com/our-advantage/facilities-services/emirates-skycentral/"
+      },
+      {
+        "label": "Emirates SkyCargo booking guide — freighter and passenger connections, page 12",
+        "url": "https://www.skycargo.com/media/4gxhh5t0/e-skycargobookingguide.pdf#page=12"
+      },
+      {
+        "label": "EASA active conflict-zone bulletins",
+        "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs"
+      }
+    ],
+    "lead_through": "2027-01-02"
+  },
+  {
     "slug": "allied-aviation-aims-to-capitalise-on-india-s-evolving-air-cargo-marke-90beffea",
     "title": "Allied Aviation aims to capitalise on India’s evolving air cargo market",
     "desk": "industry",
