@@ -10,14 +10,14 @@
     "published_at": "2027-01-01T23:28:00-05:00",
     "source": "EagletoCargo",
     "url": "https://www.dubaieye1038.com/news/local/dubai-airports-says-some-flights-impacted-due-to-partial-closure-of-uae-airspace/",
-    "summary": "Dubai Airports confirmed disruptions at DXB and DWC after a temporary partial airspace closure. Emirates expanded its passenger cancellation list to 29 round-trip flight pairs before resuming passenger check-in. Public tracking shows both inbound and outbound SkyCargo freighters operating at DWC, but cargo acceptance and shipment volumes remain unconfirmed.",
+    "summary": "Dubai Airports confirmed disruptions at DXB and DWC after a temporary partial UAE airspace closure. Emirates has resumed passenger check-in, but its latest list names 44 outbound-and-return flight pairs canceled for January 2. Limited inbound and outbound SkyCargo freighter operations have been verified; cargo acceptance and shipment volumes remain unconfirmed.",
     "body": [
       "Dubai Airports confirmed to local broadcaster ARN on January 2 that some flights at Dubai International (DXB) and Dubai World Central–Al Maktoum International (DWC) were delayed or canceled after a temporary partial closure of UAE airspace. The airport operator described the measure as a precaution in response to changing regional security conditions. The Wall Street Journal separately reported the airport operator’s statement. Neither statement establishes a complete or sustained shutdown of both airports.",
-      "Emirates initially suspended passenger check-in for Dubai departures and listed 23 canceled outbound passenger flights for January 2. Its advisory updated at 0950 Dubai time expanded the list to 29 outbound-and-return flight pairs, affecting 58 passenger flight legs across its network. The Wall Street Journal and Khaleej Times subsequently reported that Emirates had restored check-in for departures. Cancellations remove scheduled belly capacity, but the amount of freight booked on the affected flights is unknown. Sharjah Airport also reported delays and cancellations.",
+      "Emirates initially suspended passenger check-in for Dubai departures and listed 23 canceled outbound flights for January 2. Its 0950 Dubai time advisory expanded the list to 29 outbound-and-return pairs (58 passenger flight legs). Check-in subsequently resumed, but the 1225 Dubai time advisory expanded the list again to 44 pairs (88 legs) for January 2, including services to major European gateways, and one additional pair for January 3. These cancellations remove scheduled belly capacity, but the actual freight bookings on the affected flights are unknown. Sharjah Airport also reported delays and cancellations.",
       "The importance for air cargo is the relationship between the two airports. Emirates SkyCargo operates dedicated freighters through DWC and carries cargo in passenger aircraft through DXB, with a bonded road transfer connecting the facilities. It describes the combined SkyCentral operation as handling more than 2.5 million tonnes annually. Disruption at both gateways can therefore affect both main-deck and belly capacity, connecting shipments, aircraft rotations and delivery timing.",
       "Public flight-tracking records from Flightradar24 and Flightera show that a SkyCargo 777 freighter from Hong Kong landed at DWC after the initial disruptions. Flightradar24 also recorded a SkyCargo 777 freighter departing DWC for Amsterdam later that morning, more than an hour after its scheduled departure. These records establish that at least some inbound and outbound freighter flying continued, not that the hub has returned to normal. The cause of the departure delay is not confirmed.",
-      "The initial Gulf disruption comes amid renewed regional hostilities. Existing EASA conflict-zone advisories already call for close monitoring of developments and applicable national restrictions. The situation is evolving; airline and airport notices should be checked for changes rather than assuming that an initial closure remains in effect.",
-      "As of 0827 UTC on January 2, EagletoCargo had not verified a specific freighter cancellation attributable to the UAE closure, an embargo on cargo acceptance, a freight backlog, or a quantified capacity loss. The next question is whether the disruption grows into sustained network changes at the region’s major cargo operators."
+      "The UAE General Civil Aviation Authority confirmed that it has activated its operational response plans, coordinating with airlines and airports as flights are delayed, postponed or rerouted. Reuters also reported wider regional flight restrictions. Existing EASA conflict-zone advisories call for monitoring developments and applicable national restrictions. The situation remains fluid; neither the resumption of check-in nor a scheduled flight establishes normal operations.",
+      "As of 0927 UTC on January 2, EagletoCargo had not verified a freighter cancellation specifically attributable to the UAE closure, an embargo on cargo acceptance, a freight backlog, or a quantified capacity loss. The widening passenger-flight cancellations are significant for belly capacity even while dedicated freighters continue operating on some services."
     ],
     "sources": [
       {
@@ -71,10 +71,22 @@
       {
         "label": "Flightradar24 — EK9903 freighter flight history",
         "url": "https://www.flightradar24.com/data/flights/ek9903"
+      },
+      {
+        "label": "Emirates — expanded January 2 and January 3 cancellations, 1225 Dubai update",
+        "url": "https://www.emirates.com/us/english/help/travel-updates/"
+      },
+      {
+        "label": "Emirates News Agency — GCAA operational response statement",
+        "url": "https://www.wam.ae/en/article/18nmpa4-gcaa-announces-activation-operational-response"
+      },
+      {
+        "label": "Reuters — regional flight disruption and check-in restoration",
+        "url": "https://www.reuters.com/world/middle-east/dubai-airport-says-some-flights-are-delayed-or-cancelled-2027-01-02/"
       }
     ],
     "lead_through": "2027-01-02",
-    "updated_at": "2027-01-02T03:27:00-05:00"
+    "updated_at": "2027-01-02T04:27:00-05:00"
   },
   {
     "slug": "allied-aviation-aims-to-capitalise-on-india-s-evolving-air-cargo-marke-90beffea",
