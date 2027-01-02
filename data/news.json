@@ -10,13 +10,14 @@
     "published_at": "2027-01-01T23:28:00-05:00",
     "source": "EagletoCargo",
     "url": "https://www.dubaieye1038.com/news/local/dubai-airports-says-some-flights-impacted-due-to-partial-closure-of-uae-airspace/",
-    "summary": "Dubai Airports confirmed early January 2 that a temporary partial UAE airspace closure had delayed or canceled some flights at both DXB and DWC. The disruption puts a major combined freighter and belly-cargo hub under pressure; dedicated cargo cancellations and shipment volumes remain unconfirmed.",
+    "summary": "Dubai Airports confirmed delays and cancellations at DXB and DWC after a temporary partial UAE airspace closure. Emirates has listed 23 passenger flight cancellations, but public tracking shows a SkyCargo freighter landed at DWC after the disruption began. Cargo acceptance and shipment volumes remain unconfirmed.",
     "body": [
       "Dubai Airports confirmed to local broadcaster ARN on January 2 that some flights at Dubai International (DXB) and Dubai World Central–Al Maktoum International (DWC) were delayed or canceled after a temporary partial closure of UAE airspace. The airport operator described the measure as a precaution in response to changing regional security conditions. The Wall Street Journal separately reported the airport operator’s statement. Neither statement establishes a complete or sustained shutdown of both airports.",
-      "Emirates separately posted a notice temporarily suspending passenger check-in for departures from Dubai and advising customers to stay away from the airport until further notice. This is a passenger-service measure; it is not confirmation that Emirates SkyCargo has suspended freighter flying or stopped accepting freight.",
+      "Emirates initially suspended passenger check-in for Dubai departures. In a subsequent notice, the carrier listed 23 canceled passenger flights for January 2, encompassing destinations in the Gulf, Europe, Africa, Asia, Australia and the United States. It said it was working with authorities to restart departures gradually. Those cancellations remove scheduled passenger-flight belly capacity, but the actual freight booked on the affected flights is unknown. Sharjah Airport also reported flight delays and cancellations, according to Khaleej Times.",
       "The importance for air cargo is the relationship between the two airports. Emirates SkyCargo operates dedicated freighters through DWC and carries cargo in passenger aircraft through DXB, with a bonded road transfer connecting the facilities. It describes the combined SkyCentral operation as handling more than 2.5 million tonnes annually. Disruption at both gateways can therefore affect both main-deck and belly capacity, connecting shipments, aircraft rotations and delivery timing.",
+      "Public flight-tracking records from Flightradar24 and Flightera show Emirates SkyCargo flight EK9831, a Boeing 777 freighter from Hong Kong, landed at DWC at 0511 UTC on January 2. That arrival demonstrates that at least some freighter flying continued after the initial disruption; it does not establish that the hub is back to normal or that all outbound cargo services are operating.",
       "The initial Gulf disruption comes amid renewed regional hostilities. Existing EASA conflict-zone advisories already call for close monitoring of developments and applicable national restrictions. The situation is evolving; airline and airport notices should be checked for changes rather than assuming that an initial closure remains in effect.",
-      "As of 0427 UTC on January 2, EagletoCargo had not verified a specific freighter cancellation attributable to this closure, an embargo on cargo acceptance, a freight backlog, or a quantified capacity loss. The next question is whether the disruption spreads from individual flight delays to sustained network changes at the region’s major cargo operators."
+      "As of 0528 UTC on January 2, EagletoCargo had not verified a specific freighter cancellation attributable to the closure, an embargo on cargo acceptance, a freight backlog, or a quantified capacity loss. The next question is whether the disruption spreads from individual flight cancellations to sustained network changes at the region’s major cargo operators."
     ],
     "sources": [
       {
@@ -42,9 +43,26 @@
       {
         "label": "EASA active conflict-zone bulletins",
         "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs"
+      },
+      {
+        "label": "Dubai Airports — official operational update, January 2",
+        "url": "https://media.dubaiairports.ae/operational-updates---dxb-and-dwc/"
+      },
+      {
+        "label": "Khaleej Times — Sharjah Airport also reports disruptions",
+        "url": "https://www.khaleejtimes.com/uae/uae-closes-airspace-partially-temporarily-dxb-sharjah-airport-flights-impacted"
+      },
+      {
+        "label": "Flightera — January 2 EK9831 landing record",
+        "url": "https://www.flightera.net/en/flight_details/Emirates-Hong+Kong-Dubai/EK9831/VHHH/2027-01-02"
+      },
+      {
+        "label": "Flightradar24 — DWC arrivals",
+        "url": "https://www.flightradar24.com/data/airports/914/dubai-world-central-international-airport/arrivals"
       }
     ],
-    "lead_through": "2027-01-02"
+    "lead_through": "2027-01-02",
+    "updated_at": "2027-01-02T00:28:00-05:00"
   },
   {
     "slug": "allied-aviation-aims-to-capitalise-on-india-s-evolving-air-cargo-marke-90beffea",
